@@ -27,7 +27,9 @@
 			<h5 class="panel-title">Datos de la comunicación</h5>
 		</div>
 	</div>
-    {!! Form::open(['route' => ['comunicaciones.destroy', $comunicacion->id], 'method' =>'DELETE', 'id' => 'form-eliminar-comunicacion', 'onSubmit' => 'return confirm(\'\\u00bfEst\\u00e1 realmente seguro(a) de eliminar esta comunicación?\')']) !!}
+    <form action="{{ route('comunicaciones.destroy', $comunicacion->id) }}" method="post" id="form-eliminar-comunicacion" onSubmit="{ 'return confirm(\'\\u00bfEst\\u00e1 realmente seguro(a) de eliminar esta comunicación?\')'] }">
+						@method('DELETE')
+						@csrf
     <div class="table-responsive">
         <table class="table table-bordered table-striped table-hover table-lg">
             <tbody>
@@ -76,6 +78,6 @@
             </tbody>
         </table>
     </div>
-    {!! Form::close() !!}
+    </form>
 	<!-- /basic table -->
 @stop

@@ -27,7 +27,9 @@
 			<h5 class="panel-title">Datos del registro</h5>
 		</div>
 	</div>
-    {!! Form::open(['route' => ['inventarios.destroy', $inventario->id], 'method' =>'DELETE', 'id' => 'form-eliminar-inventario', 'onSubmit' => 'return confirm(\'\\u00bfEst\\u00e1 realmente seguro(a) de eliminar este registro?\')']) !!}
+    <form action="{{ route('inventarios.destroy', $inventario->id) }}" method="post" id="form-eliminar-inventario" onSubmit="{ 'return confirm(\'\\u00bfEst\\u00e1 realmente seguro(a) de eliminar este registro?\')'] }">
+						@method('DELETE')
+						@csrf
     <div class="table-responsive">
         <table class="table table-bordered table-striped table-hover table-lg">
             <tbody>
@@ -78,6 +80,6 @@
             </tbody>
         </table>
     </div>
-    {!! Form::close() !!}
+    </form>
 	<!-- /basic table -->
 @stop

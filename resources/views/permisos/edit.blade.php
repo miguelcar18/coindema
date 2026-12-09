@@ -30,12 +30,14 @@
 					<h6 class="panel-title">Editar permiso</h6>
 				</div>
 				<div class="panel-body">
-					{!! Form::model($permiso, ['route' => ['permisos.update', $permiso->id], 'method' => 'PUT', 'class' => 'form-validate-general', 'id' => 'permisoForm']) !!}
+					<form action="{{ route('permisos.update', $permiso->id) }}" method="post" class="form-validate-general">
+						@method('PUT')
+						@csrf
 						@include('permisos.form.permisoForm')
 						<div class="text-right">
-					    	{!! Form::button('Editar <i class="icon-arrow-right14 position-right"></i>', ['type' => 'submit', 'class' => 'btn btn-primary', 'data' => '0', 'id' => 'submit']) !!}
+					    	<button class="btn btn-primary" data="0" id="submit">Editar <i class="icon-arrow-right14 position-right"></i></button>
 					    </div>
-					{!! Form::close() !!}
+					</form>
 				</div>
 			</div>
 			<!-- /profile info -->

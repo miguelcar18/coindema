@@ -3,30 +3,32 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UserCreateRequest;
 use App\Http\Requests\UserUpdateRequest;
 use App\User;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
-use Illuminate\Routing\Route;
-use Redirect;
-use Response;
-use Session;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Session;
 
-class UserController extends Controller
+class UserController extends Controller implements HasMiddleware
 {
-
-    public function __construct(){
-        //middleware para autorizar acciones
-        $this->middleware('auth');
-        $this->beforeFilter('@find', ['only' => ['show', 'edit', 'update', 'destroy']]);
+    protected $user;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('auth'),
+        ];
     }
-
-    public function find(Route $route){
-        $this->user = User::find($route->getParameter('users'));
+    private function findModel($id): void
+    {
+        $this->user = User::findOrFail($id);
     }
 
     /**
@@ -123,10 +125,11 @@ class UserController extends Controller
      */
     public function show($id)
     {
+        $this->findModel($id);
         if(Auth::user()->rol == 1 || Auth::user()->id == $id)
         {
             return view('users.profile', ['user' => $this->user, 'id' => $id]);
-        }
+    }
         else
         {
             Session::flash('message-alert', 'Sin privilegios');
@@ -144,10 +147,11 @@ class UserController extends Controller
      */
     public function edit($id)
     {
+        $this->findModel($id);
         if(Auth::user()->rol == 1 || Auth::user()->id == $id)
         {
             return view('users.edit', ['user' => $this->user]);    
-        }
+    }
         else
         {
             Session::flash('message-alert', 'Sin privilegios');
@@ -166,6 +170,7 @@ class UserController extends Controller
      */
     public function update(UserUpdateRequest $request, $id)
     {
+        $this->findModel($id);
         if(Auth::user()->rol == 1 || Auth::user()->id == $id)
         {
             if(!empty($request->file('file')) and $request->file('file') != '')
@@ -180,7 +185,7 @@ class UserController extends Controller
 
                 //indicamos que queremos guardar un nuevo archivo en el disco local
                 \Storage::disk('users')->put($nombre,  \File::get($file));
-            }   
+    }   
 
             else
             {
@@ -219,16 +224,17 @@ class UserController extends Controller
      */
     public function destroy($id)
     {
+        $this->findModel($id);
         if(Auth::user()->rol == 1)
         {
             if (is_null ($this->user))
             {
-                \App::abort(404);
-            }
+                abort(404);
+    }
 
             $this->user->delete();
 
-            if (\Request::ajax())
+            if (request()->ajax())
             {
                 \File::delete('uploads/users/'.$this->user->path);
                 return Response::json(array (

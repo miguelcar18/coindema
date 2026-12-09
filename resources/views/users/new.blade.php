@@ -34,12 +34,13 @@
 									<h6 class="panel-title">Agregar usuario</h6>
 								</div>
 								<div class="panel-body">
-									{!! Form::open(['route' => 'users.store', 'method' => 'POST', 'class' => 'form-validate-general', 'files' => true, 'id' => 'addUserForm']) !!}
+									<form action="{{ route('users.store') }}" method="post" enctype="multipart/form-data" class="form-validate-general" id="addUserForm">
+						@csrf
 										@include('users.form.createForm')
 										<div class="text-right">
-									    	{!! Form::button('Agregar <i class="icon-arrow-right14 position-right"></i>', ['type' => 'submit', 'class' => 'btn btn-primary', ]) !!}
+									    	<button class="btn btn-primary">Agregar <i class="icon-arrow-right14 position-right"></i></button>
 									    </div>
-									{!! Form::close() !!}
+									</form>
 								</div>
 							</div>
 							<!-- /profile info -->

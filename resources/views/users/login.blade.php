@@ -26,7 +26,8 @@
 					<!-- Content area -->
 					<div class="content">
 						<!-- Simple login form -->
-						{!! Form::open(['route' => 'login.store', 'method' => 'post', 'id' => 'loginForm', 'name' => 'loginForm', 'class' => 'form-validate']) !!}
+						<form action="{{ route('login.store') }}" method="post" id="loginForm" name="loginForm" class="form-validate">
+						@csrf
 							<div class="panel panel-body login-form">
 								<div class="text-center">
 									<img src="{{ asset('assets/images/logo_udo.svg') }}" width="150px" height="auto">
@@ -34,19 +35,19 @@
 								</div>
 								<div id="respuesta"></div>
 								<div class="form-group has-feedback has-feedback-left">
-									{!! Form::text('username', null, ['placeholder' => 'Nombre de usuario', 'class' => 'form-control', 'required' => true]) !!}
+									<input type="text" name="username" value="{{ old('username') }}" class="form-control" required>
 									<div class="form-control-feedback">
 										<i class="icon-user text-muted"></i>
 									</div>
 								</div>
 								<div class="form-group has-feedback has-feedback-left">
-									{!! Form::password('password', ['placeholder' => 'Contraseña', 'class' => 'form-control', 'required' => true]) !!}
+									<input type="password" name="password" class="form-control" required>
 									<div class="form-control-feedback">
 										<i class="icon-lock2 text-muted"></i>
 									</div>
 								</div>
 								<div class="form-group">
-									{!! Form::button('Iniciar <i class="icon-circle-right2 position-right"></i>', ['class'=> 'btn btn-primary btn-block', 'id' => 'loginButton', 'type' => 'submit']) !!}
+									<button id="loginButton" type="submit">Iniciar <i class="icon-circle-right2 position-right"></i></button>
 								</div>
 								{{--
 								<div class="text-center">
@@ -54,7 +55,7 @@
 								</div>
 								--}}
 							</div>
-						{!! Form::close()!!}
+						</form>
 						<!-- /simple login form -->
 						<!-- Footer -->
 						<div class="footer text-muted">

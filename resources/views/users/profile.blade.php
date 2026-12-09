@@ -99,12 +99,14 @@
 									<h6 class="panel-title">Editar perfil</h6>
 								</div>
 								<div class="panel-body">
-									{!! Form::model($user, ['route' => ['users.update', $user->id], 'method' => 'PUT', 'class' => 'form-validate-general', 'files' => true, 'id' => 'editUserForm']) !!}
+									<form action="{{ route('users.update', $user->id) }}" method="post" enctype="multipart/form-data" class="form-validate-general">
+						@method('PUT')
+						@csrf
 										@include('users.form.editForm')
 										<div class="text-right">
-									    	{!! Form::button('Actualizar <i class="icon-arrow-right14 position-right"></i>', ['type' => 'submit', 'class' => 'btn btn-primary', ]) !!}
+									    	<button class="btn btn-primary">Actualizar <i class="icon-arrow-right14 position-right"></i></button>
 									    </div>
-									{!! Form::close() !!}
+									</form>
 								</div>
 							</div>
 							<!-- /profile info -->
@@ -118,16 +120,17 @@
 									<h6 class="panel-title">Cambiar contraseña</h6>
 								</div>
 								<div class="panel-body">
-									{!! Form::open(['route' => 'change_password_post', 'method' => 'post', 'class' => 'form-validate-general', 'id' => 'passwordForm']) !!}
+									<form action="{{ route('change_password_post') }}" method="post" class="form-validate-general" id="passwordForm">
+						@csrf
 										<div class="form-group">
 											<div class="row">
 												<div class="col-md-6">
 													<label>Nombre de usuario</label>
-													{!! Form::text('readUsername', $user->username, ['id' => 'readUsername', 'class' => 'form-control', 'readOnly' => true]) !!}
+													<input type="text" name="readUsername" value="{{ old('readUsername', $user->username) }}" class="form-control" readOnly="{ true] }">
 												</div>
 												<div class="col-md-6">
 													<label>Contraseña actual <span class="text-danger">*</span></label>
-													{!! Form::password('password_actual', ['id' => 'password_actual', 'class' => 'form-control', 'placeholder' => 'Contraseña actual', 'required' => true]) !!}
+													<input type="password" name="password_actual" class="form-control" placeholder="Contraseña actual" required>
 												</div>
 											</div>
 										</div>
@@ -135,18 +138,18 @@
 											<div class="row">
 												<div class="col-md-6">
 													<label>Nueva contraseña <span class="text-danger">*</span></label>
-													{!! Form::password('password', ['id' => 'password', 'class' => 'form-control', 'placeholder' => 'Nueva contraseña', 'required' => true]) !!}
+													<input type="password" name="password" class="form-control" placeholder="Nueva contraseña" required>
 												</div>
 												<div class="col-md-6">
 													<label>Repetir nueva contraseña <span class="text-danger">*</span></label>
-													{!! Form::password('password_confirmation', ['id' => 'password_confirmation', 'class' => 'form-control', 'placeholder' => 'Repita la nueva contraseña', 'required' => true] ) !!}
+													<input type="password" name="password_confirmation" class="form-control" placeholder="Repita la contraseña" required id="password_confirmation">
 												</div>
 											</div>
 										</div>
 				                        <div class="text-right">
-				                        	{!! Form::button('Actualizar <i class="icon-arrow-right14 position-right"></i>', ['type' => 'submit', 'class' => 'btn btn-primary']) !!}
+				                        	<button class="btn btn-primary">Actualizar <i class="icon-arrow-right14 position-right"></i></button>
 				                        </div>
-			                        {!! Form::close() !!}
+			                        </form>
 								</div>
 							</div>
 							<!-- /account settings -->

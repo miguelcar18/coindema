@@ -30,12 +30,13 @@
                     <h6 class="panel-title">Consultar registro de permisos</h6>
                 </div>
                 <div class="panel-body">
-                    {!! Form::open(['route' => 'permisos.resultados', 'method' => 'POST', 'class' => 'form-validate-general', 'id' => 'permisoConsultaForm']) !!}
+                    <form action="{{ route('permisos.resultados') }}" method="post" class="form-validate-general" id="permisoConsultaForm">
+						@csrf
                         @include('permisos.form.permisoConsultaForm')
                         <div class="text-right">
-                            {!! Form::button('<i class="icon-search4 position-right"></i> Buscar', ['type' => 'submit', 'class' => 'btn btn-primary', 'data' => '1', 'id' => 'submit']) !!}
+                            <button class="btn btn-primary" data="1" id="submit"><i class="icon-search4 position-right"></i> Buscar</button>
                         </div>
-                    {!! Form::close() !!}
+                    </form>
                 </div>
             </div>
             <!-- /profile info -->

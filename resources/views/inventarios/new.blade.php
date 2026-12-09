@@ -30,12 +30,13 @@
 					<h6 class="panel-title">Agregar registro</h6>
 				</div>
 				<div class="panel-body">
-					{!! Form::open(['route' => 'inventarios.store', 'method' => 'POST', 'class' => 'form-validate-general', 'id' => 'inventarioForm']) !!}
+					<form action="{{ route('inventarios.store') }}" method="post" class="form-validate-general" id="inventarioForm">
+						@csrf
 						@include('inventarios.form.inventarioForm')
 						<div class="text-right">
-					    	{!! Form::button('Agregar <i class="icon-arrow-right14 position-right"></i>', ['type' => 'submit', 'class' => 'btn btn-primary', 'data' => '1', 'id' => 'submit']) !!}
+					    	<button class="btn btn-primary" data="1" id="submit">Agregar <i class="icon-arrow-right14 position-right"></i></button>
 					    </div>
-					{!! Form::close() !!}
+					</form>
 				</div>
 			</div>
 			<!-- /profile info -->

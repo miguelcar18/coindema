@@ -3,29 +3,29 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Routing\Route;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Departamento;
-use Session;
+use Illuminate\Support\Facades\Session;
 use App;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
-use Input;
-use Redirect;
-use Response;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Response;
 
-class DepartamentoController extends Controller
+class DepartamentoController extends Controller implements HasMiddleware
 {
-    public function __construct(){
-        //middleware para autorizar acciones
-        $this->middleware('auth');
-        $this->beforeFilter('@find');
+    protected $departamento;
+    public static function middleware(): array
+    {
+        return ['auth'];
     }
-
-    public function find(Route $route){
-        $this->departamento = Departamento::find($route->getParameter('departamentos'));
+    private function findModel($id): void
+    {
+        $this->departamento = Departamento::findOrFail($id);
     }
 
     /**
@@ -89,6 +89,7 @@ class DepartamentoController extends Controller
      */
     public function edit($id)
     {
+        $this->findModel($id);
         return view('departamentos.edit', ['departamento' => $this->departamento]);
     }
 
@@ -101,6 +102,7 @@ class DepartamentoController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $this->findModel($id);
         if($request->ajax())
         {
             $campos = [
@@ -112,7 +114,7 @@ class DepartamentoController extends Controller
             return response()->json([
                 'nuevoContenido' => $campos           
             ]);
-        }
+    }
     }
 
     /**
@@ -123,19 +125,20 @@ class DepartamentoController extends Controller
      */
     public function destroy($id)
     {
+        $this->findModel($id);
         if (is_null ($this->departamento))
-            \App::abort(404);
+            abort(404);
 
         $this->departamento->delete();
 
-        if (\Request::ajax())
+        if (request()->ajax())
         {
             return Response::json(array (
                 'success' => true,
                 'msg'     => 'Departamento "' . $this->departamento->nombre . '" eliminado satisfactoriamente',
                 'id'      => $this->departamento->id
             ));
-        }
+    }
         else
         {
             $mensaje = 'Departamento "'.$this->departamento->nombre.'" eliminado satisfactoriamente';

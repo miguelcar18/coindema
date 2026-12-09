@@ -74,7 +74,8 @@
 				@endforeach
 			</tbody>
 		</table>
-        {!! Form::open(['route' => 'comunicaciones.pdfResultados', 'method' => 'POST', 'class' => 'form-validate-general', 'target' => '_blank']) !!}
+        <form action="{{ route('comunicaciones.pdfResultados') }}" method="post" class="form-validate-general" target="{ '_blank'] }">
+						@csrf
             <input type="hidden" name="orden" value="{{ $orden }}">
             <input type="hidden" name="fecha" value="{{ $fecha }}">
             <input type="hidden" name="numero_oficio" value="{{ $numero_oficio }}">
@@ -83,9 +84,9 @@
             <input type="hidden" name="asunto" value="{{ $asunto }}">
             @if(count($comunicaciones) > 0)
             <div class="text-right" style="padding: 20px 5px 20px 0">
-                {!! Form::button('<i class="icon-file-pdf position-right"></i> Ver Archivo PDF', ['type' => 'submit', 'class' => 'btn btn-primary', 'id' => 'submit']) !!}
+                <button class="btn btn-primary" id="submit"><i class="icon-file-pdf position-right"></i> Ver Archivo PDF</button>
             </div>
             @endif
-        {!! Form::close() !!}
+        </form>
 	</div>
 @stop

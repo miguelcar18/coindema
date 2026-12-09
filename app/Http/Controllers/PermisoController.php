@@ -3,29 +3,29 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Routing\Route;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Permiso;
-use Session;
+use Illuminate\Support\Facades\Session;
 use App;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
-use Input;
-use Redirect;
-use Response;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Response;
 
-class PermisoController extends Controller
+class PermisoController extends Controller implements HasMiddleware
 {
-    public function __construct(){
-        //middleware para autorizar acciones
-        $this->middleware('auth');
-        $this->beforeFilter('@find');
+    protected $permiso;
+    public static function middleware(): array
+    {
+        return ['auth'];
     }
-
-    public function find(Route $route){
-        $this->permiso = Permiso::find($route->getParameter('permisos'));
+    private function findModel($id): void
+    {
+        $this->permiso = Permiso::findOrFail($id);
     }
 
     /**
@@ -59,14 +59,8 @@ class PermisoController extends Controller
     {
         if($request->ajax())
         {
-            if($request['suplente'] == "on")
-                $suplente = 1;
-            else if($request['suplente'] != "on")
-                $suplente = 0;
-            if($request['aprobacion'] == "on")
-                $aprobacion = 1;
-            else if($request['aprobacion'] != "on")
-                $aprobacion = 0;
+            $suplente = $request->boolean('suplente') ? 1 : 0;
+            $aprobacion = $request->boolean('aprobacion') ? 1 : 0;
             $campos = [
                 'cedula'            => $request['cedula'], 
                 'nombre'            => $request['nombre'], 
@@ -95,6 +89,7 @@ class PermisoController extends Controller
      */
     public function show($id)
     {
+        $this->findModel($id);
         return view('permisos.show', ['permiso' => $this->permiso]);
     }
 
@@ -106,6 +101,7 @@ class PermisoController extends Controller
      */
     public function edit($id)
     {
+        $this->findModel($id);
         return view('permisos.edit', ['permiso' => $this->permiso]);
     }
 
@@ -118,16 +114,11 @@ class PermisoController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $this->findModel($id);
         if($request->ajax())
         {
-            if($request['suplente'] == "on")
-                $suplente = 1;
-            else if($request['suplente'] != "on")
-                $suplente = 0;
-            if($request['aprobacion'] == "on")
-                $aprobacion = 1;
-            else if($request['aprobacion'] != "on")
-                $aprobacion = 0;
+            $suplente = $request->boolean('suplente') ? 1 : 0;
+            $aprobacion = $request->boolean('aprobacion') ? 1 : 0;
             $campos = [
                 'cedula'            => $request['cedula'], 
                 'nombre'            => $request['nombre'], 
@@ -146,7 +137,7 @@ class PermisoController extends Controller
             return response()->json([
                 'nuevoContenido' => $campos           
             ]);
-        }
+    }
     }
 
     /**
@@ -157,19 +148,20 @@ class PermisoController extends Controller
      */
     public function destroy($id)
     {
+        $this->findModel($id);
         if (is_null ($this->permiso))
-            \App::abort(404);
+            abort(404);
 
         $this->permiso->delete();
 
-        if (\Request::ajax())
+        if (request()->ajax())
         {
             return Response::json(array (
                 'success' => true,
                 'msg'     => 'Permiso de "' . $this->permiso->nombre . '" eliminado satisfactoriamente',
                 'id'      => $this->permiso->id
             ));
-        }
+    }
         else
         {
             $mensaje = 'Permiso de "'.$this->permiso->nombre.'" eliminado satisfactoriamente';
@@ -178,12 +170,10 @@ class PermisoController extends Controller
         }
     }
 
-    public function reportePermiso($id) 
+    public function reportePermiso($id)
     {
-        $permiso = Permiso::find($id);
-        $view =  \View::make('pdf.permiso', compact('permiso'))->render();
-        $pdf = \App::make('dompdf.wrapper');
-        $pdf->loadHTML($view);
+        $permiso = Permiso::findOrFail($id);
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.permiso', compact('permiso'));
         return $pdf->stream();
     }
 
@@ -273,8 +263,8 @@ class PermisoController extends Controller
             }
             $permisos = $permisos->get();
         }
-        $view =  \View::make('pdf.resultadoPermiso', compact('permisos', 'tipo_permiso', 'desde', 'hasta', 'suplente', 'aprobacion'))->render();
-        $pdf = \App::make('dompdf.wrapper');
+        $view =  view('pdf.resultadoPermiso', compact('permisos', 'tipo_permiso', 'desde', 'hasta', 'suplente', 'aprobacion'))->render();
+        $pdf = app('dompdf.wrapper');
         $pdf->loadHTML($view);
         return $pdf->stream();
     }

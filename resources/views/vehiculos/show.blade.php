@@ -27,7 +27,9 @@
 			<h5 class="panel-title">Datos del vehículo</h5>
 		</div>
 	</div>
-    {!! Form::open(['route' => ['vehiculos.destroy', $vehiculo->id], 'method' =>'DELETE', 'id' => 'form-eliminar-vehiculo', 'onSubmit' => 'return confirm(\'\\u00bfEst\\u00e1 realmente seguro(a) de eliminar este vehiculo?\')']) !!}
+    <form action="{{ route('vehiculos.destroy', $vehiculo->id) }}" method="post" id="form-eliminar-vehiculo" onSubmit="{ 'return confirm(\'\\u00bfEst\\u00e1 realmente seguro(a) de eliminar este vehiculo?\')'] }">
+						@method('DELETE')
+						@csrf
     <div class="table-responsive">
         <table class="table table-bordered table-striped table-hover table-lg">
             <tbody>
@@ -90,6 +92,6 @@
             </tbody>
         </table>
     </div>
-    {!! Form::close() !!}
+    </form>
 	<!-- /basic table -->
 @stop

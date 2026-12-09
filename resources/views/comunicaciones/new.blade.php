@@ -30,12 +30,13 @@
 					<h6 class="panel-title">Agregar comunicación</h6>
 				</div>
 				<div class="panel-body">
-					{!! Form::open(['route' => 'comunicaciones.store', 'method' => 'POST', 'class' => 'form-validate-general', 'id' => 'comunicacionForm']) !!}
+					<form action="{{ route('comunicaciones.store') }}" method="post" class="form-validate-general" id="comunicacionForm">
+						@csrf
 						@include('comunicaciones.form.comunicacionForm')
 						<div class="text-right">
-					    	{!! Form::button('Agregar <i class="icon-arrow-right14 position-right"></i>', ['type' => 'submit', 'class' => 'btn btn-primary', 'data' => '1', 'id' => 'submit']) !!}
+					    	<button class="btn btn-primary" data="1" id="submit">Agregar <i class="icon-arrow-right14 position-right"></i></button>
 					    </div>
-					{!! Form::close() !!}
+					</form>
 				</div>
 			</div>
 			<!-- /profile info -->

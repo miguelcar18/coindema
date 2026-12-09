@@ -2,15 +2,21 @@
 	<div class="row">
 		<div class="col-md-4">
 			<label class="control-label">Producto</label>
-			{!! Form::select('producto', ['' => 'Seleccione', 'equipos' => 'Equipo', 'herramientas' => 'Herramientas', 'maquinarias' => 'Maquinarias', 'materiales' => 'Materiales'], null, ['id' => 'producto', 'class' => 'form-control']) !!}
+			<select name="producto" class="form-control">
+				<option value="" {{ (string) old('producto') === '' ? 'selected' : '' }}>Seleccione</option>
+				<option value="equipos" {{ (string) old('producto') === 'equipos' ? 'selected' : '' }}>Equipo</option>
+				<option value="herramientas" {{ (string) old('producto') === 'herramientas' ? 'selected' : '' }}>Herramientas</option>
+				<option value="maquinarias" {{ (string) old('producto') === 'maquinarias' ? 'selected' : '' }}>Maquinarias</option>
+				<option value="materiales" {{ (string) old('producto') === 'materiales' ? 'selected' : '' }}>Materiales</option>
+			</select>
 		</div>
 		<div class="col-md-4">
 			<label class="control-label">Modelo</label>
-			{!! Form::text('modelo', null, ['id' => 'modelo', 'class' => 'form-control', 'placeholder' => 'Modelo']) !!}
+			<input type="text" name="modelo" value="{{ old('modelo') }}" class="form-control" placeholder="Modelo">
 		</div>
 		<div class="col-md-4">
 			<label class="control-label">Marca</label>
-			{!! Form::text('marca', null, ['id' => 'marca', 'class' => 'form-control', 'placeholder' => 'Marca']) !!}
+			<input type="text" name="marca" value="{{ old('marca') }}" class="form-control" placeholder="Marca">
 		</div>
 	</div>
 </div>
@@ -18,15 +24,19 @@
 	<div class="row">
 		<div class="col-md-4">
 			<label class="control-label">Cantidad</label>
-			{!! Form::input('number', 'cantidad', null, ['id' => 'cantidad', 'class' => 'form-control', 'placeholder' => '0.00', 'step' => 'any', 'min' => '1']) !!}
+			<input type="number" name="cantidad" value="{{ old('cantidad') }}" id="cantidad" class="form-control" placeholder="0.00" step="any" min="1">
 		</div>
 		<div class="col-md-4">
 			<label class="control-label">Serial</label>
-			{!! Form::text('serial', null, ['id' => 'serial', 'class' => 'form-control', 'placeholder' => 'Serial']) !!}
+			<input type="text" name="serial" value="{{ old('serial') }}" class="form-control" placeholder="Serial">
 		</div>
 		<div class="col-md-4">
 			<label class="control-label">Departamento</label>
-			{!! Form::select('departamento', $departamentos, null, ['id' => 'departamento', 'class' => 'form-control']) !!}
+			<select name="departamento" id="departamento" class="form-control">
+				@foreach($departamentos as $key => $label)
+					<option value="{{ $key }}" {{ (string) old('departamento') === (string) $key ? 'selected' : '' }}>{{ $label }}</option>
+				@endforeach
+			</select>
 		</div>
 	</div>
 </div>

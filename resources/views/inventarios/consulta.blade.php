@@ -30,12 +30,13 @@
                     <h6 class="panel-title">Consultar registro de inventario</h6>
                 </div>
                 <div class="panel-body">
-                    {!! Form::open(['route' => 'inventarios.resultados', 'method' => 'POST', 'class' => 'form-validate-general', 'id' => 'inventarioConsultaForm']) !!}
+                    <form action="{{ route('inventarios.resultados') }}" method="post" class="form-validate-general" id="inventarioConsultaForm">
+						@csrf
                         @include('inventarios.form.inventarioConsultaForm')
                         <div class="text-right">
-                            {!! Form::button('<i class="icon-search4 position-right"></i> Buscar', ['type' => 'submit', 'class' => 'btn btn-primary', 'data' => '1', 'id' => 'submit']) !!}
+                            <button class="btn btn-primary" data="1" id="submit"><i class="icon-search4 position-right"></i> Buscar</button>
                         </div>
-                    {!! Form::close() !!}
+                    </form>
                 </div>
             </div>
             <!-- /profile info -->

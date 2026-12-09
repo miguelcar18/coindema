@@ -30,12 +30,13 @@
 					<h6 class="panel-title">Agregar vehiculo</h6>
 				</div>
 				<div class="panel-body">
-					{!! Form::open(['route' => 'vehiculos.store', 'method' => 'POST', 'class' => 'form-validate-general', 'id' => 'vehiculoForm']) !!}
+					<form action="{{ route('vehiculos.store') }}" method="post" class="form-validate-general" id="vehiculoForm">
+						@csrf
 						@include('vehiculos.form.vehiculosForm')
 						<div class="text-right">
-					    	{!! Form::button('Agregar <i class="icon-arrow-right14 position-right"></i>', ['type' => 'submit', 'class' => 'btn btn-primary', 'data' => '1', 'id' => 'submit']) !!}
+					    	<button class="btn btn-primary" data="1" id="submit">Agregar <i class="icon-arrow-right14 position-right"></i></button>
 					    </div>
-					{!! Form::close() !!}
+					</form>
 				</div>
 			</div>
 			<!-- /profile info -->

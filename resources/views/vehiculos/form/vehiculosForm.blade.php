@@ -2,19 +2,19 @@
 	<div class="row">
 		<div class="col-md-3">
 			<label>Unidad <span class="text-danger">*</span></label>
-			{!! Form::text('unidad', null, ['id' => 'unidad', 'class' => 'form-control', 'placeholder' => 'Unidad', 'required' => true]) !!}
+			<input type="text" name="unidad" value="{{ old('unidad', (isset($vehiculo) ? $vehiculo->unidad : '')) }}" class="form-control" placeholder="Unidad" required>
 		</div>
 		<div class="col-md-3">
 			<label>Marca <span class="text-danger">*</span></label>
-			{!! Form::text('marca', null, ['id' => 'marca', 'class' => 'form-control', 'placeholder' => 'Marca', 'required' => true]) !!}
+			<input type="text" name="marca" value="{{ old('marca', (isset($vehiculo) ? $vehiculo->marca : '')) }}" class="form-control" placeholder="Marca" required>
 		</div>
 		<div class="col-md-3">
 			<label>Modelo <span class="text-danger">*</span></label>
-			{!! Form::text('modelo', null, ['id' => 'modelo', 'class' => 'form-control', 'placeholder' => 'Modelo', 'required' => true]) !!}
+			<input type="text" name="modelo" value="{{ old('modelo', (isset($vehiculo) ? $vehiculo->modelo : '')) }}" class="form-control" placeholder="Modelo" required>
 		</div>
 		<div class="col-md-3">
 			<label>Placa <span class="text-danger">*</span></label>
-			{!! Form::text('placa', null, ['id' => 'placa', 'class' => 'form-control', 'placeholder' => 'Placa', 'required' => true]) !!}
+			<input type="text" name="placa" value="{{ old('placa', (isset($vehiculo) ? $vehiculo->placa : '')) }}" class="form-control" placeholder="Placa" required>
 		</div>
 	</div>
 </div>
@@ -22,19 +22,19 @@
 	<div class="row">
 		<div class="col-md-3">
 			<label>Serial <span class="text-danger">*</span></label>
-			{!! Form::text('serial', null, ['id' => 'serial', 'class' => 'form-control', 'placeholder' => 'Serial', 'required' => true]) !!}
+			<input type="text" name="serial" value="{{ old('serial', (isset($vehiculo) ? $vehiculo->serial : '')) }}" class="form-control" placeholder="Serial" required>
 		</div>
 		<div class="col-md-3">
 			<label>Carrocería <span class="text-danger">*</span></label>
-			{!! Form::text('carroceria', null, ['id' => 'carroceria', 'class' => 'form-control', 'placeholder' => 'Carroceria', 'required' => true]) !!}
+			<input type="text" name="carroceria" value="{{ old('carroceria', (isset($vehiculo) ? $vehiculo->carroceria : '')) }}" class="form-control" placeholder="Carroceria" required>
 		</div>
 		<div class="col-md-3">
 			<label>Serial del motor <span class="text-danger">*</span></label>
-			{!! Form::text('serial_motor', null, ['id' => 'serial_motor', 'class' => 'form-control', 'placeholder' => 'Serial del motor', 'required' => true]) !!}
+			<input type="text" name="serial_motor" value="{{ old('serial_motor', (isset($vehiculo) ? $vehiculo->serial_motor : '')) }}" class="form-control" placeholder="Serial del motor" required>
 		</div>
 		<div class="col-md-3">
 			<label>Color <span class="text-danger">*</span></label>
-			{!! Form::text('color', null, ['id' => 'color', 'class' => 'form-control', 'placeholder' => 'Color', 'required' => true]) !!}
+			<input type="text" name="color" value="{{ old('color', (isset($vehiculo) ? $vehiculo->color : '')) }}" class="form-control" placeholder="Color" required>
 		</div>
 	</div>
 </div>
@@ -42,11 +42,15 @@
 	<div class="row">
 		<div class="col-md-6">
 			<label>Departamento <span class="text-danger">*</span></label>
-			{!! Form::select('departamento', $departamentos, null, ['id' => 'departamento', 'class' => 'form-control', 'required' => true]) !!}
+			<select name="departamento" id="departamento" class="form-control" required>
+				@foreach($departamentos as $key => $label)
+					<option value="{{ $key }}" {{ (string) old('departamento', (isset($vehiculo) ? $vehiculo->departamento : '')) === (string) $key ? 'selected' : '' }}>{{ $label }}</option>
+				@endforeach
+			</select>
 		</div>
 		<div class="col-md-6">
 			<label>Estado <span class="text-danger">*</span></label>
-			{!! Form::textarea('estado', null, ['id' => 'estado', 'class' => 'form-control', 'rows' => '5']) !!}
+			<textarea name="estado" class="form-control" rows="5">{{ old('estado', (isset($vehiculo) ? $vehiculo->estado : '')) }}</textarea>
 		</div>
 	</div>
 </div>

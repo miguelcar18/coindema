@@ -59,8 +59,10 @@
 				@endforeach
 			</tbody>
 		</table>
-		{!! Form::open(array('route' => array('inventarios.destroy', 'USER_ID'), 'method' => 'DELETE', 'role' => 'form', 'id' => 'form-delete')) !!}
-        {!! Form::close() !!}
+		<form action="{{ route('inventarios.destroy', 'USER_ID') }}" method="post" role="form" id="form-delete">
+			@method('DELETE')
+			@csrf
+        </form>
 	</div>
 	<!-- /basic datatable -->
 @stop

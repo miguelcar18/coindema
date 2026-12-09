@@ -27,7 +27,9 @@
 			<h5 class="panel-title">Datos del permiso</h5>
 		</div>
 	</div>
-    {!! Form::open(['route' => ['permisos.destroy', $permiso->id], 'method' =>'DELETE', 'id' => 'form-eliminar-permiso', 'onSubmit' => 'return confirm(\'\\u00bfEst\\u00e1 realmente seguro(a) de eliminar este permiso?\')']) !!}
+    <form action="{{ route('permisos.destroy', $permiso->id) }}" method="post" id="form-eliminar-permiso" onSubmit="{ 'return confirm(\'\\u00bfEst\\u00e1 realmente seguro(a) de eliminar este permiso?\')'] }">
+						@method('DELETE')
+						@csrf
     <div class="table-responsive">
         <table class="table table-bordered table-striped table-hover table-lg">
             <tbody>
@@ -110,6 +112,6 @@
             </tbody>
         </table>
     </div>
-    {!! Form::close() !!}
+    </form>
 	<!-- /basic table -->
 @stop

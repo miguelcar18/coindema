@@ -3,29 +3,29 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Routing\Route;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Comunicacion;
-use Session;
+use Illuminate\Support\Facades\Session;
 use App;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
-use Input;
-use Redirect;
-use Response;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Response;
 
-class ComunicacionController extends Controller
+class ComunicacionController extends Controller implements HasMiddleware
 {
-    public function __construct(){
-        //middleware para autorizar acciones
-        $this->middleware('auth');
-        $this->beforeFilter('@find');
+    protected $comunicacion;
+    public static function middleware(): array
+    {
+        return ['auth'];
     }
-
-    public function find(Route $route){
-        $this->comunicacion = Comunicacion::find($route->getParameter('comunicaciones'));
+    private function findModel($id): void
+    {
+        $this->comunicacion = Comunicacion::findOrFail($id);
     }
 
     /**
@@ -82,6 +82,7 @@ class ComunicacionController extends Controller
      */
     public function show($id)
     {
+        $this->findModel($id);
         return view('comunicaciones.show', ['comunicacion' => $this->comunicacion]);
     }
 
@@ -93,6 +94,7 @@ class ComunicacionController extends Controller
      */
     public function edit($id)
     {
+        $this->findModel($id);
         return view('comunicaciones.edit', ['comunicacion' => $this->comunicacion]);
     }
 
@@ -105,6 +107,7 @@ class ComunicacionController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $this->findModel($id);
         if($request->ajax())
         {
             $campos = [
@@ -120,7 +123,7 @@ class ComunicacionController extends Controller
             return response()->json([
                 'nuevoContenido' => $campos           
             ]);
-        }
+    }
     }
 
     /**
@@ -131,19 +134,20 @@ class ComunicacionController extends Controller
      */
     public function destroy($id)
     {
+        $this->findModel($id);
         if (is_null ($this->comunicacion))
-            \App::abort(404);
+            abort(404);
 
         $this->comunicacion->delete();
 
-        if (\Request::ajax())
+        if (request()->ajax())
         {
             return Response::json(array (
                 'success' => true,
                 'msg'     => 'Comunicación "' . $this->comunicacion->numero_oficio . '" eliminada satisfactoriamente',
                 'id'      => $this->comunicacion->id
             ));
-        }
+    }
         else
         {
             $mensaje = 'Comunicación "'.$this->comunicacion->numero_oficio.'" eliminada satisfactoriamente';
@@ -246,8 +250,8 @@ class ComunicacionController extends Controller
             }
             $comunicaciones = $comunicaciones->get();
         }
-        $view =  \View::make('pdf.resultadoComunicacion', compact('comunicaciones', 'orden', 'fecha', 'numero_oficio', 'de', 'para', 'asunto'))->render();
-        $pdf = \App::make('dompdf.wrapper');
+        $view =  view('pdf.resultadoComunicacion', compact('comunicaciones', 'orden', 'fecha', 'numero_oficio', 'de', 'para', 'asunto'))->render();
+        $pdf = app('dompdf.wrapper');
         $pdf->loadHTML($view);
         return $pdf->stream();
     }

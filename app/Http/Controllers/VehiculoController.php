@@ -3,30 +3,30 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Routing\Route;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Departamento;
 use App\Vehiculo;
-use Session;
+use Illuminate\Support\Facades\Session;
 use App;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
-use Input;
-use Redirect;
-use Response;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Response;
 
-class VehiculoController extends Controller
+class VehiculoController extends Controller implements HasMiddleware
 {
-    public function __construct(){
-        //middleware para autorizar acciones
-        $this->middleware('auth');
-        $this->beforeFilter('@find');
+    protected $vehiculo;
+    public static function middleware(): array
+    {
+        return ['auth'];
     }
-
-    public function find(Route $route){
-        $this->vehiculo = Vehiculo::find($route->getParameter('vehiculos'));
+    private function findModel($id): void
+    {
+        $this->vehiculo = Vehiculo::findOrFail($id);
     }
 
     /**
@@ -88,6 +88,7 @@ class VehiculoController extends Controller
      */
     public function show($id)
     {
+        $this->findModel($id);
         return view('vehiculos.show', ['vehiculo' => $this->vehiculo]);
     }
 
@@ -99,6 +100,7 @@ class VehiculoController extends Controller
      */
     public function edit($id)
     {
+        $this->findModel($id);
         $departamentos = array('' => "Seleccione") + \DB::table('departamentos')->orderBy('nombre', 'asc')->lists('nombre','id');
         return view('vehiculos.edit', ['vehiculo' => $this->vehiculo, 'departamentos' => $departamentos]);
     }
@@ -112,6 +114,7 @@ class VehiculoController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $this->findModel($id);
         if($request->ajax())
         {
             $campos = [
@@ -131,7 +134,7 @@ class VehiculoController extends Controller
             return response()->json([
                 'nuevoContenido' => $campos           
             ]);
-        }
+    }
     }
 
     /**
@@ -142,19 +145,20 @@ class VehiculoController extends Controller
      */
     public function destroy($id)
     {
+        $this->findModel($id);
         if (is_null ($this->vehiculo))
-            \App::abort(404);
+            abort(404);
 
         $this->vehiculo->delete();
 
-        if (\Request::ajax())
+        if (request()->ajax())
         {
             return Response::json(array (
                 'success' => true,
                 'msg'     => 'Vehiculo de placa "' . $this->vehiculo->placa . '" eliminado satisfactoriamente',
                 'id'      => $this->vehiculo->id
             ));
-        }
+    }
         else
         {
             $mensaje = 'Vehiculo de placa "'.$this->vehiculo->placa.'" eliminado satisfactoriamente';
@@ -304,8 +308,8 @@ class VehiculoController extends Controller
             }
             $vehiculos = $vehiculos->get();
         }
-        $view =  \View::make('pdf.resultadoVehiculo', compact('vehiculos', 'unidad', 'marca', 'modelo', 'placa', 'serial', 'carroceria', 'serial_motor', 'color', 'departamento', 'estado', 'nombreDep'))->render();
-        $pdf = \App::make('dompdf.wrapper');
+        $view =  view('pdf.resultadoVehiculo', compact('vehiculos', 'unidad', 'marca', 'modelo', 'placa', 'serial', 'carroceria', 'serial_motor', 'color', 'departamento', 'estado', 'nombreDep'))->render();
+        $pdf = app('dompdf.wrapper');
         $pdf->loadHTML($view);
         return $pdf->stream();
     }

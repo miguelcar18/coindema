@@ -2,11 +2,11 @@
 	<div class="row">
 		<div class="col-md-6">
 			<label>Nombre <span class="text-danger">*</span></label>
-			{!! Form::text('nombre', null, ['id' => 'nombre', 'class' => 'form-control', 'required' => true]) !!}
+			<input type="text" name="nombre" value="{{ old('nombre', (isset($departamento) ? $departamento->nombre : '')) }}" class="form-control" required>
 		</div>
 		<div class="col-md-6">
 			<label>Notas</label>
-			{!! Form::textarea('notas', null, ['id' => 'notas', 'class' => 'form-control', 'rows' => '5']) !!}
+			<textarea name="notas" class="form-control" rows="5">{{ old('notas', (isset($departamento) ? $departamento->notas : '')) }}</textarea>
 		</div>
 	</div>
 </div>

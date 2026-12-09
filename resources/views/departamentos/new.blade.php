@@ -30,12 +30,13 @@
 					<h6 class="panel-title">Agregar departamento</h6>
 				</div>
 				<div class="panel-body">
-					{!! Form::open(['route' => 'departamentos.store', 'method' => 'POST', 'class' => 'form-validate-general', 'id' => 'departamentoForm']) !!}
+					<form action="{{ route('departamentos.store') }}" method="post" class="form-validate-general" id="departamentoForm">
+						@csrf
 						@include('departamentos.form.departamentoForm')
 						<div class="text-right">
-					    	{!! Form::button('Agregar <i class="icon-arrow-right14 position-right"></i>', ['type' => 'submit', 'class' => 'btn btn-primary', 'data' => '1', 'id' => 'submit']) !!}
+					    	<button class="btn btn-primary" data="1" id="submit">Agregar <i class="icon-arrow-right14 position-right"></i></button>
 					    </div>
-					{!! Form::close() !!}
+					</form>
 				</div>
 			</div>
 			<!-- /profile info -->

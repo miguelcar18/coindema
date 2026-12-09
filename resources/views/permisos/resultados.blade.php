@@ -89,7 +89,8 @@
 				@endforeach
 			</tbody>
 		</table>
-        {!! Form::open(['route' => 'permisos.pdfResultados', 'method' => 'POST', 'class' => 'form-validate-general', 'target' => '_blank']) !!}
+        <form action="{{ route('permisos.pdfResultados') }}" method="post" class="form-validate-general" target="{ '_blank'] }">
+						@csrf
             <input type="hidden" name="tipo_permiso" value="{{ $tipo_permiso }}">
             <input type="hidden" name="desde" value="{{ $desdeSql }}">
             <input type="hidden" name="hasta" value="{{ $hastaSql }}">
@@ -97,9 +98,9 @@
             <input type="hidden" name="aprobacion" value="{{ $aprobacion }}">
             @if(count($permisos) > 0)
             <div class="text-right" style="padding: 20px 5px 20px 0">
-                {!! Form::button('<i class="icon-file-pdf position-right"></i> Ver Archivo PDF', ['type' => 'submit', 'class' => 'btn btn-primary', 'id' => 'submit']) !!}
+                <button class="btn btn-primary" id="submit"><i class="icon-file-pdf position-right"></i> Ver Archivo PDF</button>
             </div>
             @endif
-        {!! Form::close() !!}
+        </form>
 	</div>
 @stop
