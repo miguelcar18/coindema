@@ -27,6 +27,6 @@ class Inventory extends Model
      */
     public function department(): BelongsTo
     {
-        return $this->belongsTo(Department::class, 'departamento');
+        return $this->belongsTo(Department::class);
     }
 }

@@ -11,5 +11,8 @@ class Department extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['nombre', 'notas'];
+    protected $fillable = [
+        'nombre',
+        'notas',
+    ];
 }
