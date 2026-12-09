@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Resultados consulta de vehículos @stop
+@section('titulo') {{ __('app.modules.vehicles.results') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,10 +8,10 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">Vehiculos</span> - Listado de vehículos</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.vehicles.name') }}</span> - {{ __('app.modules.vehicles.list') }}</h4>
 				<ul class="breadcrumb position-right">
-					<li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-					<li class="active">Resultados de vehículos</li>
+					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+					<li class="active">{{ __('app.modules.vehicles.results') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -23,38 +23,38 @@
 	<div class="panel panel-flat">
 		<div class="panel-heading">
 			<h5 class="panel-title">
-                Resultado de vehículos según consulta (
+                {{ __('app.modules.vehicles.results') }} (
                     @if($unidad != "")
-                        Unidad: {{ $unidad }},
+                        {{ __('app.fields.unit') }}: {{ $unidad }},
                     @endif 
                     @if($marca != "")
-                        Marca: {{ $marca }}, 
+                        {{ __('app.fields.brand') }}: {{ $marca }}, 
                     @endif
                     @if($modelo != "")
-                        Modelo: {{ $modelo }}, 
+                        {{ __('app.fields.model') }}: {{ $modelo }}, 
                     @endif
                     @if($placa != "")
-                        Placa: {{ $placa }}, 
+                        {{ __('app.fields.plate') }}: {{ $placa }}, 
                     @endif
                     @if($color != "")
-                        Color: {{ $color }}, 
+                        {{ __('app.fields.color') }}: {{ $color }}, 
                     @endif
                     @if($departamento != "")
-                        Departamento: {{ $nombreDep }}
+                        {{ __('app.fields.department') }}: {{ $nombreDep }}
                     @endif
                 )<br>
-                Total de resultados: {{ count($vehiculos) }} 
+                {{ __('app.common.total_results') }}: {{ count($vehiculos) }} 
             </h5>
 		</div>
 		<table class="table datatable-basic" id="tabla">
 			<thead>
 				<tr>
-					<th>Unidad</th>
-					<th>Marca</th>
-                    <th>Modelo</th>
-                    <th>Placa</th>
-                    <th>Color</th>
-                    <th>Departamento</th>
+					<th>{{ __('app.fields.unit') }}</th>
+					<th>{{ __('app.fields.brand') }}</th>
+                    <th>{{ __('app.fields.model') }}</th>
+                    <th>{{ __('app.fields.plate') }}</th>
+                    <th>{{ __('app.fields.color') }}</th>
+                    <th>{{ __('app.fields.department') }}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -65,12 +65,12 @@
                     <td>{{ $vehiculo->modelo }}</td>
                     <td>{{ $vehiculo->placa }}</td>
                     <td>{{ $vehiculo->color }}</td>
-                    <td>{{ $vehiculo->nombreDepartamento->nombre }}</td>
+                    <td>{{ $vehiculo->department->nombre }}</td>
 				</tr>
 				@endforeach
 			</tbody>
 		</table>
-        <form action="{{ route('vehiculos.pdfResultados') }}" method="post" class="form-validate-general" target="{ '_blank'] }">
+        <form action="{{ route('vehiculos.pdfResultados') }}" method="post" class="form-validate-general" target="_blank">
 						@csrf
             <input type="hidden" name="unidad" value="{{ $unidad }}">
             <input type="hidden" name="marca" value="{{ $marca }}">

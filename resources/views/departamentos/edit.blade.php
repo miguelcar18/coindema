@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Editar departamento @stop
+@section('titulo') {{ __('app.modules.departments.edit') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,11 +8,11 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">Departamentos</span> - Editar departamento</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.departments.name') }}</span> - {{ __('app.modules.departments.edit') }}</h4>
 				<ul class="breadcrumb position-right">
-					<li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-					<li><a href="{{ URL::route('departamentos.index') }}">Departamentos</a></li>
-					<li class="active">Editar departamento</li>
+					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+					<li><a href="{{ URL::route('departamentos.index') }}">{{ __('app.modules.departments.name') }}</a></li>
+					<li class="active">{{ __('app.modules.departments.edit') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -27,7 +27,7 @@
 			<!-- Profile info -->
 			<div class="panel panel-flat">
 				<div class="panel-heading">
-					<h6 class="panel-title">Editar departamento</h6>
+					<h6 class="panel-title">{{ __('app.modules.departments.edit') }}</h6>
 				</div>
 				<div class="panel-body">
 					<form action="{{ route('departamentos.update', $departamento->id) }}" method="post" class="form-validate-general">
@@ -35,7 +35,7 @@
 						@csrf
 						@include('departamentos.form.departamentoForm')
 						<div class="text-right">
-					    	<button class="btn btn-primary" data="0" id="submit">Editar <i class="icon-arrow-right14 position-right"></i></button>
+					    	<button class="btn btn-primary" data="0" id="submit">{{ __('app.common.edit') }} <i class="icon-arrow-right14 position-right"></i></button>
 					    </div>
 					</form>
 				</div>

@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Datos del registro @stop
+@section('titulo') {{ __('app.modules.inventory.data') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,11 +8,11 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">Inventario</span> - Mostrar datos</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.inventory.name') }}</span> - {{ __('app.common.show_data') }}</h4>
 				<ul class="breadcrumb position-right">
-					<li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-					<li><a href="{{ URL::route('inventarios.index') }}">Inventario</a></li>
-					<li class="active">Datos del registro</li>
+					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+					<li><a href="{{ URL::route('inventarios.index') }}">{{ __('app.modules.inventory.name') }}</a></li>
+					<li class="active">{{ __('app.modules.inventory.data') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -24,55 +24,55 @@
 	<!-- Basic table -->
 	<div class="panel panel-flat">
 		<div class="panel-heading">
-			<h5 class="panel-title">Datos del registro</h5>
+			<h5 class="panel-title">{{ __('app.modules.inventory.data') }}</h5>
 		</div>
 	</div>
-    <form action="{{ route('inventarios.destroy', $inventario->id) }}" method="post" id="form-eliminar-inventario" onSubmit="{ 'return confirm(\'\\u00bfEst\\u00e1 realmente seguro(a) de eliminar este registro?\')'] }">
+    <form action="{{ route('inventarios.destroy', $inventario->id) }}" method="post" id="form-eliminar-inventario" onsubmit="return confirm('{{ __('app.modules.inventory.confirm_delete') }}')">
 						@method('DELETE')
 						@csrf
     <div class="table-responsive">
         <table class="table table-bordered table-striped table-hover table-lg">
             <tbody>
                 <tr>
-                    <td class="col-md-3 col-sm-4"><b>Producto:</b></td>
+                    <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.product') }}:</b></td>
                     <td>{{ ucwords(strtolower(utf8_decode($inventario->producto))) }}</td>
                 </tr>
                 <tr>
-                    <td class="col-md-3 col-sm-4"><b>Modelo:</b></td>
+                    <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.model') }}:</b></td>
                     <td>{{ $inventario->modelo }}</td>
                 </tr>
                 <tr>
-                    <td class="col-md-3 col-sm-4"><b>Marca:</b></td>
+                    <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.brand') }}:</b></td>
                     <td>{{ $inventario->marca }}</td>
                 </tr>
                 <tr>
-                    <td class="col-md-3 col-sm-4"><b>Cantidad:</b></td>
+                    <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.quantity') }}:</b></td>
                     <td>{{ $inventario->cantidad }}</td>
                 </tr>
                 <tr>
-                    <td class="col-md-3 col-sm-4"><b>Serial:</b></td>
+                    <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.serial') }}:</b></td>
                     <td>{{ $inventario->serial }}</td>
                 </tr>
                 <tr>
-                    <td class="col-md-3 col-sm-4"><b>Departamento:</b></td>
-                    <td>{{ $inventario->nombreDepartamento->nombre }}</td>
+                    <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.department') }}:</b></td>
+                    <td>{{ $inventario->department->nombre }}</td>
                 </tr>
                 <tr>
-                    <td class="col-md-3 col-sm-4"><b>Observaciones:</b></td>
+                    <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.observations') }}:</b></td>
                     <td>{{ $inventario->observaciones }}</td>
                 </tr>
                 <tr>
-                    <td class="col-md-3 col-sm-4"><b>Acciones:</b></td>
+                    <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.actions') }}:</b></td>
                     <td>
                         <a href="{{ URL::route('inventarios.edit', $inventario->id) }}" class="tooltip-success editar" data-rel="tooltip" objeto="{{$inventario->id}}" style="text-decoration:none;">
                             <span class="btn btn-success"> 
-                                <i class="icon-pencil7"> Editar</i> 
+                                <i class="icon-pencil7"> {{ __('app.common.edit') }}</i> 
                             </span>
                         </a>
                         &nbsp;
-                        <a href="javascript:{}" class="tooltip-error borrar" data-rel="tooltip" objeto="{{$inventario->id}}" style="text-decoration:none;" onclick="return confirmSubmit(document.forms['form-eliminar-inventario'], '¿Está realmente seguro de eliminar este registro?');">
+                        <a href="javascript:{}" class="tooltip-error borrar" data-rel="tooltip" objeto="{{$inventario->id}}" style="text-decoration:none;" onclick="return confirmSubmit(document.forms['form-eliminar-inventario'], '{{ __('app.modules.inventory.confirm_delete') }}');">
                             <span class="btn btn-danger"> 
-                                <i class="icon-trash">&nbsp;Eliminar</i> 
+                                <i class="icon-trash">&nbsp;{{ __('app.common.delete') }}</i> 
                             </span>
                         </a>
                     </td>

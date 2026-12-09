@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Agregar departamento @stop
+@section('titulo') {{ __('app.modules.departments.add') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,11 +8,11 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">Departamentos</span> - Agregar departamento</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.departments.name') }}</span> - {{ __('app.modules.departments.add') }}</h4>
 				<ul class="breadcrumb position-right">
-					<li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-					<li><a href="{{ URL::route('departamentos.index') }}">Departamentos</a></li>
-					<li class="active">Agregar departamento</li>
+					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+					<li><a href="{{ URL::route('departamentos.index') }}">{{ __('app.modules.departments.name') }}</a></li>
+					<li class="active">{{ __('app.modules.departments.add') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -27,14 +27,14 @@
 			<!-- Profile info -->
 			<div class="panel panel-flat">
 				<div class="panel-heading">
-					<h6 class="panel-title">Agregar departamento</h6>
+					<h6 class="panel-title">{{ __('app.modules.departments.add') }}</h6>
 				</div>
 				<div class="panel-body">
 					<form action="{{ route('departamentos.store') }}" method="post" class="form-validate-general" id="departamentoForm">
 						@csrf
 						@include('departamentos.form.departamentoForm')
 						<div class="text-right">
-					    	<button class="btn btn-primary" data="1" id="submit">Agregar <i class="icon-arrow-right14 position-right"></i></button>
+					    	<button class="btn btn-primary" data="1" id="submit">{{ __('app.common.add') }} <i class="icon-arrow-right14 position-right"></i></button>
 					    </div>
 					</form>
 				</div>

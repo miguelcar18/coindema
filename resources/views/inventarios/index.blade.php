@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Listado de registros @stop
+@section('titulo') {{ __('app.modules.inventory.list') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,10 +8,10 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">Inventario</span> - Listado de registros</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.inventory.name') }}</span> - {{ __('app.modules.inventory.list') }}</h4>
 				<ul class="breadcrumb position-right">
-					<li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-					<li class="active">Listado de registros</li>
+					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+					<li class="active">{{ __('app.modules.inventory.list') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -23,16 +23,16 @@
 	<!-- Basic datatable -->
 	<div class="panel panel-flat">
 		<div class="panel-heading">
-			<h5 class="panel-title">Inventario registrado</h5>
+			<h5 class="panel-title">{{ __('app.modules.inventory.registered') }}</h5>
 		</div>
 		<table class="table datatable-basic table-striped table-hover" id="tabla">
 			<thead>
 				<tr>
-					<th>Producto</th>
-					<th>Modelo</th>
-					<th>Serial</th>
-					<th>Cantidad</th>
-					<th class="text-center" width="10%">Acciones</th>
+					<th>{{ __('app.fields.product') }}</th>
+					<th>{{ __('app.fields.model') }}</th>
+					<th>{{ __('app.fields.serial') }}</th>
+					<th>{{ __('app.fields.quantity') }}</th>
+					<th class="text-center" width="10%">{{ __('app.fields.actions') }}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -43,15 +43,15 @@
 					<td>{{ $inventario->serial }}</td>
 					<td class="text-right">{{ $inventario->cantidad }}</td>
 					<td class="text-center">
-						<a href="{{ URL::route('inventarios.show', $inventario->id) }}" data-rel="tooltip" title="Mostrar {{ $inventario->serial }}" objeto="{{ $inventario->serial }}"> 
+						<a href="{{ URL::route('inventarios.show', $inventario->id) }}" data-rel="tooltip" title="{{ __('app.common.show') }} {{ $inventario->serial }}" objeto="{{ $inventario->serial }}"> 
                             <span class="btn btn-sm btn-info"> <i class="icon-eye"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="{{ URL::route('inventarios.edit', $inventario->id) }}" class="tooltip-success editar" data-rel="tooltip" title="Editar {{ $inventario->serial }}" objeto="{{ $inventario->serial }}" style="text-decoration:none;"> 
+                        <a href="{{ URL::route('inventarios.edit', $inventario->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $inventario->serial }}" objeto="{{ $inventario->serial }}" style="text-decoration:none;"> 
                             <span class="btn btn-sm btn-warning"> <i class="icon-pencil7"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="#" data-id="{{ $inventario->id }}" class="tooltip-error borrar" data-rel="tooltip" title="Eliminar {{ $inventario->serial }}" objeto="{{ $inventario->id }}"> 
+                        <a href="#" data-id="{{ $inventario->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $inventario->serial }}" objeto="{{ $inventario->id }}"> 
                             <span class="btn btn-sm btn-danger"> <i class="icon-trash"></i> </span> 
                         </a>
 					</td>
@@ -72,25 +72,25 @@
 	<script type="text/javascript">
 		$("#tabla").DataTable({
 			language: {
-	            lengthMenu: 		"Mostrar _MENU_ resultados por página",
-                zeroRecords: 		"Sin resultados",
-                info: 				"Mostrando página _PAGE_ de _PAGES_",
-                infoEmpty: 			"Sin ninguna información",
-                infoFiltered: 		"(Filtrado de _MAX_ resultados totales)",
-                search:         	"Buscar:",
+	            lengthMenu: 		"{{ __('js.datatables.length_menu') }}",
+                zeroRecords: 		"{{ __('js.datatables.zero_records') }}",
+                info: 				"{{ __('js.datatables.info') }}",
+                infoEmpty: 			"{{ __('js.datatables.info_empty') }}",
+                infoFiltered: 		"{{ __('js.datatables.info_filtered') }}",
+                search:         	"{{ __('js.datatables.search') }}",
                 paginate: {
-                    "first":      	"Primero",
-                    "last":       	"Último",
-                    "next":       	"Siguiente",
-                    "previous": 	"Anterior"
+                    "first":      	"{{ __('js.datatables.first') }}",
+                    "last":       	"{{ __('js.datatables.last') }}",
+                    "next":       	"{{ __('js.datatables.next') }}",
+                    "previous": 	"{{ __('js.datatables.previous') }}"
                 }
 	        }
         });
         function mensaje(textoMensaje)
         {
             var alertMessage = '<div class="alert bg-success alert-styled-left">';
-		    alertMessage+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">Cerrar</span></button>';
-		    alertMessage+='<span class="text-bold">Exito! </span> '+textoMensaje;
+		    alertMessage+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">{{ __('app.common.close') }}</span></button>';
+		    alertMessage+='<span class="text-bold">{{ __('app.common.success') }}! </span> '+textoMensaje;
 		    alertMessage+='</div>';
             return alertMessage;
         }
@@ -104,7 +104,7 @@
         if ($('.tooltip-error').length)
         {
            $('.tooltip-error').click(function () {
-                var message = "¿Está realmente seguro(a) de eliminar este registro?";
+                var message = "{{ __('app.modules.inventory.confirm_delete') }}";
                 var id = $(this).data('id');
                 var form = $('#form-delete');
                 var action = form.attr('action').replace('USER_ID', id);

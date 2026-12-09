@@ -33,12 +33,12 @@ class ChangePasswordRequest extends Request
     public function messages()
     {
         return [
-            'password_actual.required' => 'El campo contraseña actual es requerido',
-            'password_actual.min' => 'El mínimo permitido son 4 caracteres',
-            'password.required' => 'El campo nueva contraseña es requerido',
-            'password.min' => 'El mínimo permitido son 4 caracteres',
-            'password_confirmation.required' => 'El campo confirmar nueva contraseña es requerido',
-            'password_confirmation.min' => 'El mínimo permitido son 4 caracteres',
+            'password_actual.required' => __('app.validation.current_password_required'),
+            'password_actual.min' => __('app.validation.current_password_min'),
+            'password.required' => __('app.validation.password_required'),
+            'password.min' => __('app.validation.password_min'),
+            'password_confirmation.required' => __('app.validation.password_confirmation_required'),
+            'password_confirmation.min' => __('app.validation.password_confirmation_min'),
         ];
     }
 

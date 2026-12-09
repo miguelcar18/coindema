@@ -11,6 +11,8 @@
 
 $(function() {
 
+	var T = window.Lang || { validation: {}, messages: {} };
+
 	// Style checkboxes and radios
 	$('.styled').uniform();
 
@@ -75,10 +77,10 @@ $(function() {
             }
         },
         messages: {
-            username: "Ingrese su nombre de usuario",
+            username: T.validation.login_username_required,
             password: {
-            	required: "Ingrese su contraseña",
-            	minlength: jQuery.validator.format("Al menos {0} caracteres requeridos")
+            	required: T.validation.login_password_required,
+            	minlength: jQuery.validator.format(T.validation.login_min_length)
             }
         },
         submitHandler: function () {
@@ -102,8 +104,8 @@ $(function() {
                     if(respuesta.message == "error")
                     {
                         var mensaje = '<div class="alert bg-danger-400 alert-styled-left">';
-                        mensaje+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">Close</span></button>';
-                        mensaje+='<span class="text-semibold">¡Error! </span> Usuario y/o contraseña incorrectos.';
+                        mensaje+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">'+T.messages.close+'</span></button>';
+                        mensaje+='<span class="text-semibold">'+T.messages.error+' </span> '+T.messages.login_failed;
                         mensaje+='</div>';
                         $('div#respuesta').empty();
                         $('div#respuesta').fadeOut(10000).html(mensaje);
@@ -112,7 +114,7 @@ $(function() {
                     else
                     {
                         $('div#respuesta').empty();
-                        window.location = 'http://'+window.location.host+"/coindema/";
+                        window.location = (window.LoginRedirect || '/');
                     }
                 }
             })            

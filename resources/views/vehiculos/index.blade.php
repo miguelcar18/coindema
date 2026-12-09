@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Listado de vehiculos @stop
+@section('titulo') {{ __('app.modules.vehicles.list') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,10 +8,10 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">Vehiculos</span> - Listado de vehiculos</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.vehicles.name') }}</span> - {{ __('app.modules.vehicles.list') }}</h4>
 				<ul class="breadcrumb position-right">
-					<li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-					<li class="active">Listado de vehiculos</li>
+					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+					<li class="active">{{ __('app.modules.vehicles.list') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -23,16 +23,16 @@
 	<!-- Basic datatable -->
 	<div class="panel panel-flat">
 		<div class="panel-heading">
-			<h5 class="panel-title">Vehiculos registrados</h5>
+			<h5 class="panel-title">{{ __('app.modules.vehicles.registered') }}</h5>
 		</div>
 		<table class="table datatable-basic" id="tabla">
 			<thead>
 				<tr>
-					<th>Placa</th>
-					<th>Modelo</th>
-					<th>Marca</th>
-					<th>Color</th>
-					<th class="text-center" width="15%">Acciones</th>
+					<th>{{ __('app.fields.plate') }}</th>
+					<th>{{ __('app.fields.model') }}</th>
+					<th>{{ __('app.fields.brand') }}</th>
+					<th>{{ __('app.fields.color') }}</th>
+					<th class="text-center" width="15%">{{ __('app.fields.actions') }}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -43,15 +43,15 @@
 					<td>{{ $vehiculo->marca }}</td>
 					<td>{{ $vehiculo->color }}</td>
 					<td class="text-center">
-						<a href="{{ URL::route('vehiculos.show', $vehiculo->id) }}" data-rel="tooltip" title="Mostrar {{ $vehiculo->placa }}" objeto="{{ $vehiculo->placa }}"> 
+						<a href="{{ URL::route('vehiculos.show', $vehiculo->id) }}" data-rel="tooltip" title="{{ __('app.common.show') }} {{ $vehiculo->placa }}" objeto="{{ $vehiculo->placa }}"> 
                             <span class="btn btn-sm btn-info"> <i class="icon-eye"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="{{ URL::route('vehiculos.edit', $vehiculo->id) }}" class="tooltip-success editar" data-rel="tooltip" title="Editar {{ $vehiculo->placa }}" objeto="{{ $vehiculo->placa }}" style="text-decoration:none;"> 
+                        <a href="{{ URL::route('vehiculos.edit', $vehiculo->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $vehiculo->placa }}" objeto="{{ $vehiculo->placa }}" style="text-decoration:none;"> 
                             <span class="btn btn-sm btn-warning"> <i class="icon-pencil7"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="#" data-id="{{ $vehiculo->id }}" class="tooltip-error borrar" data-rel="tooltip" title="Eliminar {{ $vehiculo->placa }}" objeto="{{ $vehiculo->id }}"> 
+                        <a href="#" data-id="{{ $vehiculo->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $vehiculo->placa }}" objeto="{{ $vehiculo->id }}"> 
                             <span class="btn btn-sm btn-danger"> <i class="icon-trash"></i> </span> 
                         </a>
 					</td>
@@ -72,25 +72,25 @@
 	<script type="text/javascript">
 		$("#tabla").DataTable({
 			language: {
-	            lengthMenu: 		"Mostrar _MENU_ resultados por página",
-                zeroRecords: 		"Sin resultados",
-                info: 				"Mostrando página _PAGE_ de _PAGES_",
-                infoEmpty: 			"Sin ninguna información",
-                infoFiltered: 		"(Filtrado de _MAX_ resultados totales)",
-                search:         	"Buscar:",
+	            lengthMenu: 		"{{ __('js.datatables.length_menu') }}",
+                zeroRecords: 		"{{ __('js.datatables.zero_records') }}",
+                info: 				"{{ __('js.datatables.info') }}",
+                infoEmpty: 			"{{ __('js.datatables.info_empty') }}",
+                infoFiltered: 		"{{ __('js.datatables.info_filtered') }}",
+                search:         	"{{ __('js.datatables.search') }}",
                 paginate: {
-                    "first":      	"Primero",
-                    "last":       	"Último",
-                    "next":       	"Siguiente",
-                    "previous": 	"Anterior"
+                    "first":      	"{{ __('js.datatables.first') }}",
+                    "last":       	"{{ __('js.datatables.last') }}",
+                    "next":       	"{{ __('js.datatables.next') }}",
+                    "previous": 	"{{ __('js.datatables.previous') }}"
                 }
 	        }
         });
         function mensaje(textoMensaje)
         {
             var alertMessage = '<div class="alert bg-success alert-styled-left">';
-		    alertMessage+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">Cerrar</span></button>';
-		    alertMessage+='<span class="text-bold">Exito! </span> '+textoMensaje;
+		    alertMessage+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">{{ __('app.common.close') }}</span></button>';
+		    alertMessage+='<span class="text-bold">{{ __('app.common.success') }}! </span> '+textoMensaje;
 		    alertMessage+='</div>';
             return alertMessage;
         }
@@ -104,7 +104,7 @@
         if ($('.tooltip-error').length)
         {
            $('.tooltip-error').click(function () {
-                var message = "¿Está realmente seguro(a) de eliminar este vehiculo?";
+                var message = "{{ __('app.modules.vehicles.confirm_delete') }}";
                 var id = $(this).data('id');
                 var form = $('#form-delete');
                 var action = form.attr('action').replace('USER_ID', id);

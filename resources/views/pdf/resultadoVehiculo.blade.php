@@ -1,7 +1,7 @@
-<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<html xml:lang="{{ str_replace('_', '-', app()->getLocale()) }}" xmlns="http://www.w3.org/1999/xhtml" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-        <title>Resultados de consulta de vehículos</title>
+        <title>{{ __('app.pdf.result_title_vehicles') }}</title>
         <link href="{{ asset('assets/images/favicon.ico') }}" rel="shortcut icon">
         <link rel="stylesheet" href="{{ asset('assets/css/pdf.css') }}">
     </head>
@@ -14,38 +14,38 @@
                             <img src="{{ asset('assets/images/logo_udo.jpg') }}" width="100px" height="auto" style="float: right; margin: 0.5em;">
                         </td>
                         <td style="width:80%; text-align: left; margin-left: 0.5em;">
-                            <b>UNIVERSIDAD DE ORIENTE</b>
+                            <b>{{ __('app.pdf.institution') }}</b>
                             <br>
-                            <b>NÚCLEO MONAGAS</b>
+                            <b>{{ __('app.pdf.nucleus') }}</b>
                             <br>
-                            <b>COORDINACIÓN DE SERVICIOS GENERALES (GUARITOS)</b>
+                            <b>{{ __('app.pdf.coordination') }}</b>
                             <br>
-                            <b>MATURÍN - MONAGAS</b>
+                            <b>{{ __('app.pdf.city') }}</b>
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: center; font-size:18px; padding: 10px 0 0 0;" colspan="2">
                             @if($unidad == "" && $marca == "" && $modelo == "" && $placa == "" && $serial == "" && $carroceria == "" && $serial_motor == "" && $color == "" && $departamento == "" && $estado == "")
-                                <b>LISTADO TOTAL DE VEHÍCULOS</b><br><br>
+                                <b>{{ __('app.pdf.list_total_vehicles') }}</b><br><br>
                             @else
-                            <b>LISTADO DE VEHÍCULOS <br>(
+                            <b>{{ __('app.pdf.list_vehicles') }} <br>(
                                 @if($unidad != "")
-                                    Unidad: {{ $unidad }},
+                                    {{ __('app.fields.unit') }}: {{ $unidad }},
                                 @endif 
                                 @if($marca != "")
-                                    Marca: {{ $marca }}, 
+                                    {{ __('app.fields.brand') }}: {{ $marca }}, 
                                 @endif
                                 @if($modelo != "")
-                                    Modelo: {{ $modelo }}, 
+                                    {{ __('app.fields.model') }}: {{ $modelo }}, 
                                 @endif
                                 @if($placa != "")
-                                    Placa: {{ $placa }}, 
+                                    {{ __('app.fields.plate') }}: {{ $placa }}, 
                                 @endif
                                 @if($color != "")
-                                    Color: {{ $color }}, 
+                                    {{ __('app.fields.color') }}: {{ $color }}, 
                                 @endif
                                 @if($departamento != "")
-                                    Departamento: {{ $nombreDep }}
+                                    {{ __('app.fields.department') }}: {{ $nombreDep }}
                                 @endif
                             )</b>
                             @endif
@@ -53,7 +53,7 @@
                     </tr>
                     <tr>
                         <td style="text-align: right; font-size:14px" colspan="2">
-                            Fecha: {{ date("d/m/Y") }}<br>
+                            {{ __('app.pdf.date') }}: {{ date("d/m/Y") }}<br>
                         </td>
                     </tr>
                 </tbody>
@@ -61,12 +61,12 @@
             <table cellpadding="2" cellspacing="0" border="0" width="100%">
                 <thead>
                     <tr style="background-color: #6699ff; color: white; border: 1px solid black">
-                        <th style="width: 16%;">Unidad</th>
-                        <th style="width: 16%;">Marca</th>
-                        <th style="width: 16%;">Modelo</th>
-                        <th style="width: 16%;">Placa</th>
-                        <th style="width: 16%;">Color</th>
-                        <th style="width: 20%;">Departamento</th>
+                        <th style="width: 16%;">{{ __('app.fields.unit') }}</th>
+                        <th style="width: 16%;">{{ __('app.fields.brand') }}</th>
+                        <th style="width: 16%;">{{ __('app.fields.model') }}</th>
+                        <th style="width: 16%;">{{ __('app.fields.plate') }}</th>
+                        <th style="width: 16%;">{{ __('app.fields.color') }}</th>
+                        <th style="width: 20%;">{{ __('app.fields.department') }}</th>
                     </tr>
                 </thead>
             </table>
@@ -94,7 +94,7 @@
                         {{ $vehiculo->color }}
                     </td>
                     <td style="width: 20%;">
-                        {{ $vehiculo->nombreDepartamento->nombre }}
+                        {{ $vehiculo->department->nombre }}
                     </td>
                 </tr>
                 @endforeach

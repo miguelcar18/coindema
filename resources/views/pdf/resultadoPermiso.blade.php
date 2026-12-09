@@ -1,7 +1,7 @@
-<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<html xml:lang="{{ str_replace('_', '-', app()->getLocale()) }}" xmlns="http://www.w3.org/1999/xhtml" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-        <title>Resultados de consulta de permisos</title>
+        <title>{{ __('app.pdf.result_title_permits') }}</title>
         <link href="{{ asset('assets/images/favicon.ico') }}" rel="shortcut icon">
         <link rel="stylesheet" href="{{ asset('assets/css/pdf.css') }}">
     </head>
@@ -14,46 +14,46 @@
                             <img src="{{ asset('assets/images/logo_udo.jpg') }}" width="100px" height="auto" style="float: right; margin: 0.5em;">
                         </td>
                         <td style="width:80%; text-align: left; margin-left: 0.5em;">
-                            <b>UNIVERSIDAD DE ORIENTE</b>
+                            <b>{{ __('app.pdf.institution') }}</b>
                             <br>
-                            <b>NÚCLEO MONAGAS</b>
+                            <b>{{ __('app.pdf.nucleus') }}</b>
                             <br>
-                            <b>COORDINACIÓN DE SERVICIOS GENERALES (GUARITOS)</b>
+                            <b>{{ __('app.pdf.coordination') }}</b>
                             <br>
-                            <b>MATURÍN - MONAGAS</b>
+                            <b>{{ __('app.pdf.city') }}</b>
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: center; font-size:18px; padding: 10px 0 0 0;" colspan="2">
                             @if($tipo_permiso == "" && $desde == "" && $hasta == "" && $suplente == "" && $aprobacion == "")
-                            <b>LISTADO TOTAL DE PERMISOS</b><br><br>
+                            <b>{{ __('app.pdf.list_total_permits') }}</b><br><br>
                             @else
-                            <b>LISTADO DE PERMISOS <br>(
+                            <b>{{ __('app.pdf.list_permits') }} <br>(
                                 @if($tipo_permiso != "")
-                                    Permisos {{ $tipo_permiso }},
+                                    {{ __('app.fields.permit_type') }}: {{ $tipo_permiso }},
                                 @endif 
                                 @if($desde != "")
                                     {{--*/ $separarDesde =  explode('-', $desde) /*--}}
                                     {{--*/ $fechaDesde=  $separarDesde[2].'/'.$separarDesde[1].'/'.$separarDesde[0] /*--}}
-                                    Desde el {{ $fechaDesde }}, 
+                                    {{ __('app.fields.since') }} {{ $fechaDesde }}, 
                                 @endif
                                 @if($hasta != "")
                                     {{--*/ $separarHasta =  explode('-', $hasta) /*--}}
                                     {{--*/ $fechaHasta=  $separarHasta[2].'/'.$separarHasta[1].'/'.$separarHasta[0] /*--}}
-                                    Hasta el {{ $fechaHasta }}, 
+                                    {{ __('app.fields.until') }} {{ $fechaHasta }}, 
                                 @endif
                                 @if($suplente != "")
                                     @if($suplente == 1)
-                                        Con suplentes
+                                        {{ __('app.status.with_substitutes') }}
                                     @elseif($suplente == 0)
-                                        Sin suplentes
+                                        {{ __('app.status.without_substitutes') }}
                                     @endif
                                 @endif
                                 @if($aprobacion != "")
                                     @if($aprobacion == 1)
-                                        Aprobados
+                                        {{ __('app.status.approved_plural') }}
                                     @elseif($aprobacion == 0)
-                                        Reprobados
+                                        {{ __('app.status.rejected_plural') }}
                                     @endif
                                 @endif
                             )</b>
@@ -62,7 +62,7 @@
                     </tr>
                     <tr>
                         <td style="text-align: right; font-size:14px" colspan="2">
-                            Fecha: {{ date("d/m/Y") }}<br>
+                            {{ __('app.pdf.date') }}: {{ date("d/m/Y") }}<br>
                         </td>
                     </tr>
                 </tbody>
@@ -70,12 +70,12 @@
             <table cellpadding="2" cellspacing="0" border="0" width="100%">
                 <thead>
                     <tr style="background-color: #6699ff; color: white; border: 1px solid black">
-                        <th style="text-align: left; width: 12%">Cédula</th>
-                        <th style="text-align: left; width: 34%">Nombre y apellido</th>
-                        <th style="text-align: left; width: 18%">Tipo de permiso</th>
-                        <th style="width: 12%">Desde</th>
-                        <th style="width: 12%">Hasta</th>
-                        <th style="width: 12%">Estado</th>
+                        <th style="text-align: left; width: 12%">{{ __('app.fields.id_card') }}</th>
+                        <th style="text-align: left; width: 34%">{{ __('app.fields.full_name') }}</th>
+                        <th style="text-align: left; width: 18%">{{ __('app.fields.permit_type') }}</th>
+                        <th style="width: 12%">{{ __('app.fields.since') }}</th>
+                        <th style="width: 12%">{{ __('app.fields.until') }}</th>
+                        <th style="width: 12%">{{ __('app.fields.status') }}</th>
                     </tr>
                 </thead>
             </table>
@@ -108,9 +108,9 @@
                     </td>
                     <td style="width: 12%; text-align: center">
                         @if($permiso->aprobacion == 1)
-                            Aprobado
+                            {{ __('app.status.approved') }}
                         @elseif($permiso->aprobacion == 0)
-                            Reprobado
+                            {{ __('app.status.rejected') }}
                         @endif
                     </td>
                 </tr>

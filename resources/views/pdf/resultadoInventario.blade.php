@@ -1,7 +1,7 @@
-<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<html xml:lang="{{ str_replace('_', '-', app()->getLocale()) }}" xmlns="http://www.w3.org/1999/xhtml" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-        <title>Resultados de consulta de registros de inventario</title>
+        <title>{{ __('app.pdf.result_title_inventory') }}</title>
         <link href="{{ asset('assets/images/favicon.ico') }}" rel="shortcut icon">
         <link rel="stylesheet" href="{{ asset('assets/css/pdf.css') }}">
     </head>
@@ -14,38 +14,38 @@
                             <img src="{{ asset('assets/images/logo_udo.jpg') }}" width="100px" height="auto">
                         </td>
                         <td style="width:80%; margin-left: 0.5em;">
-                            <b>UNIVERSIDAD DE ORIENTE</b>
+                            <b>{{ __('app.pdf.institution') }}</b>
                             <br>
-                            <b>NÚCLEO MONAGAS</b>
+                            <b>{{ __('app.pdf.nucleus') }}</b>
                             <br>
-                            <b>COORDINACIÓN DE SERVICIOS GENERALES (GUARITOS)</b>
+                            <b>{{ __('app.pdf.coordination') }}</b>
                             <br>
-                            <b>MATURÍN - MONAGAS</b>
+                            <b>{{ __('app.pdf.city') }}</b>
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: center; font-size:18px; padding: 10px 0 0 0;" colspan="2">
                             @if($producto == "" && $modelo == "" && $marca == "" && $cantidad == "" && $serial == "" && $departamento == "")
-                                <b>LISTADO TOTAL DE REGISTROS EN INVENTARIO</b><br><b style="visibility: hidden;">( Producto: equipos, Modelo: modelo, Marca: marca, Serial: serial, Departamento: Almacén )</b>
+                                <b>{{ __('app.pdf.list_total_inventory') }}</b><br><b style="visibility: hidden;">( Producto: equipos, Modelo: modelo, Marca: marca, Serial: serial, Departamento: Almacén )</b>
                             @else
-                            <b>LISTADO DE REGISTROS EN INVENTARIO <br>(
+                            <b>{{ __('app.pdf.list_inventory') }} <br>(
                                 @if($producto != "")
-                                    Producto: {{ $producto }},
+                                    {{ __('app.fields.product') }}: {{ $producto }},
                                 @endif 
                                 @if($modelo != "")
-                                    Modelo: {{ $modelo }}, 
+                                    {{ __('app.fields.model') }}: {{ $modelo }}, 
                                 @endif
                                 @if($marca != "")
-                                    Marca: {{ $marca }}, 
+                                    {{ __('app.fields.brand') }}: {{ $marca }}, 
                                 @endif
                                 @if($cantidad != "")
-                                    Cantidad: {{ $cantidad }}, 
+                                    {{ __('app.fields.quantity') }}: {{ $cantidad }}, 
                                 @endif
                                 @if($serial != "")
-                                    Serial: {{ $serial }}, 
+                                    {{ __('app.fields.serial') }}: {{ $serial }}, 
                                 @endif
                                 @if($departamento != "")
-                                    Departamento: {{ $nombreDep }}
+                                    {{ __('app.fields.department') }}: {{ $nombreDep }}
                                 @endif
                             )</b>
                             @endif
@@ -53,7 +53,7 @@
                     </tr>
                     <tr>
                         <td style="text-align: right; font-size:14px" colspan="2">
-                            Fecha: {{ date("d/m/Y") }}<br>
+                            {{ __('app.pdf.date') }}: {{ date("d/m/Y") }}<br>
                         </td>
                     </tr>
                 </tbody>
@@ -61,12 +61,12 @@
             <table cellpadding="2" cellspacing="0" border="0" width="100%">
                 <thead>
                     <tr style="background-color: #6699ff; color: white; border: 1px solid black">
-                        <th style="width: 13%;">Producto</th>
-                        <th style="width: 15%;">Modelo</th>
-                        <th style="width: 15%;">Marca</th>
-                        <th style="width: 10%;">Cantidad</th>
-                        <th style="width: 15%;">Serial</th>
-                        <th style="width: 32%;">Departamento</th>
+                        <th style="width: 13%;">{{ __('app.fields.product') }}</th>
+                        <th style="width: 15%;">{{ __('app.fields.model') }}</th>
+                        <th style="width: 15%;">{{ __('app.fields.brand') }}</th>
+                        <th style="width: 10%;">{{ __('app.fields.quantity') }}</th>
+                        <th style="width: 15%;">{{ __('app.fields.serial') }}</th>
+                        <th style="width: 32%;">{{ __('app.fields.department') }}</th>
                     </tr>
                 </thead>
             </table>
@@ -94,7 +94,7 @@
                         {{ $inventario->serial }}
                     </td>
                     <td style="width: 32%">
-                        {{ $inventario->nombreDepartamento->nombre }}
+                        {{ $inventario->department->nombre }}
                     </td>
                 </tr>
                 @endforeach

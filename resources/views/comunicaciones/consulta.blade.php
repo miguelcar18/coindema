@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Consulta de comunicaciones @stop
+@section('titulo') {{ __('app.modules.communications.query') }} @stop
 
 @section('cabecera-contenido')
     <!-- Page header -->
@@ -8,11 +8,11 @@
         <!-- Header content -->
         <div class="page-header-content">
             <div class="page-title">
-                <h4><span class="text-semibold">Comunicaciones</span> - Consultar comunicaciones</h4>
+                <h4><span class="text-semibold">{{ __('app.modules.communications.name') }}</span> - {{ __('app.modules.communications.query') }}</h4>
                 <ul class="breadcrumb position-right">
-                    <li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-                    <li><a href="{{ URL::route('comunicaciones.index') }}">Comunicaciones</a></li>
-                    <li class="active">Consultar comunicaciones</li>
+                    <li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+                    <li><a href="{{ URL::route('comunicaciones.index') }}">{{ __('app.modules.communications.name') }}</a></li>
+                    <li class="active">{{ __('app.modules.communications.query') }}</li>
                 </ul>
             </div>
         </div>
@@ -27,14 +27,14 @@
             <!-- Profile info -->
             <div class="panel panel-flat">
                 <div class="panel-heading">
-                    <h6 class="panel-title">Consultar registro de comunicaciones</h6>
+                    <h6 class="panel-title">{{ __('app.modules.communications.query_title') }}</h6>
                 </div>
                 <div class="panel-body">
                     <form action="{{ route('comunicaciones.resultados') }}" method="post" class="form-validate-general" id="comunicacionConsultaForm">
 						@csrf
                         @include('comunicaciones.form.comunicacionConsultaForm')
                         <div class="text-right">
-                            <button class="btn btn-primary" data="1" id="submit"><i class="icon-search4 position-right"></i> Buscar</button>
+                            <button class="btn btn-primary" data="1" id="submit"><i class="icon-search4 position-right"></i> {{ __('app.common.search') }}</button>
                         </div>
                     </form>
                 </div>

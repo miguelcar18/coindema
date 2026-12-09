@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 	<head>
 		<meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>
-			@section('titulo') Inicio @show - Sistema de inventario COINDEMA
+			@section('titulo') {{ __('app.common.home') }} @show - {{ __('app.app_name') }}
 		</title>
 		<link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}" >
 		<!-- Global stylesheets -->
@@ -30,7 +30,7 @@
 		        	{{--*/ $subtitulo .= "<li>$error</li>" /*--}}
 		        @endforeach
 		        {{--*/ $subtitulo .= "</ul>" /*--}}
-		        @include('layouts.messages-alert', ['titulo' => 'Error: ', 'subtitulo' => $subtitulo, 'alerta' => 'error'])
+		        @include('layouts.messages-alert', ['titulo' => __('app.common.error').': ', 'subtitulo' => $subtitulo, 'alerta' => 'error'])
 		    @endif
 		</div>
 		@include('layouts.navbar')
@@ -53,10 +53,10 @@
 							<div class="col-md-12 col-sm-12">
 								<div class="panel panel-flat">
 									<div class="panel-heading">
-										<h5 class="panel-title text-center"><b>Sistema para el control de inventario del Departamento de Mantenimiento (COINDEMA)</b></h5>
+										<h5 class="panel-title text-center"><b>{{ __('app.system_title') }}</b></h5>
 									</div>
 									<div class="panel-body">
-										El Sistema para el control de inventario del Departamento de Mantenimiento perteneciente a la Universidad de Oriente Núcleo Monagas (COINDEMA) es desarrollado con la finalidad de llevar un control adecuado del inventario de maquinarias, materiales, equipos, herramientas y vehículos. También permite el registro y manejo de las comunicaciones realizadas y los permisos tramitados.
+										{{ __('app.system_description') }}
 									</div>
 									@if(isset($cantidadUsuario) and isset($cantidadDepartamento) and isset($cantidadPermiso) and isset($cantidadComunicacion) and isset($cantidadVehiculo) and isset($cantidadEquipo) and isset($cantidadHerramienta) and isset($cantidadMaquinaria) and isset($cantidadMaterial))
 									<div class="container-fluid">
@@ -67,7 +67,7 @@
 														<a class="btn border-brown-800 text-brown-800 btn-flat btn-rounded btn-icon btn-xs valign-text-bottom"><i class="icon-people"></i></a>
 													</li>
 													<li class="text-left">
-														<div class="text-semibold">Total Usuarios</div>
+														<div class="text-semibold">{{ __('app.common.total_users') }}</div>
 														<div class="text-muted">{{ $cantidadUsuario - 1 }}</div>
 													</li>
 												</ul>
@@ -78,7 +78,7 @@
 														<a class="btn border-teal text-teal btn-flat btn-rounded btn-icon btn-xs valign-text-bottom"><i class="icon-office"></i></a>
 													</li>
 													<li class="text-left">
-														<div class="text-semibold">Total Departamentos</div>
+														<div class="text-semibold">{{ __('app.common.total_departments') }}</div>
 														<div class="text-muted">{{ $cantidadDepartamento }}</div>
 													</li>
 												</ul>
@@ -89,7 +89,7 @@
 														<a class="btn border-purple-800 text-purple-800 btn-flat btn-rounded btn-icon btn-xs valign-text-bottom"><i class="icon-bookmark4"></i></a>
 													</li>
 													<li class="text-left">
-														<div class="text-semibold">Total Permisos</div>
+														<div class="text-semibold">{{ __('app.common.total_permits') }}</div>
 														<div class="text-muted">{{ $cantidadPermiso }}</div>
 													</li>
 												</ul>
@@ -102,7 +102,7 @@
 														<a class="btn border-slate-400 text-slate-400 btn-flat btn-rounded btn-icon btn-xs valign-text-bottom"><i class="icon-archive"></i></a>
 													</li>
 													<li class="text-left">
-														<div class="text-semibold">Total Comunicaciones</div>
+														<div class="text-semibold">{{ __('app.common.total_communications') }}</div>
 														<div class="text-muted">{{ $cantidadComunicacion }}</div>
 													</li>
 												</ul>
@@ -113,7 +113,7 @@
 														<a class="btn border-indigo-400 text-indigo-400 btn-flat btn-rounded btn-icon btn-xs valign-text-bottom"><i class="icon-car"></i></a>
 													</li>
 													<li class="text-left">
-														<div class="text-semibold">Total Vehículos</div>
+														<div class="text-semibold">{{ __('app.common.total_vehicles') }}</div>
 														<div class="text-muted">{{ $cantidadVehiculo }}</div>
 													</li>
 												</ul>
@@ -124,7 +124,7 @@
 														<a class="btn border-warning-400 text-warning-400 btn-flat btn-rounded btn-icon btn-xs valign-text-bottom"><i class="icon-box"></i></a>
 													</li>
 													<li class="text-left">
-														<div class="text-semibold">Total Equipos</div>
+														<div class="text-semibold">{{ __('app.common.total_equipment') }}</div>
 														<div class="text-muted">{{ $cantidadEquipo }}</div>
 													</li>
 												</ul>
@@ -137,7 +137,7 @@
 														<a class="btn border-green-800 text-green-800 btn-flat btn-rounded btn-icon btn-xs valign-text-bottom"><i class="icon-wrench"></i></a>
 													</li>
 													<li class="text-left">
-														<div class="text-semibold">Total Herramientas</div>
+														<div class="text-semibold">{{ __('app.common.total_tools') }}</div>
 														<div class="text-muted">{{ $cantidadHerramienta }}</div>
 													</li>
 												</ul>
@@ -148,7 +148,7 @@
 														<a class="btn border-grey-800 text-grey-800 btn-flat btn-rounded btn-icon btn-xs valign-text-bottom"><i class="icon-truck"></i></a>
 													</li>
 													<li class="text-left">
-														<div class="text-semibold">Total Maquinarias</div>
+														<div class="text-semibold">{{ __('app.common.total_machinery') }}</div>
 														<div class="text-muted">{{ $cantidadMaquinaria }}</div>
 													</li>
 												</ul>
@@ -159,7 +159,7 @@
 														<a class="btn border-danger-800 text-danger-800 btn-flat btn-rounded btn-icon btn-xs valign-text-bottom"><i class="icon-package"></i></a>
 													</li>
 													<li class="text-left">
-														<div class="text-semibold">Total Materiales</div>
+														<div class="text-semibold">{{ __('app.common.total_materials') }}</div>
 														<div class="text-muted">{{ $cantidadMaterial }}</div>
 													</li>
 												</ul>
@@ -218,6 +218,9 @@
 		<script type="text/javascript" src="{{ asset('assets/js/plugins/forms/selects/bootstrap_multiselect.js') }}"></script>
 		<script type="text/javascript" src="{{ asset('assets/js/plugins/ui/moment/moment.min.js') }}"></script>
 		<script type="text/javascript" src="{{ asset('assets/js/plugins/pickers/daterangepicker.js') }}"></script>
+		<script type="text/javascript">
+			window.Lang = @json(__('js'));
+		</script>
 		<script type="text/javascript" src="{{ asset('assets/js/validate_forms.js') }}"></script>
 		<script type="text/javascript" src="{{ asset('assets/js/plugins/pickers/pickadate/picker.js') }}"></script>
 		<script type="text/javascript" src="{{ asset('assets/js/plugins/pickers/pickadate/picker.date.js') }}"></script>

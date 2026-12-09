@@ -1,3 +1,5 @@
+var T = window.Lang || { validation: {}, messages: {}, pickadate: {} };
+
 /********
     
 $('#username').blur(function(){
@@ -47,16 +49,16 @@ function errorPlacement(error, element){
 
 function mensajeExito(textoMensaje){
     var alertMessage = '<div class="alert bg-success alert-styled-left">';
-    alertMessage+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">Cerrar</span></button>';
-    alertMessage+='<span class="text-bold">Exito! </span> '+textoMensaje;
+    alertMessage+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">' + T.messages.close + '</span></button>';
+    alertMessage+='<span class="text-bold">' + T.messages.success + ' </span> '+textoMensaje;
     alertMessage+='</div>';
     return alertMessage;
 }
 
 function mensajeError(textoMensaje){
     var mensaje = '<div class="alert bg-danger-400 alert-styled-left">';
-    mensaje+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">Cerrar</span></button>';
-    mensaje+='<span class="text-bold">¡Error! </span> '+textoMensaje;
+    mensaje+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">' + T.messages.close + '</span></button>';
+    mensaje+='<span class="text-bold">' + T.messages.error + ' </span> '+textoMensaje;
     mensaje+='</div>';
     return mensaje;
 }
@@ -67,15 +69,15 @@ $(function() {
 
     // Formulario comunicaciones
     $('.pickadate-comunicacion').pickadate({
-        labelMonthNext: 'Ir al mes siguiente',
-        labelMonthPrev: 'Ir al mes anterior',
-        labelMonthSelect: 'Escoja un mes de la lista desplegable',
-        labelYearSelect: 'Escoja un año de la lista desplegable',
-        monthsFull: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
-        weekdaysShort: ['Dom', 'Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab'],
+        labelMonthNext: T.pickadate.month_next,
+        labelMonthPrev: T.pickadate.month_prev,
+        labelMonthSelect: T.pickadate.month_select,
+        labelYearSelect: T.pickadate.year_select,
+        monthsFull: T.pickadate.months_full,
+        weekdaysShort: T.pickadate.weekdays_short,
         format: 'dd/mm/yyyy',
-        today: 'Hoy',
-        clear: 'Limpiar',
+        today: T.pickadate.today,
+        clear: T.pickadate.clear,
         formatSubmit: 'yyyy-mm-dd',
         selectMonths: true,
         selectYears: true
@@ -103,13 +105,13 @@ $(function() {
             }
         },
         messages: {
-            name: "Ingrese un nombre y apellido",
+            name: T.validation.name_required,
             email: {
-                required: "Ingrese un email",
-                email: "Ingrese un email válido"
+                required: T.validation.email_required,
+                email: T.validation.email_invalid
             },
-            username: "Ingrese un nombre de usuario",
-            rol: "Seleccione un rol"
+            username: T.validation.username_required,
+            rol: T.validation.role_required
         },
         ignore: 'input[type=hidden], .select2-search__field',
         errorClass: 'validation-error-label',
@@ -118,7 +120,7 @@ $(function() {
         highlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         unhighlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         errorPlacement: function (error, element){ errorPlacement(error, element); },
-        success: function(label) { label.addClass("validation-valid-label").text("Correcto") }
+        success: function(label) { label.addClass("validation-valid-label").text(T.validation.valid) }
     });
 
     /******* Agregar Usuario *******/
@@ -147,17 +149,17 @@ $(function() {
             }
         },
         messages: {
-            name: "Ingrese un nombre y apellido",
+            name: T.validation.name_required,
             email: {
-                required: "Ingrese un email",
-                email: "Ingrese un email válido"
+                required: T.validation.email_required,
+                email: T.validation.email_invalid
             },
-            username: "Ingrese un nombre de usuario",
-            rol: "Seleccione un rol",
-            password: "Ingrese una contraseña",
+            username: T.validation.username_required,
+            rol: T.validation.role_required,
+            password: T.validation.password_required,
             password_confirmation: {
-                required: "Confirme la contraseña ingresada",
-                equalTo: "Ambas contraseñas deben de ser iguales"
+                required: T.validation.password_confirmation_required,
+                equalTo: T.validation.passwords_mismatch
             }
         },
         submitHandler: function () {
@@ -181,13 +183,13 @@ $(function() {
                     $('div#respuesta').empty();
                     if(respuesta.message == "error")
                     {
-                        var mensaje = mensajeError('Error al ingresar los datos.');
+                        var mensaje = mensajeError(T.messages.error_enter_data);
                         $('div#respuesta').fadeOut(10000).html(mensaje);
                         $('.btn-primary').attr('disabled', false);
                     }
                     else if(respuesta.message == "correcto")
                     {
-                        var alertMessage = mensajeExito('Usuario creado satisfactoriamente.');
+                        var alertMessage = mensajeExito(T.messages.user_created);
                         $('#respuesta').html(alertMessage);
                         $('div#respuesta').fadeIn();
                         $('#addUserForm').reset();
@@ -207,7 +209,7 @@ $(function() {
         highlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         unhighlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         errorPlacement: function (error, element){ errorPlacement(error, element); },
-        success: function(label) { label.addClass("validation-valid-label").text("Correcto") }
+        success: function(label) { label.addClass("validation-valid-label").text(T.validation.valid) }
     });
 
     /******* Cambiar contraseña *******/
@@ -228,16 +230,16 @@ $(function() {
         },
         messages: {
             password_actual: {
-                required: "Ingrese la contraseña actual",
-                minlength: "Ingrese un mínimo de {0} caracteres"
+                required: T.validation.current_password_required,
+                minlength: T.validation.min_length
             },
             password: {
-                required: "Ingrese una nueva contraseña",
-                minlength: "Ingrese un mínimo de {0} caracteres"
+                required: T.validation.new_password_required,
+                minlength: T.validation.min_length
             },
             password_confirmation: {
-                required: "Confirme la nueva contraseña",
-                equalTo: "Ambas contraseñas deben de ser iguales"
+                required: T.validation.confirm_new_password_required,
+                equalTo: T.validation.passwords_mismatch
             }
         },
         submitHandler: function () {
@@ -261,7 +263,7 @@ $(function() {
                     $('#respuesta').empty();
                     if(respuesta.message == "correcto")
                     {
-                        var alertMessage = mensajeExito('Contraseña cambiada satisfactoriamente.');
+                        var alertMessage = mensajeExito(T.messages.password_changed);
                         $('#respuesta').html(alertMessage);
                         $('div#respuesta').fadeIn();
                         $('#passwordForm').reset();
@@ -271,7 +273,7 @@ $(function() {
                     }
                     else if(respuesta.message == "error")
                     {
-                        var alertMessageError = mensajeError('La contraseña acutal ingresada es incorrecta.');
+                        var alertMessageError = mensajeError(T.messages.current_password_incorrect);
                         $('#respuesta').html(alertMessageError);
                         $('div#respuesta').fadeIn();
                         $('.btn-info').attr('disabled', false);
@@ -289,7 +291,7 @@ $(function() {
         highlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         unhighlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         errorPlacement: function (error, element){ errorPlacement(error, element); },
-        success: function(label) { label.addClass("validation-valid-label").text("Correcto") }
+        success: function(label) { label.addClass("validation-valid-label").text(T.validation.valid) }
     });
 
     /******* Formulario vehiculo ******/
@@ -328,34 +330,34 @@ $(function() {
         },
         messages: {
             unidad: {
-                required: "Ingrese una unidad"
+                required: T.validation.unit_required
             },
             marca: {
-                required: "Ingrese una marca"
+                required: T.validation.brand_required
             },
             modelo: {
-                required: "Ingrese un modelo"
+                required: T.validation.model_required
             },
             placa: {
-                required: "Ingrese una placa"
+                required: T.validation.plate_required
             },
             serial: {
-                required: "Ingrese un serial"
+                required: T.validation.serial_required
             },
             carroceria: {
-                required: "Ingrese una carroceria"
+                required: T.validation.body_required
             },
             serial_motor: {
-                required: "Ingrese el serial del motor"
+                required: T.validation.engine_serial_required
             },
             color: {
-                required: "Ingrese el color"
+                required: T.validation.color_required
             },
             departamento: {
-                required: "Seleccione un departamento"
+                required: T.validation.department_required
             },
             estado: {
-                required: "Ingrese la condición del vehiculo"
+                required: T.validation.condition_required
             }
         },
         submitHandler: function () {
@@ -363,12 +365,12 @@ $(function() {
             var cargando = '';
             if($("button#submit").attr('data') == 1)
             {
-                accion = 'agregado';
+                accion = T.messages.action_added;
                 cargando = '<img src="../assets/images/loader.gif" />';
             }
             else if($("button#submit").attr('data') == 0)
             {
-                accion = 'actualizado';
+                accion = T.messages.action_updated;
                 cargando = '<img src="../../assets/images/loader.gif" />';
             }
             var token = $("input[name=_token]").val();
@@ -386,7 +388,7 @@ $(function() {
                     $('.btn-primary').attr('disabled', true);
                 },
                 success:function(respuesta){
-                    var alertMessage = mensajeExito('Vehiculo '+accion+' satisfactoriamente.');
+                    var alertMessage = mensajeExito(T.messages.vehicle_success.replace(':action', accion));
                     $('#respuesta').html(alertMessage);
                     $('div#respuesta').fadeIn();
                     if($("button#submit").attr('data') == 1)
@@ -407,7 +409,7 @@ $(function() {
         highlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         unhighlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         errorPlacement: function (error, element){ errorPlacement(error, element); },
-        success: function(label) { label.addClass("validation-valid-label").text("Correcto") }
+        success: function(label) { label.addClass("validation-valid-label").text(T.validation.valid) }
     });
 
     /******* Formulario inventario ******/
@@ -436,24 +438,24 @@ $(function() {
         },
         messages: {
             producto: {
-                required: "Seleccione un tipo de producto"
+                required: T.validation.product_required
             },
             modelo: {
-                required: "Ingrese un modelo"
+                required: T.validation.model_required
             },
             marca: {
-                required: "Ingrese una marca"
+                required: T.validation.brand_required
             },
             cantidad: {
-                required: "Ingrese una cantidad", 
-                number: "Ingrese solo números",
-                min: "Ingrese una cantidad igual o superior a 1"
+                required: T.validation.quantity_required, 
+                number: T.validation.quantity_numeric,
+                min: T.validation.quantity_min
             },
             serial: {
-                required: "Ingrese un serial"
+                required: T.validation.serial_required
             },
             departamento: {
-                required: "Seleccione un departamento"
+                required: T.validation.department_required
             }
         },
         submitHandler: function () {
@@ -461,12 +463,12 @@ $(function() {
             var cargando = '';
             if($("button#submit").attr('data') == 1)
             {
-                accion = 'agregado';
+                accion = T.messages.action_added;
                 cargando = '<img src="../assets/images/loader.gif" />';
             }
             else if($("button#submit").attr('data') == 0)
             {
-                accion = 'actualizado';
+                accion = T.messages.action_updated;
                 cargando = '<img src="../../assets/images/loader.gif" />';
             }
             var token = $("input[name=_token]").val();
@@ -484,7 +486,7 @@ $(function() {
                     $('.btn-primary').attr('disabled', true);
                 },
                 success:function(respuesta){
-                    var alertMessage = mensajeExito('Registro '+accion+' satisfactoriamente.');
+                    var alertMessage = mensajeExito(T.messages.inventory_success.replace(':action', accion));
                     $('#respuesta').html(alertMessage);
                     $('div#respuesta').fadeIn();
                     if($("button#submit").attr('data') == 1)
@@ -505,7 +507,7 @@ $(function() {
         highlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         unhighlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         errorPlacement: function (error, element){ errorPlacement(error, element); },
-        success: function(label) { label.addClass("validation-valid-label").text("Correcto") }
+        success: function(label) { label.addClass("validation-valid-label").text(T.validation.valid) }
     });
 
     /******* Formulario departamentos */
@@ -517,7 +519,7 @@ $(function() {
         },
         messages: {
             nombre: {
-                required: "Ingrese un nombre"
+                required: T.validation.name_field_required
             }
         },
         submitHandler: function () {
@@ -525,12 +527,12 @@ $(function() {
             var cargando = '';
             if($("button#submit").attr('data') == 1)
             {
-                accion = 'agregado';
+                accion = T.messages.action_added;
                 cargando = '<img src="../assets/images/loader.gif" />';
             }
             else if($("button#submit").attr('data') == 0)
             {
-                accion = 'actualizado';
+                accion = T.messages.action_updated;
                 cargando = '<img src="../../assets/images/loader.gif" />';
             }
             var token = $("input[name=_token]").val();
@@ -548,7 +550,7 @@ $(function() {
                     $('.btn-primary').attr('disabled', true);
                 },
                 success:function(respuesta){
-                    var alertMessage = mensajeExito('Departamento '+accion+' satisfactoriamente.');
+                    var alertMessage = mensajeExito(T.messages.department_success.replace(':action', accion));
                     $('#respuesta').html(alertMessage);
                     $('div#respuesta').fadeIn();
                     if($("button#submit").attr('data') == 1)
@@ -569,7 +571,7 @@ $(function() {
         highlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         unhighlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         errorPlacement: function (error, element){ errorPlacement(error, element); },
-        success: function(label) { label.addClass("validation-valid-label").text("Correcto") }
+        success: function(label) { label.addClass("validation-valid-label").text(T.validation.valid) }
     });
 
     /******* Formulario comunicaciones */
@@ -596,22 +598,22 @@ $(function() {
         },
         messages: {
             orden: {
-                required: "Seleccione una orden"
+                required: T.validation.order_required
             },
             numero_oficio: {
-                required: "Ingrese un número de oficio"
+                required: T.validation.office_number_required
             },
             fecha: {
-                required: "Ingrese una fecha"
+                required: T.validation.date_required
             },
             de: {
-                required: "Ingrese de quien hace la comunicación"
+                required: T.validation.sender_required
             },
             para: {
-                required: "Ingrese para quien es la comunicación"
+                required: T.validation.recipient_required
             },
             asunto: {
-                required: "Ingrese un asunto"
+                required: T.validation.subject_required
             }
         },
         submitHandler: function () {
@@ -619,12 +621,12 @@ $(function() {
             var cargando = '';
             if($("button#submit").attr('data') == 1)
             {
-                accion = 'agregada';
+                accion = T.messages.action_added_f;
                 cargando = '<img src="../assets/images/loader.gif" />';
             }
             else if($("button#submit").attr('data') == 0)
             {
-                accion = 'actualizada';
+                accion = T.messages.action_updated_f;
                 cargando = '<img src="../../assets/images/loader.gif" />';
             }
             var token = $("input[name=_token]").val();
@@ -642,7 +644,7 @@ $(function() {
                     $('.btn-primary').attr('disabled', true);
                 },
                 success:function(respuesta){
-                    var alertMessage = mensajeExito('Comunicación '+accion+' satisfactoriamente.');
+                    var alertMessage = mensajeExito(T.messages.communication_success.replace(':action', accion));
                     $('#respuesta').html(alertMessage);
                     $('div#respuesta').fadeIn();
                     if($("button#submit").attr('data') == 1)
@@ -663,7 +665,7 @@ $(function() {
         highlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         unhighlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         errorPlacement: function (error, element){ errorPlacement(error, element); },
-        success: function(label) { label.addClass("validation-valid-label").text("Correcto") }
+        success: function(label) { label.addClass("validation-valid-label").text(T.validation.valid) }
     });
 
     /******* Formulario permisos */
@@ -700,32 +702,32 @@ $(function() {
         },
         messages: {
             cedula: {
-                required: "Ingrese una cédula",
-                number: "Solo ingrese números"
+                required: T.validation.id_card_required,
+                number: T.validation.id_card_numeric
             },
             nombre: {
-                required: "Ingrese un nombre"
+                required: T.validation.name_field_required
             },
             cargo: {
-                required: "Ingrese un cargo"
+                required: T.validation.position_required
             },
             tipo_personal: {
-                required: "Ingrese el tipo de personal"
+                required: T.validation.staff_type_required
             },
             adscrito: {
-                required: "Ingrese en donde está adscrito"
+                required: T.validation.assigned_to_required
             },
             tipo_permiso: {
-                required: "Seleccione el tipo de permiso"
+                required: T.validation.permit_type_required
             },
             duracion: {
-                required: "Ingrese la duración del permiso"
+                required: T.validation.duration_required
             },
             desde: {
-                required: "Seleccione la fecha de inicio del permiso"
+                required: T.validation.start_date_required
             },
             hasta: {
-                required: "Seleccione la fecha de fin del permiso"
+                required: T.validation.end_date_required
             }
         },
         submitHandler: function () {
@@ -733,12 +735,12 @@ $(function() {
             var cargando = '';
             if($("button#submit").attr('data') == 1)
             {
-                accion = 'agregado';
+                accion = T.messages.action_added;
                 cargando = '<img src="../assets/images/loader.gif" />';
             }
             else if($("button#submit").attr('data') == 0)
             {
-                accion = 'actualizado';
+                accion = T.messages.action_updated;
                 cargando = '<img src="../../assets/images/loader.gif" />';
             }
             var token = $("input[name=_token]").val();
@@ -756,7 +758,7 @@ $(function() {
                     $('.btn-primary').attr('disabled', true);
                 },
                 success:function(respuesta){
-                    var alertMessage = mensajeExito('Permiso '+accion+' satisfactoriamente.');
+                    var alertMessage = mensajeExito(T.messages.permit_success.replace(':action', accion));
                     $('#respuesta').html(alertMessage);
                     $('div#respuesta').fadeIn();
                     if($("button#submit").attr('data') == 1)
@@ -777,6 +779,6 @@ $(function() {
         highlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         unhighlight: function(element, errorClass) { $(element).removeClass(errorClass); },
         errorPlacement: function (error, element){ errorPlacement(error, element); },
-        success: function(label) { label.addClass("validation-valid-label").text("Correcto") }
+        success: function(label) { label.addClass("validation-valid-label").text(T.validation.valid) }
     });
 });

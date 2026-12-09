@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Consulta de inventario @stop
+@section('titulo') {{ __('app.modules.inventory.query') }} @stop
 
 @section('cabecera-contenido')
     <!-- Page header -->
@@ -8,11 +8,11 @@
         <!-- Header content -->
         <div class="page-header-content">
             <div class="page-title">
-                <h4><span class="text-semibold">Inventario</span> - Consultar registros</h4>
+                <h4><span class="text-semibold">{{ __('app.modules.inventory.name') }}</span> - {{ __('app.modules.inventory.query') }}</h4>
                 <ul class="breadcrumb position-right">
-                    <li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-                    <li><a href="{{ URL::route('inventarios.index') }}">Inventario</a></li>
-                    <li class="active">Consultar registros</li>
+                    <li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+                    <li><a href="{{ URL::route('inventarios.index') }}">{{ __('app.modules.inventory.name') }}</a></li>
+                    <li class="active">{{ __('app.modules.inventory.query') }}</li>
                 </ul>
             </div>
         </div>
@@ -27,14 +27,14 @@
             <!-- Profile info -->
             <div class="panel panel-flat">
                 <div class="panel-heading">
-                    <h6 class="panel-title">Consultar registro de inventario</h6>
+                    <h6 class="panel-title">{{ __('app.modules.inventory.query_title') }}</h6>
                 </div>
                 <div class="panel-body">
                     <form action="{{ route('inventarios.resultados') }}" method="post" class="form-validate-general" id="inventarioConsultaForm">
 						@csrf
                         @include('inventarios.form.inventarioConsultaForm')
                         <div class="text-right">
-                            <button class="btn btn-primary" data="1" id="submit"><i class="icon-search4 position-right"></i> Buscar</button>
+                            <button class="btn btn-primary" data="1" id="submit"><i class="icon-search4 position-right"></i> {{ __('app.common.search') }}</button>
                         </div>
                     </form>
                 </div>

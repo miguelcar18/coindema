@@ -25,12 +25,12 @@
 					<i class="caret"></i>
 				</a>
 				<ul class="dropdown-menu dropdown-menu-right">
-					<li><a href="{{ URL::route('users.show', Auth::user()->id) }}"><i class="icon-user-check"></i> Mi perfil</a></li>
+					<li><a href="{{ URL::route('users.show', Auth::user()->id) }}"><i class="icon-user-check"></i> {{ __('app.common.my_profile') }}</a></li>
 					{{--
-					<li><a href="{{ URL::route('users.edit', Auth::user()->id) }}"><i class="icon-pencil7"></i> Editar perfil</a></li>
-					<li><a href="{{ URL::route('change_password') }}"><i class="icon-lock2"></i> Cambiar clave</a></li>
+					<li><a href="{{ URL::route('users.edit', Auth::user()->id) }}"><i class="icon-pencil7"></i> {{ __('app.common.edit_profile') }}</a></li>
+					<li><a href="{{ URL::route('change_password') }}"><i class="icon-lock2"></i> {{ __('app.common.change_password') }}</a></li>
 					--}}
-					<li><a href="{{ URL::route('logout') }}"><i class="icon-switch2"></i> Cerrar sesión</a></li>
+					<li><a href="{{ URL::route('logout') }}"><i class="icon-switch2"></i> {{ __('app.common.logout') }}</a></li>
 				</ul>
 			</li>
 		</ul>

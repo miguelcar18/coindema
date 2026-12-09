@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Resultados consulta de comunicaciones @stop
+@section('titulo') {{ __('app.modules.communications.results') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,10 +8,10 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">Comunicaciones</span> - Listado de comunicaciones</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.communications.name') }}</span> - {{ __('app.modules.communications.list') }}</h4>
 				<ul class="breadcrumb position-right">
-					<li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-					<li class="active">Resultados de comunicaciones</li>
+					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+					<li class="active">{{ __('app.modules.communications.results') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -23,40 +23,40 @@
 	<div class="panel panel-flat">
 		<div class="panel-heading">
 			<h5 class="panel-title">
-                Resultado de comunicaciones según consulta (
+                {{ __('app.modules.communications.results') }} (
                     @if($orden != "")
-                        Orden: {{ $orden }},
+                        {{ __('app.fields.order') }}: {{ $orden }},
                     @endif 
                     @if($fecha != "")
                         {{--*/ $separar =  explode('-', $fecha) /*--}}
                         {{--*/ $fecham=  $separar[2].'/'.$separar[1].'/'.$separar[0] /*--}}
-                        Fecha: {{ $fecham }}, 
+                        {{ __('app.fields.date') }}: {{ $fecham }}, 
                     @endif
                     @if($numero_oficio != "")
-                        Oficio Nº: {{ $numero_oficio }}, 
+                        {{ __('app.fields.office_number') }}: {{ $numero_oficio }}, 
                     @endif
                     @if($de != "")
-                        De {{ $de }}, 
+                        {{ __('app.fields.from') }} {{ $de }}, 
                     @endif
                     @if($para != "")
-                        Para {{ $para }}, 
+                        {{ __('app.fields.to') }} {{ $para }}, 
                     @endif
                     @if($asunto != "")
-                        Asunto {{ $asunto }}
+                        {{ __('app.fields.subject') }} {{ $asunto }}
                     @endif
                 )<br>
-                Total de resultados: {{ count($comunicaciones) }} 
+                {{ __('app.common.total_results') }}: {{ count($comunicaciones) }} 
             </h5>
 		</div>
 		<table class="table datatable-basic" id="tabla">
 			<thead>
 				<tr>
-					<th>Orden</th>
-					<th>Fecha</th>
-                    <th>Nº Oficio</th>
-                    <th>De</th>
-                    <th>Para</th>
-                    <th>Asunto</th>
+					<th>{{ __('app.fields.order') }}</th>
+					<th>{{ __('app.fields.date') }}</th>
+                    <th>{{ __('app.fields.office_number') }}</th>
+                    <th>{{ __('app.fields.from') }}</th>
+                    <th>{{ __('app.fields.to') }}</th>
+                    <th>{{ __('app.fields.subject') }}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -74,7 +74,7 @@
 				@endforeach
 			</tbody>
 		</table>
-        <form action="{{ route('comunicaciones.pdfResultados') }}" method="post" class="form-validate-general" target="{ '_blank'] }">
+        <form action="{{ route('comunicaciones.pdfResultados') }}" method="post" class="form-validate-general" target="_blank">
 						@csrf
             <input type="hidden" name="orden" value="{{ $orden }}">
             <input type="hidden" name="fecha" value="{{ $fecha }}">

@@ -1,20 +1,20 @@
 <div class="form-group">
 	<div class="row">
 		<div class="col-md-4">
-			<label>Imagen de perfil</label>
+			<label>{{ __('app.fields.profile_image') }}</label>
             <input type="file" name="file" class="file-styled" accept="image/jpg,image/png,image/jpeg,image/gif">
-            <span class="help-block">Formatos aceptados: gif, png, jpg. Tamaño máximo del archivo 2 Mb</span>
+            <span class="help-block">{{ __('app.messages.file_formats') }}</span>
 		</div>
 		<div class="col-md-4">
-			<label>Nombre de usuario <span class="text-danger">*</span></label>
-			<input type="text" name="username" value="{{ old('username') }}" class="form-control" placeholder="Nombre de usuario" required>
+			<label>{{ __('app.fields.username') }} <span class="text-danger">*</span></label>
+			<input type="text" name="username" value="{{ old('username') }}" class="form-control" placeholder="{{ __('app.fields.username') }}" required>
 		</div>
 		<div class="col-md-4">
-			<label>Rol de usuario <span class="text-danger">*</span></label>
+			<label>{{ __('app.fields.user_role') }} <span class="text-danger">*</span></label>
 			<select name="rol" class="form-control" required>
-				<option value="" {{ (string) old('rol') === '' ? 'selected' : '' }}>Seleccione</option>
-				<option value="1" {{ (string) old('rol') === '1' ? 'selected' : '' }}>Administrador</option>
-				<option value="0" {{ (string) old('rol') === '0' ? 'selected' : '' }}>Usuario</option>
+				<option value="" {{ (string) old('rol') === '' ? 'selected' : '' }}>{{ __('app.common.select') }}</option>
+				<option value="1" {{ (string) old('rol') === '1' ? 'selected' : '' }}>{{ __('app.common.administrator') }}</option>
+				<option value="0" {{ (string) old('rol') === '0' ? 'selected' : '' }}>{{ __('app.common.user') }}</option>
 			</select>
 		</div>
 	</div>
@@ -22,31 +22,31 @@
 <div class="form-group">
 	<div class="row">
 		<div class="col-md-6">
-			<label>Contraseña <span class="text-danger">*</span></label>
-			<input type="password" name="password" class="form-control" placeholder="Contraseña" required>
+			<label>{{ __('app.fields.password') }} <span class="text-danger">*</span></label>
+			<input type="password" name="password" class="form-control" placeholder="{{ __('app.fields.password') }}" required>
 		</div>
 		<div class="col-md-6">
-			<label>Repetir contraseña <span class="text-danger">*</span></label>
-			<input type="password" name="password_confirmation" class="form-control" placeholder="Repita la contraseña" required id="password_confirmation">
+			<label>{{ __('app.fields.repeat_password') }} <span class="text-danger">*</span></label>
+			<input type="password" name="password_confirmation" class="form-control" placeholder="{{ __('app.fields.repeat_password') }}" required id="password_confirmation">
 		</div>
 	</div>
 </div>
 <div class="form-group">
 	<div class="row">
 		<div class="col-md-6">
-			<label>Nombre y apellido <span class="text-danger">*</span></label>
-			<input type="text" name="name" value="{{ old('name') }}" class="form-control" placeholder="Nombre y apellido" required>
+			<label>{{ __('app.fields.full_name') }} <span class="text-danger">*</span></label>
+			<input type="text" name="name" value="{{ old('name') }}" class="form-control" placeholder="{{ __('app.fields.full_name') }}" required>
 		</div>
 		<div class="col-md-6">
-			<label>Email <span class="text-danger">*</span></label>
-			<input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="Email" required>
+			<label>{{ __('app.fields.email') }} <span class="text-danger">*</span></label>
+			<input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="{{ __('app.fields.email') }}" required>
 		</div>
 	</div>
 </div>
 <div class="form-group">
 	<div class="row">
 		<div class="col-md-12">
-			<label>Detalles</label>
+			<label>{{ __('app.fields.details') }}</label>
 			<textarea name="details" class="form-control" rows="5">{{ old('details') }}</textarea>
 		</div>
 	</div>

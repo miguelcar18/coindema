@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Resultados consulta de registros inventario @stop
+@section('titulo') {{ __('app.modules.inventory.results') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,10 +8,10 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">Inventario</span> - Listado de registros</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.inventory.name') }}</span> - {{ __('app.modules.inventory.list') }}</h4>
 				<ul class="breadcrumb position-right">
-					<li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-					<li class="active">Resultados de inventario</li>
+					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+					<li class="active">{{ __('app.modules.inventory.results') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -23,38 +23,38 @@
 	<div class="panel panel-flat">
 		<div class="panel-heading">
 			<h5 class="panel-title">
-                Resultado de inventario según consulta (
+                {{ __('app.modules.inventory.results') }} (
                     @if($producto != "")
-                        Producto: {{ $producto }},
+                        {{ __('app.fields.product') }}: {{ $producto }},
                     @endif 
                     @if($modelo != "")
-                        Modelo: {{ $modelo }}, 
+                        {{ __('app.fields.model') }}: {{ $modelo }}, 
                     @endif
                     @if($marca != "")
-                        Marca: {{ $marca }}, 
+                        {{ __('app.fields.brand') }}: {{ $marca }}, 
                     @endif
                     @if($cantidad != "")
-                        Cantidad: {{ $cantidad }}, 
+                        {{ __('app.fields.quantity') }}: {{ $cantidad }}, 
                     @endif
                     @if($serial != "")
-                        Serial: {{ $serial }}, 
+                        {{ __('app.fields.serial') }}: {{ $serial }}, 
                     @endif
                     @if($departamento != "")
-                        Departamento: {{ $nombreDep }}
+                        {{ __('app.fields.department') }}: {{ $nombreDep }}
                     @endif
                 )<br>
-                Total de resultados: {{ count($inventarios) }} 
+                {{ __('app.common.total_results') }}: {{ count($inventarios) }} 
             </h5>
 		</div>
 		<table class="table datatable-basic" id="tabla">
 			<thead>
 				<tr>
-					<th>Producto</th>
-					<th>Modelo</th>
-                    <th>Marca</th>
-                    <th>Cantidad</th>
-                    <th>Serial</th>
-                    <th>Departamento</th>
+					<th>{{ __('app.fields.product') }}</th>
+					<th>{{ __('app.fields.model') }}</th>
+                    <th>{{ __('app.fields.brand') }}</th>
+                    <th>{{ __('app.fields.quantity') }}</th>
+                    <th>{{ __('app.fields.serial') }}</th>
+                    <th>{{ __('app.fields.department') }}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -65,12 +65,12 @@
                     <td>{{ $inventario->marca }}</td>
                     <td>{{ $inventario->cantidad }}</td>
                     <td>{{ $inventario->serial }}</td>
-                    <td>{{ $inventario->nombreDepartamento->nombre }}</td>
+                    <td>{{ $inventario->department->nombre }}</td>
 				</tr>
 				@endforeach
 			</tbody>
 		</table>
-        <form action="{{ route('inventarios.pdfResultados') }}" method="post" class="form-validate-general" target="{ '_blank'] }">
+        <form action="{{ route('inventarios.pdfResultados') }}" method="post" class="form-validate-general" target="_blank">
 						@csrf
             <input type="hidden" name="producto" value="{{ $producto }}">
             <input type="hidden" name="modelo" value="{{ $modelo }}">

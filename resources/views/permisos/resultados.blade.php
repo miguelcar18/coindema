@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Resultados consulta de permisos @stop
+@section('titulo') {{ __('app.modules.permits.results') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,10 +8,10 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">Permisos</span> - Listado de permisos</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.permits.name') }}</span> - {{ __('app.modules.permits.list') }}</h4>
 				<ul class="breadcrumb position-right">
-					<li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-					<li class="active">Resultados de permisos</li>
+					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+					<li class="active">{{ __('app.modules.permits.results') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -23,47 +23,47 @@
 	<div class="panel panel-flat">
 		<div class="panel-heading">
 			<h5 class="panel-title">
-                Resultado de permisos según consulta (
+                {{ __('app.modules.permits.results') }} (
                     @if($tipo_permiso != "")
-                        Permisos {{ $tipo_permiso }},
+                        {{ __('app.fields.permit_type') }}: {{ $tipo_permiso }},
                     @endif 
                     @if($desdeSql != "")
                         {{--*/ $separarDesde =  explode('-', $desdeSql) /*--}}
                         {{--*/ $fechaDesde=  $separarDesde[2].'/'.$separarDesde[1].'/'.$separarDesde[0] /*--}}
-                        Desde el {{ $fechaDesde }}, 
+                        {{ __('app.fields.since') }} {{ $fechaDesde }}, 
                     @endif
                     @if($hastaSql != "")
                         {{--*/ $separarHasta =  explode('-', $hastaSql) /*--}}
                         {{--*/ $fechaHasta=  $separarHasta[2].'/'.$separarHasta[1].'/'.$separarHasta[0] /*--}}
-                        Hasta el {{ $fechaHasta }}, 
+                        {{ __('app.fields.until') }} {{ $fechaHasta }}, 
                     @endif
                     @if($suplente != "")
                         @if($suplente == 1)
-                            Con suplentes
+                            {{ __('app.status.with_substitutes') }}
                         @elseif($suplente == 0)
-                            Sin suplentes
+                            {{ __('app.status.without_substitutes') }}
                         @endif
                     @endif
                     @if($aprobacion != "")
                         @if($aprobacion == 1)
-                            Aprobados
+                            {{ __('app.status.approved_plural') }}
                         @elseif($aprobacion == 0)
-                            Reprobados
+                            {{ __('app.status.rejected_plural') }}
                         @endif
                     @endif
                 )<br>
-                Total de resultados: {{ count($permisos) }} 
+                {{ __('app.common.total_results') }}: {{ count($permisos) }} 
             </h5>
 		</div>
 		<table class="table datatable-basic" id="tabla">
 			<thead>
 				<tr>
-					<th>Cédula</th>
-					<th>Nombre y apellido</th>
-                    <th>Tipo de permiso</th>
-                    <th>Desde</th>
-                    <th>Hasta</th>
-                    <th>Estado</th>
+					<th>{{ __('app.fields.id_card') }}</th>
+					<th>{{ __('app.fields.full_name') }}</th>
+                    <th>{{ __('app.fields.permit_type') }}</th>
+                    <th>{{ __('app.fields.since') }}</th>
+                    <th>{{ __('app.fields.until') }}</th>
+                    <th>{{ __('app.fields.status') }}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -80,16 +80,16 @@
                     <td>{{ $fechaHasta }}</td>
                     <td>
                         @if($permiso->aprobacion == 1)
-                            Aprobado
+                            {{ __('app.status.approved') }}
                         @elseif($permiso->aprobacion == 0)
-                            Rechazado
+                            {{ __('app.status.rejected') }}
                         @endif
                     </td>
 				</tr>
 				@endforeach
 			</tbody>
 		</table>
-        <form action="{{ route('permisos.pdfResultados') }}" method="post" class="form-validate-general" target="{ '_blank'] }">
+        <form action="{{ route('permisos.pdfResultados') }}" method="post" class="form-validate-general" target="_blank">
 						@csrf
             <input type="hidden" name="tipo_permiso" value="{{ $tipo_permiso }}">
             <input type="hidden" name="desde" value="{{ $desdeSql }}">

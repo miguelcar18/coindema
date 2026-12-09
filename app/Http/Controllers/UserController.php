@@ -10,7 +10,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UserCreateRequest;
 use App\Http\Requests\UserUpdateRequest;
-use App\User;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Redirect;
@@ -45,8 +45,8 @@ class UserController extends Controller implements HasMiddleware
         }
         else
         {
-            Session::flash('message-alert', 'Sin privilegios');
-            Session::flash('titulo', 'Error');
+            Session::flash('message-alert', __('app.common.no_privileges'));
+            Session::flash('titulo', __('app.common.error'));
             Session::flash('alerta', 'error');
             return Redirect::route('dashboard');
         }
@@ -109,8 +109,8 @@ class UserController extends Controller implements HasMiddleware
         }
         else
         {
-            Session::flash('message-alert', 'Sin privilegios');
-            Session::flash('titulo', 'Error');
+            Session::flash('message-alert', __('app.common.no_privileges'));
+            Session::flash('titulo', __('app.common.error'));
             Session::flash('alerta', 'error');
             return Redirect::route('dashboard');
         }
@@ -132,8 +132,8 @@ class UserController extends Controller implements HasMiddleware
     }
         else
         {
-            Session::flash('message-alert', 'Sin privilegios');
-            Session::flash('titulo', 'Error');
+            Session::flash('message-alert', __('app.common.no_privileges'));
+            Session::flash('titulo', __('app.common.error'));
             Session::flash('alerta', 'error');
             return Redirect::route('dashboard');
         }
@@ -154,8 +154,8 @@ class UserController extends Controller implements HasMiddleware
     }
         else
         {
-            Session::flash('message-alert', 'Sin privilegios');
-            Session::flash('titulo', 'Error');
+            Session::flash('message-alert', __('app.common.no_privileges'));
+            Session::flash('titulo', __('app.common.error'));
             Session::flash('alerta', 'error');
             return Redirect::route('dashboard');
         }
@@ -202,15 +202,15 @@ class UserController extends Controller implements HasMiddleware
                 ]);
             $this->user->save();
 
-            Session::flash('message-alert', 'Usuario "'.$request['username'].'" actualizado satisfactoriamente');
-            Session::flash('titulo', 'Exito');
+            Session::flash('message-alert', __('app.modules.users.updated', ['username' => $request['username']]));
+            Session::flash('titulo', __('app.common.success'));
             Session::flash('alerta', 'success');
             return Redirect::route('users.show', $id);
         }
         else
         {
-            Session::flash('message-alert', 'Sin privilegios');
-            Session::flash('titulo', 'Error');
+            Session::flash('message-alert', __('app.common.no_privileges'));
+            Session::flash('titulo', __('app.common.error'));
             Session::flash('alerta', 'error');
             return Redirect::route('dashboard');
         }
@@ -239,20 +239,20 @@ class UserController extends Controller implements HasMiddleware
                 \File::delete('uploads/users/'.$this->user->path);
                 return Response::json(array (
                     'success' => true,
-                    'msg'     => 'Usuario "' . $this->user->username . '" eliminado satisfactoriamente',
+                    'msg'     => __('app.modules.users.deleted', ['username' => $this->user->username]),
                     'id'      => $this->user->id,
                 ));
             }
             else
             {
-                Session::flash('message-alert', 'Usuario "' . $this->user->username . '" eliminado satisfactoriamente');
+                Session::flash('message-alert', __('app.modules.users.deleted', ['username' => $this->user->username]));
                 return Redirect::route('users.index');
             }   
         }
         else
         {
-            Session::flash('message-alert', 'Sin privilegios');
-            Session::flash('titulo', 'Error');
+            Session::flash('message-alert', __('app.common.no_privileges'));
+            Session::flash('titulo', __('app.common.error'));
             Session::flash('alerta', 'error');
             return Redirect::route('dashboard');
         }

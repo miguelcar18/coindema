@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Models\Communication;
+use App\Models\Department;
+use App\Models\Inventory;
+use App\Models\Permission;
+use App\Models\User;
+use App\Models\Vehicle;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use App\Http\Requests;
-use App\Http\Controllers\Controller;
-use App\Comunicacion;
-use App\Departamento;
-use App\Inventario;
-use App\Permiso;
-use App\User;
-use App\Vehiculo;
 
 class BackController extends Controller implements HasMiddleware
 {
@@ -23,16 +21,16 @@ class BackController extends Controller implements HasMiddleware
 
     public function index()
     {
-    	$cantidadComunicacion 	= Comunicacion::count();
-    	$cantidadDepartamento 	= Departamento::count();
-    	$cantidadEquipo 		= Inventario::where('producto', 'equipos')->count();
-    	$cantidadHerramienta 	= Inventario::where('producto', 'herramientas')->count();
-    	$cantidadMaquinaria 	= Inventario::where('producto', 'maquinarias')->count();
-    	$cantidadMaterial 		= Inventario::where('producto', 'materiales')->count();
-    	$cantidadPermiso 		= Permiso::count();
-    	$cantidadUsuario 		= User::count();
-    	$cantidadVehiculo 		= Vehiculo::count();
+        $cantidadComunicacion = Communication::count();
+        $cantidadDepartamento = Department::count();
+        $cantidadEquipo = Inventory::where('producto', 'equipos')->count();
+        $cantidadHerramienta = Inventory::where('producto', 'herramientas')->count();
+        $cantidadMaquinaria = Inventory::where('producto', 'maquinarias')->count();
+        $cantidadMaterial = Inventory::where('producto', 'materiales')->count();
+        $cantidadPermiso = Permission::count();
+        $cantidadUsuario = User::count();
+        $cantidadVehiculo = Vehicle::count();
 
-    	return view('layouts.base', compact('cantidadComunicacion', 'cantidadDepartamento', 'cantidadEquipo', 'cantidadHerramienta', 'cantidadMaquinaria', 'cantidadMaterial', 'cantidadPermiso', 'cantidadUsuario', 'cantidadVehiculo'));
+        return view('layouts.base', compact('cantidadComunicacion', 'cantidadDepartamento', 'cantidadEquipo', 'cantidadHerramienta', 'cantidadMaquinaria', 'cantidadMaterial', 'cantidadPermiso', 'cantidadUsuario', 'cantidadVehiculo'));
     }
 }

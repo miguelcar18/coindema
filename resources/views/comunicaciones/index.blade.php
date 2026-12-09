@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') Listado de comunicaciones @stop
+@section('titulo') {{ __('app.modules.communications.list') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,10 +8,10 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">Comunicaciones</span> - Listado de comunicaciones</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.communications.name') }}</span> - {{ __('app.modules.communications.list') }}</h4>
 				<ul class="breadcrumb position-right">
-					<li><a href="{{ URL::route('dashboard') }}">Inicio</a></li>
-					<li class="active">Listado de comunicaciones</li>
+					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
+					<li class="active">{{ __('app.modules.communications.list') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -23,15 +23,15 @@
 	<!-- Basic datatable -->
 	<div class="panel panel-flat">
 		<div class="panel-heading">
-			<h5 class="panel-title">Comunicaciones registradas</h5>
+			<h5 class="panel-title">{{ __('app.modules.communications.registered') }}</h5>
 		</div>
 		<table class="table datatable-basic" id="tabla">
 			<thead>
 				<tr>
-					<th>Nº oficio</th>
-					<th>De</th>
-                    <th>Para</th>
-					<th class="text-center" width="15%">Acciones</th>
+					<th>{{ __('app.fields.office_number') }}</th>
+					<th>{{ __('app.fields.from') }}</th>
+                    <th>{{ __('app.fields.to') }}</th>
+					<th class="text-center" width="15%">{{ __('app.fields.actions') }}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -41,15 +41,15 @@
 					<td>{{ $comunicacion->de }}</td>
                     <td>{{ $comunicacion->para }}</td>
 					<td class="text-center">
-                        <a href="{{ URL::route('comunicaciones.show', $comunicacion->id) }}" data-rel="tooltip" title="Mostrar {{ $comunicacion->numero_oficio }}" objeto="{{ $comunicacion->numero_oficio }}"> 
+                        <a href="{{ URL::route('comunicaciones.show', $comunicacion->id) }}" data-rel="tooltip" title="{{ __('app.common.show') }} {{ $comunicacion->numero_oficio }}" objeto="{{ $comunicacion->numero_oficio }}"> 
                             <span class="btn btn-sm btn-info"> <i class="icon-eye"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="{{ URL::route('comunicaciones.edit', $comunicacion->id) }}" class="tooltip-success editar" data-rel="tooltip" title="Editar {{ $comunicacion->numero_oficio }}" objeto="{{ $comunicacion->numero_oficio }}" style="text-decoration:none;"> 
+                        <a href="{{ URL::route('comunicaciones.edit', $comunicacion->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $comunicacion->numero_oficio }}" objeto="{{ $comunicacion->numero_oficio }}" style="text-decoration:none;"> 
                             <span class="btn btn-sm btn-warning"> <i class="icon-pencil7"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="#" data-id="{{ $comunicacion->id }}" class="tooltip-error borrar" data-rel="tooltip" title="Eliminar {{ $comunicacion->numero_oficio }}" objeto="{{ $comunicacion->id }}"> 
+                        <a href="#" data-id="{{ $comunicacion->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $comunicacion->numero_oficio }}" objeto="{{ $comunicacion->id }}"> 
                             <span class="btn btn-sm btn-danger"> <i class="icon-trash"></i> </span> 
                         </a>
 					</td>
@@ -70,25 +70,25 @@
 	<script type="text/javascript">
 		$("#tabla").DataTable({
 			language: {
-	            lengthMenu: 		"Mostrar _MENU_ resultados por página",
-                zeroRecords: 		"Sin resultados",
-                info: 				"Mostrando página _PAGE_ de _PAGES_",
-                infoEmpty: 			"Sin ninguna información",
-                infoFiltered: 		"(Filtrado de _MAX_ resultados totales)",
-                search:         	"Buscar:",
+	            lengthMenu: 		"{{ __('js.datatables.length_menu') }}",
+                zeroRecords: 		"{{ __('js.datatables.zero_records') }}",
+                info: 				"{{ __('js.datatables.info') }}",
+                infoEmpty: 			"{{ __('js.datatables.info_empty') }}",
+                infoFiltered: 		"{{ __('js.datatables.info_filtered') }}",
+                search:         	"{{ __('js.datatables.search') }}",
                 paginate: {
-                    "first":      	"Primero",
-                    "last":       	"Último",
-                    "next":       	"Siguiente",
-                    "previous": 	"Anterior"
+                    "first":      	"{{ __('js.datatables.first') }}",
+                    "last":       	"{{ __('js.datatables.last') }}",
+                    "next":       	"{{ __('js.datatables.next') }}",
+                    "previous": 	"{{ __('js.datatables.previous') }}"
                 }
 	        }
         });
         function mensaje(textoMensaje)
         {
             var alertMessage = '<div class="alert bg-success alert-styled-left">';
-		    alertMessage+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">Cerrar</span></button>';
-		    alertMessage+='<span class="text-bold">Exito! </span> '+textoMensaje;
+		    alertMessage+='<button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">{{ __('app.common.close') }}</span></button>';
+		    alertMessage+='<span class="text-bold">{{ __('app.common.success') }}! </span> '+textoMensaje;
 		    alertMessage+='</div>';
             return alertMessage;
         }
@@ -102,7 +102,7 @@
         if ($('.tooltip-error').length)
         {
            $('.tooltip-error').click(function () {
-                var message = "¿Está realmente seguro(a) de eliminar esta comunicación?";
+                var message = "{{ __('app.modules.communications.confirm_delete') }}";
                 var id = $(this).data('id');
                 var form = $('#form-delete');
                 var action = form.attr('action').replace('USER_ID', id);
