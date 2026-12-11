@@ -68,7 +68,7 @@ return [
         'position_required' => 'Ingrese un cargo',
         'staff_type_required' => 'Ingrese el tipo de personal',
         'assigned_to_required' => 'Ingrese en dónde está adscrito',
-        'permit_type_required' => 'Seleccione el tipo de permiso',
+        'permission_type_required' => 'Seleccione el tipo de permiso',
         'duration_required' => 'Ingrese la duración del permiso',
         'start_date_required' => 'Seleccione la fecha de inicio del permiso',
         'end_date_required' => 'Seleccione la fecha de fin del permiso',
@@ -94,7 +94,7 @@ return [
         'inventory_success' => 'Registro :action satisfactoriamente.',
         'department_success' => 'Departamento :action satisfactoriamente.',
         'communication_success' => 'Comunicación :action satisfactoriamente.',
-        'permit_success' => 'Permiso :action satisfactoriamente.',
+        'permission_success' => 'Permiso :action satisfactoriamente.',
         'login_failed' => 'Usuario y/o contraseña incorrectos.',
     ],
 

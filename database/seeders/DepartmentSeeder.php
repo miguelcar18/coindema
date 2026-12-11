@@ -26,9 +26,9 @@ class DepartmentSeeder extends Seeder
         ];
 
         foreach ($departments as $department) {
-            DB::table('departamentos')->insert([
-                'nombre' => $department,
-                'notas' => '',
+            DB::table('departments')->insert([
+                'name' => $department,
+                'notes' => '',
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);

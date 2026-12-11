@@ -38,20 +38,20 @@
 			<tbody>
 				@foreach($vehiculos as $vehiculo)
 				<tr>
-					<td>{{ $vehiculo->placa }}</td>
-					<td>{{ $vehiculo->modelo }}</td>
-					<td>{{ $vehiculo->marca }}</td>
+					<td>{{ $vehiculo->plate }}</td>
+					<td>{{ $vehiculo->model }}</td>
+					<td>{{ $vehiculo->brand }}</td>
 					<td>{{ $vehiculo->color }}</td>
 					<td class="text-center">
-						<a href="{{ URL::route('vehiculos.show', $vehiculo->id) }}" data-rel="tooltip" title="{{ __('app.common.show') }} {{ $vehiculo->placa }}" objeto="{{ $vehiculo->placa }}"> 
+						<a href="{{ URL::route('vehiculos.show', $vehiculo->id) }}" data-rel="tooltip" title="{{ __('app.common.show') }} {{ $vehiculo->plate }}" objeto="{{ $vehiculo->plate }}"> 
                             <span class="btn btn-sm btn-info"> <i class="icon-eye"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="{{ URL::route('vehiculos.edit', $vehiculo->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $vehiculo->placa }}" objeto="{{ $vehiculo->placa }}" style="text-decoration:none;"> 
+                        <a href="{{ URL::route('vehiculos.edit', $vehiculo->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $vehiculo->plate }}" objeto="{{ $vehiculo->plate }}" style="text-decoration:none;"> 
                             <span class="btn btn-sm btn-warning"> <i class="icon-pencil7"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="#" data-id="{{ $vehiculo->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $vehiculo->placa }}" objeto="{{ $vehiculo->id }}"> 
+                        <a href="#" data-id="{{ $vehiculo->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $vehiculo->plate }}" objeto="{{ $vehiculo->id }}"> 
                             <span class="btn btn-sm btn-danger"> <i class="icon-trash"></i> </span> 
                         </a>
 					</td>

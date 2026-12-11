@@ -23,10 +23,10 @@ class BackController extends Controller implements HasMiddleware
     {
         $cantidadComunicacion = Communication::count();
         $cantidadDepartamento = Department::count();
-        $cantidadEquipo = Inventory::where('producto', 'equipos')->count();
-        $cantidadHerramienta = Inventory::where('producto', 'herramientas')->count();
-        $cantidadMaquinaria = Inventory::where('producto', 'maquinarias')->count();
-        $cantidadMaterial = Inventory::where('producto', 'materiales')->count();
+        $cantidadEquipo = Inventory::where('product', 'equipos')->count();
+        $cantidadHerramienta = Inventory::where('product', 'herramientas')->count();
+        $cantidadMaquinaria = Inventory::where('product', 'maquinarias')->count();
+        $cantidadMaterial = Inventory::where('product', 'materiales')->count();
         $cantidadPermiso = Permission::count();
         $cantidadUsuario = User::count();
         $cantidadVehiculo = Vehicle::count();

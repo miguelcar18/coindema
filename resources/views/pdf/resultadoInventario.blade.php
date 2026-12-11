@@ -25,26 +25,26 @@
                     </tr>
                     <tr>
                         <td style="text-align: center; font-size:18px; padding: 10px 0 0 0;" colspan="2">
-                            @if($producto == "" && $modelo == "" && $marca == "" && $cantidad == "" && $serial == "" && $departamento == "")
-                                <b>{{ __('app.pdf.list_total_inventory') }}</b><br><b style="visibility: hidden;">( Producto: equipos, Modelo: modelo, Marca: marca, Serial: serial, Departamento: Almacén )</b>
+                            @if($product == "" && $model == "" && $brand == "" && $quantity == "" && $serial == "" && $department_id == "")
+                                <b>{{ __('app.pdf.list_total_inventory') }}</b><br><b style="visibility: hidden;">( Producto: equipos, Modelo: model, Marca: brand, Serial: serial, Departamento: Almacén )</b>
                             @else
                             <b>{{ __('app.pdf.list_inventory') }} <br>(
-                                @if($producto != "")
-                                    {{ __('app.fields.product') }}: {{ $producto }},
+                                @if($product != "")
+                                    {{ __('app.fields.product') }}: {{ $product }},
                                 @endif 
-                                @if($modelo != "")
-                                    {{ __('app.fields.model') }}: {{ $modelo }}, 
+                                @if($model != "")
+                                    {{ __('app.fields.model') }}: {{ $model }}, 
                                 @endif
-                                @if($marca != "")
-                                    {{ __('app.fields.brand') }}: {{ $marca }}, 
+                                @if($brand != "")
+                                    {{ __('app.fields.brand') }}: {{ $brand }}, 
                                 @endif
-                                @if($cantidad != "")
-                                    {{ __('app.fields.quantity') }}: {{ $cantidad }}, 
+                                @if($quantity != "")
+                                    {{ __('app.fields.quantity') }}: {{ $quantity }}, 
                                 @endif
                                 @if($serial != "")
                                     {{ __('app.fields.serial') }}: {{ $serial }}, 
                                 @endif
-                                @if($departamento != "")
+                                @if($department_id != "")
                                     {{ __('app.fields.department') }}: {{ $nombreDep }}
                                 @endif
                             )</b>
@@ -79,22 +79,22 @@
                 @foreach($inventarios as $inventario)
                 <tr>
                     <td style="width: 13%">
-                        {{ ucwords(strtolower($inventario->producto)) }}
+                        {{ ucwords(strtolower($inventario->product)) }}
                     </td>
                     <td style="width: 15%">
-                        {{ $inventario->modelo }}
+                        {{ $inventario->model }}
                     </td>
                     <td style="width: 15%">
-                        {{ $inventario->marca }}
+                        {{ $inventario->brand }}
                     </td>
                     <td style="width: 10%" align="right">
-                        {{ $inventario->cantidad }}
+                        {{ $inventario->quantity }}
                     </td>
                     <td style="width: 15%">
                         {{ $inventario->serial }}
                     </td>
                     <td style="width: 32%">
-                        {{ $inventario->department->nombre }}
+                        {{ $inventario->department->name }}
                     </td>
                 </tr>
                 @endforeach

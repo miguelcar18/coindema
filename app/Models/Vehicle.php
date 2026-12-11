@@ -13,16 +13,16 @@ class Vehicle extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'unidad',
-        'marca',
-        'modelo',
-        'placa',
+        'unit',
+        'brand',
+        'model',
+        'plate',
         'serial',
-        'carroceria',
-        'serial_motor',
+        'body',
+        'engine_serial',
         'color',
-        'departamento',
-        'estado',
+        'department_id',
+        'status',
     ];
 
     /**

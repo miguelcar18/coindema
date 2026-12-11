@@ -35,29 +35,29 @@
             <tbody>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.order') }}:</b></td>
-                    <td>{{ $comunicacion->orden }}</td>
+                    <td>{{ $comunicacion->order }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.office_number') }}:</b></td>
-                    <td>{{ $comunicacion->numero_oficio }}</td>
+                    <td>{{ $comunicacion->office_number }}</td>
                 </tr>
                 <tr>
-                    {{--*/ $separarFecha =  explode('-', $comunicacion->fecha) /*--}}
-                    {{--*/ $fechaNormal=  $separarFecha[2].'/'.$separarFecha[1].'/'.$separarFecha[0] /*--}}
+                     @php $separarFecha =  explode('-', $comunicacion->date); @endphp
+                     @php $fechaNormal=  $separarFecha[2].'/'.$separarFecha[1].'/'.$separarFecha[0]; @endphp
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.date') }}:</b></td>
                     <td>{{ $fechaNormal }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.from') }}:</b></td>
-                    <td>{{ $comunicacion->de }}</td>
+                    <td>{{ $comunicacion->from }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.to') }}:</b></td>
-                    <td>{{ $comunicacion->para }}</td>
+                    <td>{{ $comunicacion->to }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.subject') }}:</b></td>
-                    <td>{{ $comunicacion->asunto }}</td>
+                    <td>{{ $comunicacion->subject }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.actions') }}:</b></td>

@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') {{ __('app.modules.permits.list') }} @stop
+@section('titulo') {{ __('app.modules.permissions.list') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,10 +8,10 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">{{ __('app.modules.permits.name') }}</span> - {{ __('app.modules.permits.list') }}</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.permissions.name') }}</span> - {{ __('app.modules.permissions.list') }}</h4>
 				<ul class="breadcrumb position-right">
 					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
-					<li class="active">{{ __('app.modules.permits.list') }}</li>
+					<li class="active">{{ __('app.modules.permissions.list') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -23,45 +23,45 @@
 	<!-- Basic datatable -->
 	<div class="panel panel-flat">
 		<div class="panel-heading">
-			<h5 class="panel-title">{{ __('app.modules.permits.registered') }}</h5>
+			<h5 class="panel-title">{{ __('app.modules.permissions.registered') }}</h5>
 		</div>
 		<table class="table datatable-basic" id="tabla">
 			<thead>
 				<tr>
 					<th>{{ __('app.fields.id_card') }}</th>
 					<th>{{ __('app.fields.full_name') }}</th>
-                    <th>{{ __('app.fields.permit_type') }}</th>
+                    <th>{{ __('app.fields.permission_type') }}</th>
                     <th>{{ __('app.fields.status') }}</th>
 					<th class="text-center">{{ __('app.fields.actions') }}</th>
 				</tr>
 			</thead>
 			<tbody>
-				@foreach($permisos as $permiso)
+				@foreach($permissions as $permission)
 				<tr>
-					<td>{{ number_format($permiso->cedula, 0, '', '.') }}</td>
-					<td>{{ $permiso->nombre}}</td>
-                    <td>{{ $permiso->tipo_permiso }}</td>
+					<td>{{ number_format($permission->id_card, 0, '', '.') }}</td>
+					<td>{{ $permission->name}}</td>
+                    <td>{{ $permission->permission_type }}</td>
                     <td>
-                        @if($permiso->aprobacion == 1)
+                        @if($permission->approval == 1)
                             {{ __('app.status.approved') }}
-                        @elseif($permiso->aprobacion == 0)
+                        @elseif($permission->approval == 0)
                             {{ __('app.status.rejected') }}
                         @endif
                     </td>
 					<td class="text-center">
-                        <a href="{{ URL::route('permisos.show', $permiso->id) }}" data-rel="tooltip" title="{{ __('app.common.show') }} {{ $permiso->cedula }}" objeto="{{ $permiso->cedula }}"> 
+                        <a href="{{ URL::route('permissions.show', $permission->id) }}" data-rel="tooltip" title="{{ __('app.common.show') }} {{ $permission->id_card }}" objeto="{{ $permission->id_card }}"> 
                             <span class="btn btn-sm btn-info"> <i class="icon-eye"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="{{ URL::route('permisos.edit', $permiso->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $permiso->cedula }}" objeto="{{ $permiso->cedula }}" style="text-decoration:none;"> 
+                        <a href="{{ URL::route('permissions.edit', $permission->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $permission->id_card }}" objeto="{{ $permission->id_card }}" style="text-decoration:none;"> 
                             <span class="btn btn-sm btn-warning"> <i class="icon-pencil7"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="#" data-id="{{ $permiso->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $permiso->cedula }}" objeto="{{ $permiso->id }}"> 
+                        <a href="#" data-id="{{ $permission->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $permission->id_card }}" objeto="{{ $permission->id }}"> 
                             <span class="btn btn-sm btn-danger"> <i class="icon-trash"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="{{ URL::route('reportePermiso', $permiso->id) }}" data-rel="tooltip" title="{{ __('app.common.payment_order') }} {{ $permiso->id }}" objeto="{{ $permiso->id }}" target="_blank"> 
+                        <a href="{{ URL::route('permissions.report', $permission->id) }}" data-rel="tooltip" title="{{ __('app.common.payment_order') }} {{ $permission->id }}" objeto="{{ $permission->id }}" target="_blank"> 
                             <span class="btn btn-sm bg-brown"> <i class="icon-file-pdf"></i> </span> 
                         </a>
 					</td>
@@ -69,7 +69,7 @@
 				@endforeach
 			</tbody>
 		</table>
-		<form action="{{ route('permisos.destroy', 'USER_ID') }}" method="post" role="form" id="form-delete">
+		<form action="{{ route('permissions.destroy', 'USER_ID') }}" method="post" role="form" id="form-delete">
 			@method('DELETE')
 			@csrf
         </form>
@@ -114,7 +114,7 @@
         if ($('.tooltip-error').length)
         {
            $('.tooltip-error').click(function () {
-                var message = "{{ __('app.modules.permits.confirm_delete') }}";
+                var message = "{{ __('app.modules.permissions.confirm_delete') }}";
                 var id = $(this).data('id');
                 var form = $('#form-delete');
                 var action = form.attr('action').replace('USER_ID', id);

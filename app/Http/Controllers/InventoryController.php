@@ -47,7 +47,7 @@ class InventoryController extends Controller implements HasMiddleware
      */
     public function create()
     {
-        $departamentos = array('' => __('app.common.select')) + \DB::table('departamentos')->orderBy('nombre', 'asc')->lists('nombre','id');
+        $departamentos = array('' => __('app.common.select')) + Department::orderBy('name', 'asc')->pluck('name', 'id')->toArray();
         return view('inventarios.new', compact('departamentos'));
     }
 
@@ -62,13 +62,13 @@ class InventoryController extends Controller implements HasMiddleware
         if($request->ajax())
         {
             $campos = [
-                'producto'      => $request['producto'], 
-                'modelo'        => $request['modelo'], 
-                'marca'         => $request['marca'], 
-                'cantidad'      => $request['cantidad'], 
+                'product'      => $request['product'], 
+                'model'        => $request['model'], 
+                'brand'         => $request['brand'], 
+                'quantity'      => $request['quantity'], 
                 'serial'        => $request['serial'], 
-                'observaciones' => $request['observaciones'], 
-                'departamento'  => $request['departamento']
+                'observations' => $request['observations'], 
+                'department_id'  => $request['department_id']
             ];
             Inventory::create($campos);
             return response()->json([
@@ -98,7 +98,7 @@ class InventoryController extends Controller implements HasMiddleware
     public function edit($id)
     {
         $this->findModel($id);
-        $departamentos = array('' => __('app.common.select')) + \DB::table('departamentos')->orderBy('nombre', 'asc')->lists('nombre','id');
+        $departamentos = array('' => __('app.common.select')) + Department::orderBy('name', 'asc')->pluck('name', 'id')->toArray();
         return view('inventarios.edit', ['inventario' => $this->inventario, 'departamentos' => $departamentos]);
     }
 
@@ -115,13 +115,13 @@ class InventoryController extends Controller implements HasMiddleware
         if($request->ajax())
         {
             $campos = [
-                'producto'      => $request['producto'], 
-                'modelo'        => $request['modelo'], 
-                'marca'         => $request['marca'], 
-                'cantidad'      => $request['cantidad'], 
+                'product'      => $request['product'], 
+                'model'        => $request['model'], 
+                'brand'         => $request['brand'], 
+                'quantity'      => $request['quantity'], 
                 'serial'        => $request['serial'], 
-                'observaciones' => $request['observaciones'], 
-                'departamento'  => $request['departamento']
+                'observations' => $request['observations'], 
+                'department_id'  => $request['department_id']
             ];
             $this->inventario->fill($campos);
             $this->inventario->save();
@@ -149,13 +149,13 @@ class InventoryController extends Controller implements HasMiddleware
         {
             return Response::json(array (
                 'success' => true,
-                'msg'     => __('app.modules.inventory.deleted', ['product' => $this->inventario->producto, 'serial' => $this->inventario->serial]),
+                'msg'     => __('app.modules.inventory.deleted', ['product' => $this->inventario->product, 'serial' => $this->inventario->serial]),
                 'id'      => $this->inventario->id
             ));
     }
         else
         {
-            $mensaje = __('app.modules.inventory.deleted', ['product' => $this->inventario->producto, 'serial' => $this->inventario->serial]);
+            $mensaje = __('app.modules.inventory.deleted', ['product' => $this->inventario->product, 'serial' => $this->inventario->serial]);
             Session::flash('message-alert', $mensaje);
             return Redirect::route('inventarios.index');
         }
@@ -163,20 +163,20 @@ class InventoryController extends Controller implements HasMiddleware
 
     public function consulta()
     {
-        $departamentos = array('' => __('app.common.select')) + \DB::table('departamentos')->orderBy('nombre', 'asc')->lists('nombre','id');
+        $departamentos = array('' => __('app.common.select')) + Department::orderBy('name', 'asc')->pluck('name', 'id')->toArray();
         return view('inventarios.consulta', compact('departamentos'));
     }
 
     public function resultados(Request $request)
     {
-        $producto       = $request['producto']; 
-        $modelo         = $request['modelo']; 
-        $marca          = $request['marca']; 
-        $cantidad       = $request['cantidad']; 
+        $product       = $request['product']; 
+        $model         = $request['model']; 
+        $brand          = $request['brand']; 
+        $quantity       = $request['quantity']; 
         $serial         = $request['serial']; 
-        $departamento   = $request['departamento'];
+        $department_id   = $request['department_id'];
 
-        if($producto == "" && $modelo == "" && $marca == "" && $cantidad == "" && $serial == "" && $departamento == "")
+        if($product == "" && $model == "" && $brand == "" && $quantity == "" && $serial == "" && $department_id == "")
         {
             $inventarios = Inventory::All();
         }
@@ -185,47 +185,47 @@ class InventoryController extends Controller implements HasMiddleware
             $inventarios = Inventory::with(array('department'));
             $nombreDep = "";
 
-            if($producto != "")
+            if($product != "")
             {
-                $inventarios = $inventarios->where('producto', $producto);
+                $inventarios = $inventarios->where('product', $product);
             }
-            if($modelo != "")
+            if($model != "")
             {
-                $inventarios = $inventarios->where('modelo', 'like', '%'. $modelo.'%');
+                $inventarios = $inventarios->where('model', 'like', '%'. $model.'%');
             }
-            if($marca != "")
+            if($brand != "")
             {
-                $inventarios = $inventarios->where('marca', 'like', '%'. $marca.'%');
+                $inventarios = $inventarios->where('brand', 'like', '%'. $brand.'%');
             }
-            if($cantidad != "")
+            if($quantity != "")
             {
-                $inventarios = $inventarios->where('cantidad', 'like', '%'. $cantidad.'%');
+                $inventarios = $inventarios->where('quantity', 'like', '%'. $quantity.'%');
             }
             if($serial != "")
             {
                 $inventarios = $inventarios->where('serial', 'like', '%'. $serial.'%');
             }
-            if($departamento != "")
+            if($department_id != "")
             {
-                $inventarios = $inventarios->where('departamento', $departamento);
-                $buscarNombreDep = Department::find($departamento);
-                $nombreDep = $buscarNombreDep->nombre;
+                $inventarios = $inventarios->where('department_id', $department_id);
+                $buscarNombreDep = Department::find($department_id);
+                $nombreDep = $buscarNombreDep->name;
             }
             $inventarios = $inventarios->get();
         }
-        return view('inventarios.resultados', compact('inventarios', 'producto', 'modelo', 'marca', 'cantidad', 'serial', 'departamento', 'nombreDep'));
+        return view('inventarios.resultados', compact('inventarios', 'product', 'model', 'brand', 'quantity', 'serial', 'department_id', 'nombreDep'));
     }
 
     public function pdfResultados(Request $request)
     {
-        $producto       = $request['producto']; 
-        $modelo         = $request['modelo']; 
-        $marca          = $request['marca']; 
-        $cantidad       = $request['cantidad']; 
+        $product       = $request['product']; 
+        $model         = $request['model']; 
+        $brand          = $request['brand']; 
+        $quantity       = $request['quantity']; 
         $serial         = $request['serial']; 
-        $departamento   = $request['departamento'];
+        $department_id   = $request['department_id'];
 
-        if($producto == "" && $modelo == "" && $marca == "" && $cantidad == "" && $serial == "" && $departamento == "")
+        if($product == "" && $model == "" && $brand == "" && $quantity == "" && $serial == "" && $department_id == "")
         {
             $inventarios = Inventory::All();
         }
@@ -234,35 +234,35 @@ class InventoryController extends Controller implements HasMiddleware
             $inventarios = Inventory::with(array('department'));
             $nombreDep = "";
 
-            if($producto != "")
+            if($product != "")
             {
-                $inventarios = $inventarios->where('producto', $producto);
+                $inventarios = $inventarios->where('product', $product);
             }
-            if($modelo != "")
+            if($model != "")
             {
-                $inventarios = $inventarios->where('modelo', 'like', '%'.$modelo.'%');
+                $inventarios = $inventarios->where('model', 'like', '%'.$model.'%');
             }
-            if($marca != "")
+            if($brand != "")
             {
-                $inventarios = $inventarios->where('marca', 'like', '%'.$marca.'%');
+                $inventarios = $inventarios->where('brand', 'like', '%'.$brand.'%');
             }
-            if($cantidad != "")
+            if($quantity != "")
             {
-                $inventarios = $inventarios->where('cantidad', 'like', '%'.$cantidad.'%');
+                $inventarios = $inventarios->where('quantity', 'like', '%'.$quantity.'%');
             }
             if($serial != "")
             {
                 $inventarios = $inventarios->where('serial', 'like', '%'.$serial.'%');
             }
-            if($departamento != "")
+            if($department_id != "")
             {
-                $inventarios = $inventarios->where('departamento', $departamento);
-                $buscarNombreDep = Department::find($departamento);
-                $nombreDep = $buscarNombreDep->nombre;
+                $inventarios = $inventarios->where('department_id', $department_id);
+                $buscarNombreDep = Department::find($department_id);
+                $nombreDep = $buscarNombreDep->name;
             }
             $inventarios = $inventarios->get();
         }
-        $view =  view('pdf.resultadoInventario', compact('inventarios', 'producto', 'modelo', 'marca', 'cantidad', 'serial', 'departamento', 'nombreDep'))->render();
+        $view =  view('pdf.resultadoInventario', compact('inventarios', 'product', 'model', 'brand', 'quantity', 'serial', 'department_id', 'nombreDep'))->render();
         $pdf = app('dompdf.wrapper');
         $pdf->loadHTML($view);
         return $pdf->stream();

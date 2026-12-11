@@ -35,19 +35,19 @@
             <tbody>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.unit') }}:</b></td>
-                    <td>{{ $vehiculo->unidad }}</td>
+                    <td>{{ $vehiculo->unit }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.brand') }}:</b></td>
-                    <td>{{ $vehiculo->marca }}</td>
+                    <td>{{ $vehiculo->brand }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.model') }}:</b></td>
-                    <td>{{ $vehiculo->modelo }}</td>
+                    <td>{{ $vehiculo->model }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.plate') }}:</b></td>
-                    <td>{{ $vehiculo->placa }}</td>
+                    <td>{{ $vehiculo->plate }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.serial') }}:</b></td>
@@ -55,11 +55,11 @@
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.body') }}:</b></td>
-                    <td>{{ $vehiculo->carroceria }}</td>
+                    <td>{{ $vehiculo->body }}</td>
                 </tr>
                 <tr>
-                    <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.serial') }} del motor:</b></td>
-                    <td>{{ $vehiculo->serial_motor }}</td>
+                    <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.engine_serial') }}:</b></td>
+                    <td>{{ $vehiculo->engine_serial }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.color') }}:</b></td>
@@ -67,11 +67,11 @@
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.department') }}:</b></td>
-                    <td>{{ $vehiculo->department->nombre }}</td>
+                    <td>{{ $vehiculo->department->name }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.status') }}:</b></td>
-                    <td>{{ $vehiculo->estado }}</td>
+                    <td>{{ $vehiculo->status }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.actions') }}:</b></td>

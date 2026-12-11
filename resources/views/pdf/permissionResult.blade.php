@@ -1,7 +1,7 @@
 <html xml:lang="{{ str_replace('_', '-', app()->getLocale()) }}" xmlns="http://www.w3.org/1999/xhtml" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-        <title>{{ __('app.pdf.result_title_permits') }}</title>
+        <title>{{ __('app.pdf.result_title_permissions') }}</title>
         <link href="{{ asset('assets/images/favicon.ico') }}" rel="shortcut icon">
         <link rel="stylesheet" href="{{ asset('assets/css/pdf.css') }}">
     </head>
@@ -25,34 +25,34 @@
                     </tr>
                     <tr>
                         <td style="text-align: center; font-size:18px; padding: 10px 0 0 0;" colspan="2">
-                            @if($tipo_permiso == "" && $desde == "" && $hasta == "" && $suplente == "" && $aprobacion == "")
-                            <b>{{ __('app.pdf.list_total_permits') }}</b><br><br>
+                            @if($permission_type == "" && $since == "" && $until == "" && $substitute == "" && $approval == "")
+                            <b>{{ __('app.pdf.list_total_permissions') }}</b><br><br>
                             @else
-                            <b>{{ __('app.pdf.list_permits') }} <br>(
-                                @if($tipo_permiso != "")
-                                    {{ __('app.fields.permit_type') }}: {{ $tipo_permiso }},
+                            <b>{{ __('app.pdf.list_permissions') }} <br>(
+                                @if($permission_type != "")
+                                    {{ __('app.fields.permission_type') }}: {{ $permission_type }},
                                 @endif 
-                                @if($desde != "")
-                                    {{--*/ $separarDesde =  explode('-', $desde) /*--}}
-                                    {{--*/ $fechaDesde=  $separarDesde[2].'/'.$separarDesde[1].'/'.$separarDesde[0] /*--}}
+                                @if($since != "")
+                                     @php $separarDesde =  explode('-', $since); @endphp
+                                     @php $fechaDesde=  $separarDesde[2].'/'.$separarDesde[1].'/'.$separarDesde[0]; @endphp
                                     {{ __('app.fields.since') }} {{ $fechaDesde }}, 
                                 @endif
-                                @if($hasta != "")
-                                    {{--*/ $separarHasta =  explode('-', $hasta) /*--}}
-                                    {{--*/ $fechaHasta=  $separarHasta[2].'/'.$separarHasta[1].'/'.$separarHasta[0] /*--}}
+                                @if($until != "")
+                                     @php $separarHasta =  explode('-', $until); @endphp
+                                     @php $fechaHasta=  $separarHasta[2].'/'.$separarHasta[1].'/'.$separarHasta[0]; @endphp
                                     {{ __('app.fields.until') }} {{ $fechaHasta }}, 
                                 @endif
-                                @if($suplente != "")
-                                    @if($suplente == 1)
+                                @if($substitute != "")
+                                    @if($substitute == 1)
                                         {{ __('app.status.with_substitutes') }}
-                                    @elseif($suplente == 0)
+                                    @elseif($substitute == 0)
                                         {{ __('app.status.without_substitutes') }}
                                     @endif
                                 @endif
-                                @if($aprobacion != "")
-                                    @if($aprobacion == 1)
+                                @if($approval != "")
+                                    @if($approval == 1)
                                         {{ __('app.status.approved_plural') }}
-                                    @elseif($aprobacion == 0)
+                                    @elseif($approval == 0)
                                         {{ __('app.status.rejected_plural') }}
                                     @endif
                                 @endif
@@ -72,7 +72,7 @@
                     <tr style="background-color: #6699ff; color: white; border: 1px solid black">
                         <th style="text-align: left; width: 12%">{{ __('app.fields.id_card') }}</th>
                         <th style="text-align: left; width: 34%">{{ __('app.fields.full_name') }}</th>
-                        <th style="text-align: left; width: 18%">{{ __('app.fields.permit_type') }}</th>
+                        <th style="text-align: left; width: 18%">{{ __('app.fields.permission_type') }}</th>
                         <th style="width: 12%">{{ __('app.fields.since') }}</th>
                         <th style="width: 12%">{{ __('app.fields.until') }}</th>
                         <th style="width: 12%">{{ __('app.fields.status') }}</th>
@@ -85,31 +85,31 @@
         </div>
         <table cellpadding="2" cellspacing="0" border="0" width="100%">
             <tbody>
-                @foreach($permisos as $permiso)
+                @foreach($permissions as $permission)
                 <tr>
                     <td style="width: 12%; text-align: right">
-                        {{ number_format($permiso->cedula, 0, '', '.') }}
+                        {{ number_format($permission->id_card, 0, '', '.') }}
                     </td>
                     <td style="width: 34%; text-align: left;">
-                        {{ ucwords(strtolower($permiso->nombre)) }}
+                        {{ ucwords(strtolower($permission->name)) }}
                     </td>
                     <td style="width: 18%; text-align: center">
-                        {{ $permiso->tipo_permiso }}
+                        {{ $permission->permission_type }}
                     </td>
                     <td style="width: 12%; text-align: center">
-                        {{--*/ $separarDesde =  explode('-', $permiso->desde) /*--}}
-                        {{--*/ $fechaDesde=  $separarDesde[2].'/'.$separarDesde[1].'/'.$separarDesde[0] /*--}}
+                         @php $separarDesde =  explode('-', $permission->since); @endphp
+                         @php $fechaDesde=  $separarDesde[2].'/'.$separarDesde[1].'/'.$separarDesde[0]; @endphp
                         {{ $fechaDesde }}
                     </td>
                     <td style="width: 12%; text-align: center">
-                        {{--*/ $separarHasta =  explode('-', $permiso->hasta) /*--}}
-                        {{--*/ $fechaHasta=  $separarHasta[2].'/'.$separarHasta[1].'/'.$separarHasta[0] /*--}}
+                         @php $separarHasta =  explode('-', $permission->until); @endphp
+                         @php $fechaHasta=  $separarHasta[2].'/'.$separarHasta[1].'/'.$separarHasta[0]; @endphp
                         {{ $fechaHasta }}
                     </td>
                     <td style="width: 12%; text-align: center">
-                        @if($permiso->aprobacion == 1)
+                        @if($permission->approval == 1)
                             {{ __('app.status.approved') }}
-                        @elseif($permiso->aprobacion == 0)
+                        @elseif($permission->approval == 0)
                             {{ __('app.status.rejected') }}
                         @endif
                     </td>

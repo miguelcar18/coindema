@@ -36,14 +36,14 @@
 			<tbody>
 				@foreach($departamentos as $departamento)
 				<tr>
-					<td>{{ $departamento->nombre }}</td>
-					<td>{{ $departamento->notas }}</td>
+					<td>{{ $departamento->name }}</td>
+					<td>{{ $departamento->notes }}</td>
 					<td class="text-center">
-                        <a href="{{ URL::route('departamentos.edit', $departamento->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $departamento->nombre }}" objeto="{{ $departamento->nombre }}" style="text-decoration:none;"> 
+                        <a href="{{ URL::route('departamentos.edit', $departamento->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $departamento->name }}" objeto="{{ $departamento->name }}" style="text-decoration:none;"> 
                             <span class="btn btn-sm btn-warning"> <i class="icon-pencil7"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="#" data-id="{{ $departamento->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $departamento->nombre }}" objeto="{{ $departamento->id }}"> 
+                        <a href="#" data-id="{{ $departamento->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $departamento->name }}" objeto="{{ $departamento->id }}"> 
                             <span class="btn btn-sm btn-danger"> <i class="icon-trash"></i> </span> 
                         </a>
 					</td>

@@ -25,11 +25,11 @@
                 @include('layouts.messages-alert', ['titulo' => Session::get('titulo'), 'subtitulo' => Session::get('message-alert'), 'alerta' => Session::get('alerta')])
             @endif
             @if(count($errors) > 0)
-            	{{--*/ $subtitulo = "<ul>" /*--}}
+            	 @php $subtitulo = "<ul>"; @endphp
 		        @foreach($errors->all() as $error)
-		        	{{--*/ $subtitulo .= "<li>$error</li>" /*--}}
+		        	 @php $subtitulo .= "<li>$error</li>"; @endphp
 		        @endforeach
-		        {{--*/ $subtitulo .= "</ul>" /*--}}
+		         @php $subtitulo .= "</ul>"; @endphp
 		        @include('layouts.messages-alert', ['titulo' => __('app.common.error').': ', 'subtitulo' => $subtitulo, 'alerta' => 'error'])
 		    @endif
 		</div>
@@ -89,7 +89,7 @@
 														<a class="btn border-purple-800 text-purple-800 btn-flat btn-rounded btn-icon btn-xs valign-text-bottom"><i class="icon-bookmark4"></i></a>
 													</li>
 													<li class="text-left">
-														<div class="text-semibold">{{ __('app.common.total_permits') }}</div>
+														<div class="text-semibold">{{ __('app.common.total_permissions') }}</div>
 														<div class="text-muted">{{ $cantidadPermiso }}</div>
 													</li>
 												</ul>

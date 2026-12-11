@@ -60,8 +60,8 @@ class DepartmentController extends Controller implements HasMiddleware
         if($request->ajax())
         {
             $campos = [
-                'nombre'    => $request['nombre'], 
-                'notas'     => $request['notas']
+                'name'      => $request['name'], 
+                'notes'     => $request['notes']
             ];
             Department::create($campos);
             return response()->json([
@@ -106,8 +106,8 @@ class DepartmentController extends Controller implements HasMiddleware
         if($request->ajax())
         {
             $campos = [
-                'nombre'    => $request['nombre'], 
-                'notas'     => $request['notas']
+                'name'      => $request['name'], 
+                'notes'     => $request['notes']
             ];
             $this->departamento->fill($campos);
             $this->departamento->save();
@@ -135,15 +135,15 @@ class DepartmentController extends Controller implements HasMiddleware
         {
             return Response::json(array (
                 'success' => true,
-                'msg'     => __('app.modules.departments.deleted', ['name' => $this->departamento->nombre]),
+                'msg'     => __('app.modules.departments.deleted', ['name' => $this->departamento->name]),
                 'id'      => $this->departamento->id
             ));
     }
         else
         {
-            $mensaje = __('app.modules.departments.deleted', ['name' => $this->departamento->nombre]);
+            $mensaje = __('app.modules.departments.deleted', ['name' => $this->departamento->name]);
             Session::flash('message-alert', $mensaje);
-            return Redirect::route('departamento.index');
+            return Redirect::route('departamentos.index');
         }
     }
 }

@@ -12,16 +12,16 @@ class Permission extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'cedula',
-        'nombre',
-        'cargo',
-        'tipo_personal',
-        'adscrito',
-        'tipo_permiso',
-        'duracion',
-        'desde',
-        'hasta',
-        'suplente',
-        'aprobacion',
+        'id_card',
+        'name',
+        'position',
+        'staff_type',
+        'assigned_to',
+        'permission_type',
+        'duration',
+        'since',
+        'until',
+        'substitute',
+        'approval',
     ];
 }

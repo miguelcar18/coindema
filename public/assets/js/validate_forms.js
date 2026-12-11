@@ -297,66 +297,66 @@ $(function() {
     /******* Formulario vehiculo ******/
     $("#vehiculoForm").validate({
         rules: {
-            unidad: {
+            unit: {
                 required: true
             },
-            marca: {
+            brand: {
                 required: true
             },
-            modelo: {
+            model: {
                 required: true
             },
-            placa: {
+            plate: {
                 required: true
             },
             serial: {
                 required: true
             },
-            carroceria: {
+            body: {
                 required: true
             },
-            serial_motor: {
+            engine_serial: {
                 required: true
             },
             color: {
                 required: true
             },
-            departamento: {
+            department_id: {
                 required: true
             },
-            estado: {
+            status: {
                 required: true
             }
         },
         messages: {
-            unidad: {
+            unit: {
                 required: T.validation.unit_required
             },
-            marca: {
+            brand: {
                 required: T.validation.brand_required
             },
-            modelo: {
+            model: {
                 required: T.validation.model_required
             },
-            placa: {
+            plate: {
                 required: T.validation.plate_required
             },
             serial: {
                 required: T.validation.serial_required
             },
-            carroceria: {
+            body: {
                 required: T.validation.body_required
             },
-            serial_motor: {
+            engine_serial: {
                 required: T.validation.engine_serial_required
             },
             color: {
                 required: T.validation.color_required
             },
-            departamento: {
+            department_id: {
                 required: T.validation.department_required
             },
-            estado: {
+            status: {
                 required: T.validation.condition_required
             }
         },
@@ -415,16 +415,16 @@ $(function() {
     /******* Formulario inventario ******/
     $("#inventarioForm").validate({
         rules: {
-            producto: {
+            product: {
                 required: true
             },
-            modelo: {
+            model: {
                 required: true
             },
-            marca: {
+            brand: {
                 required: true
             },
-            cantidad: {
+            quantity: {
                 required: true,
                 number: true,
                 min: 1
@@ -432,21 +432,21 @@ $(function() {
             serial: {
                 required: true
             },
-            departamento: {
+            department_id: {
                 required: true
             }
         },
         messages: {
-            producto: {
+            product: {
                 required: T.validation.product_required
             },
-            modelo: {
+            model: {
                 required: T.validation.model_required
             },
-            marca: {
+            brand: {
                 required: T.validation.brand_required
             },
-            cantidad: {
+            quantity: {
                 required: T.validation.quantity_required, 
                 number: T.validation.quantity_numeric,
                 min: T.validation.quantity_min
@@ -454,7 +454,7 @@ $(function() {
             serial: {
                 required: T.validation.serial_required
             },
-            departamento: {
+            department_id: {
                 required: T.validation.department_required
             }
         },
@@ -513,12 +513,12 @@ $(function() {
     /******* Formulario departamentos */
     $("#departamentoForm").validate({
         rules: {
-            nombre: {
+            name: {
                 required: true
             }
         },
         messages: {
-            nombre: {
+            name: {
                 required: T.validation.name_field_required
             }
         },
@@ -577,42 +577,42 @@ $(function() {
     /******* Formulario comunicaciones */
     $("#comunicacionForm").validate({
         rules: {
-            orden: {
+            order: {
                 required: true
             },
-            numero_oficio: {
+            office_number: {
                 required: true
             },
-            fecha: {
+            date: {
                 required: true
             },
-            de: {
+            from: {
                 required: true
             },
-            para: {
+            to: {
                 required: true
             },
-            asunto: {
+            subject: {
                 required: true
             }
         },
         messages: {
-            orden: {
+            order: {
                 required: T.validation.order_required
             },
-            numero_oficio: {
+            office_number: {
                 required: T.validation.office_number_required
             },
-            fecha: {
+            date: {
                 required: T.validation.date_required
             },
-            de: {
+            from: {
                 required: T.validation.sender_required
             },
-            para: {
+            to: {
                 required: T.validation.recipient_required
             },
-            asunto: {
+            subject: {
                 required: T.validation.subject_required
             }
         },
@@ -669,64 +669,64 @@ $(function() {
     });
 
     /******* Formulario permisos */
-    $("#permisoForm").validate({
+    $("#permissionForm").validate({
         rules: {
-            cedula: {
+            id_card: {
                 required: true,
                 number: true
             },
-            nombre: {
+            name: {
                 required: true
             },
-            cargo: {
+            position: {
                 required: true
             },
-            tipo_personal: {
+            staff_type: {
                 required: true
             },
-            adscrito: {
+            assigned_to: {
                 required: true
             },
-            tipo_permiso: {
+            permission_type: {
                 required: true
             },
-            duracion: {
+            duration: {
                 required: true
             },
-            desde: {
+            since: {
                 required: true
             },
-            hasta: {
+            until: {
                 required: true
             }
         },
         messages: {
-            cedula: {
+            id_card: {
                 required: T.validation.id_card_required,
                 number: T.validation.id_card_numeric
             },
-            nombre: {
+            name: {
                 required: T.validation.name_field_required
             },
-            cargo: {
+            position: {
                 required: T.validation.position_required
             },
-            tipo_personal: {
+            staff_type: {
                 required: T.validation.staff_type_required
             },
-            adscrito: {
+            assigned_to: {
                 required: T.validation.assigned_to_required
             },
-            tipo_permiso: {
-                required: T.validation.permit_type_required
+            permission_type: {
+                required: T.validation.permission_type_required
             },
-            duracion: {
+            duration: {
                 required: T.validation.duration_required
             },
-            desde: {
+            since: {
                 required: T.validation.start_date_required
             },
-            hasta: {
+            until: {
                 required: T.validation.end_date_required
             }
         },
@@ -744,10 +744,10 @@ $(function() {
                 cargando = '<img src="../../assets/images/loader.gif" />';
             }
             var token = $("input[name=_token]").val();
-            var formData = new FormData($("form#permisoForm")[0]);
+            var formData = new FormData($("form#permissionForm")[0]);
             $.ajax({
-                url:  $("form#permisoForm").attr('action'),
-                type: $("form#permisoForm").attr('method'),
+                url:  $("form#permissionForm").attr('action'),
+                type: $("form#permissionForm").attr('method'),
                 headers: {'X-CSRF-TOKEN' : token},
                 data: formData,
                 processData: false,
@@ -758,12 +758,12 @@ $(function() {
                     $('.btn-primary').attr('disabled', true);
                 },
                 success:function(respuesta){
-                    var alertMessage = mensajeExito(T.messages.permit_success.replace(':action', accion));
+                    var alertMessage = mensajeExito(T.messages.permission_success.replace(':action', accion));
                     $('#respuesta').html(alertMessage);
                     $('div#respuesta').fadeIn();
                     if($("button#submit").attr('data') == 1)
                     {
-                        $('#permisoForm').reset();
+                        $('#permissionForm').reset();
                         $('.validation-error-label').remove();
                     }
                     $('.btn-primary').attr('disabled', false);

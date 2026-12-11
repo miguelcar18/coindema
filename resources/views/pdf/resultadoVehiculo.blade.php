@@ -25,26 +25,26 @@
                     </tr>
                     <tr>
                         <td style="text-align: center; font-size:18px; padding: 10px 0 0 0;" colspan="2">
-                            @if($unidad == "" && $marca == "" && $modelo == "" && $placa == "" && $serial == "" && $carroceria == "" && $serial_motor == "" && $color == "" && $departamento == "" && $estado == "")
+                            @if($unit == "" && $brand == "" && $model == "" && $plate == "" && $serial == "" && $body == "" && $engine_serial == "" && $color == "" && $department_id == "" && $status == "")
                                 <b>{{ __('app.pdf.list_total_vehicles') }}</b><br><br>
                             @else
                             <b>{{ __('app.pdf.list_vehicles') }} <br>(
-                                @if($unidad != "")
-                                    {{ __('app.fields.unit') }}: {{ $unidad }},
+                                @if($unit != "")
+                                    {{ __('app.fields.unit') }}: {{ $unit }},
                                 @endif 
-                                @if($marca != "")
-                                    {{ __('app.fields.brand') }}: {{ $marca }}, 
+                                @if($brand != "")
+                                    {{ __('app.fields.brand') }}: {{ $brand }}, 
                                 @endif
-                                @if($modelo != "")
-                                    {{ __('app.fields.model') }}: {{ $modelo }}, 
+                                @if($model != "")
+                                    {{ __('app.fields.model') }}: {{ $model }}, 
                                 @endif
-                                @if($placa != "")
-                                    {{ __('app.fields.plate') }}: {{ $placa }}, 
+                                @if($plate != "")
+                                    {{ __('app.fields.plate') }}: {{ $plate }}, 
                                 @endif
                                 @if($color != "")
                                     {{ __('app.fields.color') }}: {{ $color }}, 
                                 @endif
-                                @if($departamento != "")
+                                @if($department_id != "")
                                     {{ __('app.fields.department') }}: {{ $nombreDep }}
                                 @endif
                             )</b>
@@ -79,22 +79,22 @@
                 @foreach($vehiculos as $vehiculo)
                 <tr>
                     <td style="width: 16%;">
-                        {{ $vehiculo->unidad }}
+                        {{ $vehiculo->unit }}
                     </td>
                     <td style="width: 16%;">
-                        {{ $vehiculo->marca }}
+                        {{ $vehiculo->brand }}
                     </td>
                     <td style="width: 16%;">
-                        {{ $vehiculo->modelo }}
+                        {{ $vehiculo->model }}
                     </td>
                     <td style="width: 16%;">
-                        {{ $vehiculo->placa }}
+                        {{ $vehiculo->plate }}
                     </td>
                     <td style="width: 16%;">
                         {{ $vehiculo->color }}
                     </td>
                     <td style="width: 20%;">
-                        {{ $vehiculo->department->nombre }}
+                        {{ $vehiculo->department->name }}
                     </td>
                 </tr>
                 @endforeach

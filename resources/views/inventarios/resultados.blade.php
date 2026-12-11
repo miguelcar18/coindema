@@ -24,22 +24,22 @@
 		<div class="panel-heading">
 			<h5 class="panel-title">
                 {{ __('app.modules.inventory.results') }} (
-                    @if($producto != "")
-                        {{ __('app.fields.product') }}: {{ $producto }},
+                    @if($product != "")
+                        {{ __('app.fields.product') }}: {{ $product }},
                     @endif 
-                    @if($modelo != "")
-                        {{ __('app.fields.model') }}: {{ $modelo }}, 
+                    @if($model != "")
+                        {{ __('app.fields.model') }}: {{ $model }}, 
                     @endif
-                    @if($marca != "")
-                        {{ __('app.fields.brand') }}: {{ $marca }}, 
+                    @if($brand != "")
+                        {{ __('app.fields.brand') }}: {{ $brand }}, 
                     @endif
-                    @if($cantidad != "")
-                        {{ __('app.fields.quantity') }}: {{ $cantidad }}, 
+                    @if($quantity != "")
+                        {{ __('app.fields.quantity') }}: {{ $quantity }}, 
                     @endif
                     @if($serial != "")
                         {{ __('app.fields.serial') }}: {{ $serial }}, 
                     @endif
-                    @if($departamento != "")
+                    @if($department_id != "")
                         {{ __('app.fields.department') }}: {{ $nombreDep }}
                     @endif
                 )<br>
@@ -60,24 +60,24 @@
 			<tbody>
 				@foreach($inventarios as $inventario)
 				<tr>
-					<td>{{ ucwords(strtolower($inventario->producto)) }}</td>
-					<td>{{ $inventario->modelo }}</td>
-                    <td>{{ $inventario->marca }}</td>
-                    <td>{{ $inventario->cantidad }}</td>
+					<td>{{ ucwords(strtolower($inventario->product)) }}</td>
+					<td>{{ $inventario->model }}</td>
+                    <td>{{ $inventario->brand }}</td>
+                    <td>{{ $inventario->quantity }}</td>
                     <td>{{ $inventario->serial }}</td>
-                    <td>{{ $inventario->department->nombre }}</td>
+                    <td>{{ $inventario->department->name }}</td>
 				</tr>
 				@endforeach
 			</tbody>
 		</table>
         <form action="{{ route('inventarios.pdfResultados') }}" method="post" class="form-validate-general" target="_blank">
 						@csrf
-            <input type="hidden" name="producto" value="{{ $producto }}">
-            <input type="hidden" name="modelo" value="{{ $modelo }}">
-            <input type="hidden" name="marca" value="{{ $marca }}">
-            <input type="hidden" name="cantidad" value="{{ $cantidad }}">
+            <input type="hidden" name="product" value="{{ $product }}">
+            <input type="hidden" name="model" value="{{ $model }}">
+            <input type="hidden" name="brand" value="{{ $brand }}">
+            <input type="hidden" name="quantity" value="{{ $quantity }}">
             <input type="hidden" name="serial" value="{{ $serial }}">
-            <input type="hidden" name="departamento" value="{{ $departamento }}">
+            <input type="hidden" name="department_id" value="{{ $department_id }}">
             @if(count($inventarios) > 0)
             <div class="text-right" style="padding: 20px 5px 20px 0">
                 <button class="btn btn-primary" id="submit"><i class="icon-file-pdf position-right"></i> Ver Archivo PDF</button>

@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') {{ __('app.modules.permits.add') }} @stop
+@section('titulo') {{ __('app.modules.permissions.add') }} @stop
 
 @section('cabecera-contenido')
 	<!-- Page header -->
@@ -8,11 +8,11 @@
 		<!-- Header content -->
 		<div class="page-header-content">
 			<div class="page-title">
-				<h4><span class="text-semibold">{{ __('app.modules.permits.name') }}</span> - {{ __('app.modules.permits.add') }}</h4>
+				<h4><span class="text-semibold">{{ __('app.modules.permissions.name') }}</span> - {{ __('app.modules.permissions.add') }}</h4>
 				<ul class="breadcrumb position-right">
 					<li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
-					<li><a href="{{ URL::route('permisos.index') }}">{{ __('app.modules.permits.name') }}</a></li>
-					<li class="active">{{ __('app.modules.permits.add') }}</li>
+					<li><a href="{{ URL::route('permissions.index') }}">{{ __('app.modules.permissions.name') }}</a></li>
+					<li class="active">{{ __('app.modules.permissions.add') }}</li>
 				</ul>
 			</div>
 		</div>
@@ -27,12 +27,12 @@
 			<!-- Profile info -->
 			<div class="panel panel-flat">
 				<div class="panel-heading">
-					<h6 class="panel-title">{{ __('app.modules.permits.add') }}</h6>
+					<h6 class="panel-title">{{ __('app.modules.permissions.add') }}</h6>
 				</div>
 				<div class="panel-body">
-					<form action="{{ route('permisos.store') }}" method="post" class="form-validate-general" id="permisoForm">
+					<form action="{{ route('permissions.store') }}" method="post" class="form-validate-general" id="permissionForm">
 						@csrf
-						@include('permisos.form.permisoForm')
+						@include('permissions.form.permissionForm')
 						<div class="text-right">
 					    	<button class="btn btn-primary" data="1" id="submit">{{ __('app.common.add') }} <i class="icon-arrow-right14 position-right"></i></button>
 					    </div>

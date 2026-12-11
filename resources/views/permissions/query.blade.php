@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('titulo') {{ __('app.modules.permits.query') }} @stop
+@section('titulo') {{ __('app.modules.permissions.query') }} @stop
 
 @section('cabecera-contenido')
     <!-- Page header -->
@@ -8,11 +8,11 @@
         <!-- Header content -->
         <div class="page-header-content">
             <div class="page-title">
-                <h4><span class="text-semibold">{{ __('app.modules.permits.name') }}</span> - {{ __('app.modules.permits.query') }}</h4>
+                <h4><span class="text-semibold">{{ __('app.modules.permissions.name') }}</span> - {{ __('app.modules.permissions.query') }}</h4>
                 <ul class="breadcrumb position-right">
                     <li><a href="{{ URL::route('dashboard') }}">{{ __('app.common.home') }}</a></li>
-                    <li><a href="{{ URL::route('permisos.index') }}">{{ __('app.modules.permits.name') }}</a></li>
-                    <li class="active">{{ __('app.modules.permits.query') }}</li>
+                    <li><a href="{{ URL::route('permissions.index') }}">{{ __('app.modules.permissions.name') }}</a></li>
+                    <li class="active">{{ __('app.modules.permissions.query') }}</li>
                 </ul>
             </div>
         </div>
@@ -27,12 +27,12 @@
             <!-- Profile info -->
             <div class="panel panel-flat">
                 <div class="panel-heading">
-                    <h6 class="panel-title">{{ __('app.modules.permits.query_title') }}</h6>
+                    <h6 class="panel-title">{{ __('app.modules.permissions.query_title') }}</h6>
                 </div>
                 <div class="panel-body">
-                    <form action="{{ route('permisos.resultados') }}" method="post" class="form-validate-general" id="permisoConsultaForm">
+                    <form action="{{ route('permissions.results') }}" method="post" class="form-validate-general" id="permissionQueryForm">
 						@csrf
-                        @include('permisos.form.permisoConsultaForm')
+                        @include('permissions.form.permissionQueryForm')
                         <div class="text-right">
                             <button class="btn btn-primary" data="1" id="submit"><i class="icon-search4 position-right"></i> {{ __('app.common.search') }}</button>
                         </div>

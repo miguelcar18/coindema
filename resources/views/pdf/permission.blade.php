@@ -1,7 +1,7 @@
 <html xml:lang="{{ str_replace('_', '-', app()->getLocale()) }}" xmlns="http://www.w3.org/1999/xhtml" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-        <title>{{ __('app.pdf.permit_request_title') }} No {{ $permiso->id }}</title>
+        <title>{{ __('app.pdf.permission_request_title') }} No {{ $permission->id }}</title>
         <link href="{{ asset('assets/images/favicon.ico') }}" rel="shortcut icon">
         <link rel="stylesheet" href="{{ asset('assets/css/pdf.css') }}">
     </head>
@@ -25,7 +25,7 @@
                     </tr>
                     <tr>
                         <td style="text-align: center; font-size:18px; padding: 10px 0 0 0;" colspan="2">
-                            <b>{{ __('app.pdf.permit_request_title') }}</b>
+                            <b>{{ __('app.pdf.permission_request_title') }}</b>
                         </td>
                     </tr>
                     <tr>
@@ -44,45 +44,45 @@
                 <tr>
                     <td style="border: black 1px solid" width="33%">
                         <b>{{ __('app.pdf.id_card') }}:</b><br>
-                        {{ number_format($permiso->cedula, 0, '', '.') }}
+                        {{ number_format($permission->id_card, 0, '', '.') }}
                     </td>
                     <td style="border: black 1px solid" width="34%">
                         <b>{{ __('app.pdf.names') }}:</b><br>
-                        {{ ucwords(strtolower($permiso->nombre)) }}
+                        {{ ucwords(strtolower($permission->name)) }}
                     </td>
                     <td style="border: black 1px solid" width="33%">
                         <b>{{ __('app.pdf.staff_type') }}:</b><br>
-                        {{ $permiso->tipo_personal }}
+                        {{ $permission->staff_type }}
                     </td>
                 </tr>
                 <tr>
                     <td style="border: black 1px solid" width="33%">
                         <b>{{ __('app.pdf.position') }}:</b><br>
-                        {{ $permiso->cargo }}
+                        {{ $permission->position }}
                     </td>
                     <td style="border: black 1px solid" width="34%">
                         <b>{{ __('app.pdf.assigned_to') }}:</b><br>
-                        {{ $permiso->adscrito }}
+                        {{ $permission->assigned_to }}
                     </td>
                     <td style="border: black 1px solid" width="33%">
-                        <b>{{ __('app.pdf.permit_type') }}:</b><br>
-                        {{ $permiso->tipo_permiso }}
+                        <b>{{ __('app.pdf.permission_type') }}:</b><br>
+                        {{ $permission->permission_type }}
                     </td>
                 </tr>
                 <tr>
                     <td style="border: black 1px solid" width="33%">
                         <b>{{ __('app.pdf.duration') }}:</b><br>
-                        {{ $permiso->duracion }}
+                        {{ $permission->duration }}
                     </td>
                     <td style="border: black 1px solid" width="34%">
-                        {{--*/ $separarDesde =  explode('-', $permiso->desde) /*--}}
-                        {{--*/ $fechaDesde=  $separarDesde[2].'/'.$separarDesde[1].'/'.$separarDesde[0] /*--}}
+                         @php $separarDesde =  explode('-', $permission->since); @endphp
+                         @php $fechaDesde=  $separarDesde[2].'/'.$separarDesde[1].'/'.$separarDesde[0]; @endphp
                         <b>{{ __('app.pdf.since') }}:</b><br>
                         {{ $fechaDesde }}
                     </td>
                     <td style="border: black 1px solid" width="33%">
-                        {{--*/ $separarHasta =  explode('-', $permiso->hasta) /*--}}
-                        {{--*/ $fechaHasta=  $separarHasta[2].'/'.$separarHasta[1].'/'.$separarHasta[0] /*--}}
+                         @php $separarHasta =  explode('-', $permission->until); @endphp
+                         @php $fechaHasta=  $separarHasta[2].'/'.$separarHasta[1].'/'.$separarHasta[0]; @endphp
                         <b>{{ __('app.pdf.until') }}:</b><br>
                         {{ $fechaHasta }}
                     </td>
@@ -90,17 +90,17 @@
                 <tr>
                     <td style="border: black 1px solid" width="33%">
                         <b>{{ __('app.pdf.requires_substitute') }}</b><br>
-                        @if($permiso->suplente == 1)
+                        @if($permission->substitute == 1)
                             {{ __('app.common.yes') }}
-                        @elseif($permiso->suplente == 0)
+                        @elseif($permission->substitute == 0)
                             {{ __('app.common.no') }}
                         @endif
                     </td>
                     <td colspan="2" style="border: black 1px solid" width="67%">
                         <b>{{ __('app.pdf.condition') }}:</b><br>
-                        @if($permiso->aprobacion == 1)
+                        @if($permission->approval == 1)
                             {{ __('app.status.approved') }}
-                        @elseif($permiso->aprobacion == 0)
+                        @elseif($permission->approval == 0)
                             {{ __('app.status.rejected') }}
                         @endif
                     </td>

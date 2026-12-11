@@ -38,10 +38,10 @@
 			<tbody>
 				@foreach($inventarios as $inventario)
 				<tr>
-					<td>{{ ucwords(strtolower(utf8_decode($inventario->producto))) }}</td>
-					<td>{{ $inventario->modelo }}</td>
+					<td>{{ ucwords(strtolower(utf8_decode($inventario->product))) }}</td>
+					<td>{{ $inventario->model }}</td>
 					<td>{{ $inventario->serial }}</td>
-					<td class="text-right">{{ $inventario->cantidad }}</td>
+					<td class="text-right">{{ $inventario->quantity }}</td>
 					<td class="text-center">
 						<a href="{{ URL::route('inventarios.show', $inventario->id) }}" data-rel="tooltip" title="{{ __('app.common.show') }} {{ $inventario->serial }}" objeto="{{ $inventario->serial }}"> 
                             <span class="btn btn-sm btn-info"> <i class="icon-eye"></i> </span> 

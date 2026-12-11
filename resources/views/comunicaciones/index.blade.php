@@ -37,19 +37,19 @@
 			<tbody>
 				@foreach($comunicaciones as $comunicacion)
 				<tr>
-					<td>{{ $comunicacion->numero_oficio }}</td>
-					<td>{{ $comunicacion->de }}</td>
-                    <td>{{ $comunicacion->para }}</td>
+					<td>{{ $comunicacion->office_number }}</td>
+					<td>{{ $comunicacion->from }}</td>
+                    <td>{{ $comunicacion->to }}</td>
 					<td class="text-center">
-                        <a href="{{ URL::route('comunicaciones.show', $comunicacion->id) }}" data-rel="tooltip" title="{{ __('app.common.show') }} {{ $comunicacion->numero_oficio }}" objeto="{{ $comunicacion->numero_oficio }}"> 
+                        <a href="{{ URL::route('comunicaciones.show', $comunicacion->id) }}" data-rel="tooltip" title="{{ __('app.common.show') }} {{ $comunicacion->office_number }}" objeto="{{ $comunicacion->office_number }}"> 
                             <span class="btn btn-sm btn-info"> <i class="icon-eye"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="{{ URL::route('comunicaciones.edit', $comunicacion->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $comunicacion->numero_oficio }}" objeto="{{ $comunicacion->numero_oficio }}" style="text-decoration:none;"> 
+                        <a href="{{ URL::route('comunicaciones.edit', $comunicacion->id) }}" class="tooltip-success editar" data-rel="tooltip" title="{{ __('app.common.edit') }} {{ $comunicacion->office_number }}" objeto="{{ $comunicacion->office_number }}" style="text-decoration:none;"> 
                             <span class="btn btn-sm btn-warning"> <i class="icon-pencil7"></i> </span> 
                         </a>
                         &nbsp;
-                        <a href="#" data-id="{{ $comunicacion->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $comunicacion->numero_oficio }}" objeto="{{ $comunicacion->id }}"> 
+                        <a href="#" data-id="{{ $comunicacion->id }}" class="tooltip-error borrar" data-rel="tooltip" title="{{ __('app.common.delete') }} {{ $comunicacion->office_number }}" objeto="{{ $comunicacion->id }}"> 
                             <span class="btn btn-sm btn-danger"> <i class="icon-trash"></i> </span> 
                         </a>
 					</td>

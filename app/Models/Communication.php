@@ -12,11 +12,11 @@ class Communication extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'orden',
-        'fecha',
-        'numero_oficio',
-        'de',
-        'para',
-        'asunto',
+        'order',
+        'date',
+        'office_number',
+        'from',
+        'to',
+        'subject',
     ];
 }

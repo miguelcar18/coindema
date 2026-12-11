@@ -89,16 +89,16 @@
 						</ul>
 					</li>
 					<li>
-						<a href="#"><i class="icon-bookmark4"></i> {!! __('app.modules.permits.name') !!}</a>
+						<a href="#"><i class="icon-bookmark4"></i> {!! __('app.modules.permissions.name') !!}</a>
 						<ul>
-							<li @if(Route::getCurrentRoute()->getName() == 'permisos.index' or Route::getCurrentRoute()->getName() == 'permisos.show' or Route::getCurrentRoute()->getName() == 'permisos.edit') class="active" @endif>
-								<a href="{{ URL::route('permisos.index') }}">{!! __('app.modules.permits.list') !!}</a>
+							<li @if(Route::getCurrentRoute()->getName() == 'permissions.index' or Route::getCurrentRoute()->getName() == 'permissions.show' or Route::getCurrentRoute()->getName() == 'permissions.edit') class="active" @endif>
+								<a href="{{ URL::route('permissions.index') }}">{!! __('app.modules.permissions.list') !!}</a>
 							</li>
-							<li @if(Route::getCurrentRoute()->getName() == 'permisos.create') class="active" @endif>
-								<a href="{{ URL::route('permisos.create') }}">{!! __('app.modules.permits.add') !!}</a>
+							<li @if(Route::getCurrentRoute()->getName() == 'permissions.create') class="active" @endif>
+								<a href="{{ URL::route('permissions.create') }}">{!! __('app.modules.permissions.add') !!}</a>
 							</li>
-							<li @if(Route::getCurrentRoute()->getName() == 'permisos.consulta' or Route::getCurrentRoute()->getName() == 'permisos.resultados') class="active" @endif>
-								<a href="{{ URL::route('permisos.consulta') }}">{!! __('app.common.query') !!}</a>
+							<li @if(Route::getCurrentRoute()->getName() == 'permissions.query' or Route::getCurrentRoute()->getName() == 'permissions.results') class="active" @endif>
+								<a href="{{ URL::route('permissions.query') }}">{!! __('app.common.query') !!}</a>
 							</li>
 						</ul>
 					</li>

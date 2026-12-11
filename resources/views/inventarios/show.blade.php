@@ -35,19 +35,19 @@
             <tbody>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.product') }}:</b></td>
-                    <td>{{ ucwords(strtolower(utf8_decode($inventario->producto))) }}</td>
+                    <td>{{ ucwords(strtolower(utf8_decode($inventario->product))) }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.model') }}:</b></td>
-                    <td>{{ $inventario->modelo }}</td>
+                    <td>{{ $inventario->model }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.brand') }}:</b></td>
-                    <td>{{ $inventario->marca }}</td>
+                    <td>{{ $inventario->brand }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.quantity') }}:</b></td>
-                    <td>{{ $inventario->cantidad }}</td>
+                    <td>{{ $inventario->quantity }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.serial') }}:</b></td>
@@ -55,11 +55,11 @@
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.department') }}:</b></td>
-                    <td>{{ $inventario->department->nombre }}</td>
+                    <td>{{ $inventario->department->name }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.observations') }}:</b></td>
-                    <td>{{ $inventario->observaciones }}</td>
+                    <td>{{ $inventario->observations }}</td>
                 </tr>
                 <tr>
                     <td class="col-md-3 col-sm-4"><b>{{ __('app.fields.actions') }}:</b></td>

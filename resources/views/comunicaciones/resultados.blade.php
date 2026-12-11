@@ -24,25 +24,25 @@
 		<div class="panel-heading">
 			<h5 class="panel-title">
                 {{ __('app.modules.communications.results') }} (
-                    @if($orden != "")
-                        {{ __('app.fields.order') }}: {{ $orden }},
+                    @if($order != "")
+                        {{ __('app.fields.order') }}: {{ $order }},
                     @endif 
-                    @if($fecha != "")
-                        {{--*/ $separar =  explode('-', $fecha) /*--}}
-                        {{--*/ $fecham=  $separar[2].'/'.$separar[1].'/'.$separar[0] /*--}}
+                    @if($date != "")
+                         @php $separar =  explode('-', $date); @endphp
+                         @php $fecham=  $separar[2].'/'.$separar[1].'/'.$separar[0]; @endphp
                         {{ __('app.fields.date') }}: {{ $fecham }}, 
                     @endif
-                    @if($numero_oficio != "")
-                        {{ __('app.fields.office_number') }}: {{ $numero_oficio }}, 
+                    @if($office_number != "")
+                        {{ __('app.fields.office_number') }}: {{ $office_number }}, 
                     @endif
-                    @if($de != "")
-                        {{ __('app.fields.from') }} {{ $de }}, 
+                    @if($from != "")
+                        {{ __('app.fields.from') }} {{ $from }}, 
                     @endif
-                    @if($para != "")
-                        {{ __('app.fields.to') }} {{ $para }}, 
+                    @if($to != "")
+                        {{ __('app.fields.to') }} {{ $to }}, 
                     @endif
-                    @if($asunto != "")
-                        {{ __('app.fields.subject') }} {{ $asunto }}
+                    @if($subject != "")
+                        {{ __('app.fields.subject') }} {{ $subject }}
                     @endif
                 )<br>
                 {{ __('app.common.total_results') }}: {{ count($comunicaciones) }} 
@@ -61,27 +61,27 @@
 			</thead>
 			<tbody>
 				@foreach($comunicaciones as $comunicacion)
-                {{--*/ $separar =  explode('-', $comunicacion->fecha) /*--}}
-                {{--*/ $fechan=  $separar[2].'/'.$separar[1].'/'.$separar[0] /*--}}
+                 @php $separar =  explode('-', $comunicacion->date); @endphp
+                 @php $fechan=  $separar[2].'/'.$separar[1].'/'.$separar[0]; @endphp
 				<tr>
-					<td>{{ $comunicacion->orden }}</td>
+					<td>{{ $comunicacion->order }}</td>
 					<td>{{ $fechan }}</td>
-                    <td>{{ $comunicacion->numero_oficio }}</td>
-                    <td>{{ $comunicacion->de }}</td>
-                    <td>{{ $comunicacion->para }}</td>
-                    <td>{{ $comunicacion->asunto }}</td>
+                    <td>{{ $comunicacion->office_number }}</td>
+                    <td>{{ $comunicacion->from }}</td>
+                    <td>{{ $comunicacion->to }}</td>
+                    <td>{{ $comunicacion->subject }}</td>
 				</tr>
 				@endforeach
 			</tbody>
 		</table>
         <form action="{{ route('comunicaciones.pdfResultados') }}" method="post" class="form-validate-general" target="_blank">
 						@csrf
-            <input type="hidden" name="orden" value="{{ $orden }}">
-            <input type="hidden" name="fecha" value="{{ $fecha }}">
-            <input type="hidden" name="numero_oficio" value="{{ $numero_oficio }}">
-            <input type="hidden" name="de" value="{{ $de }}">
-            <input type="hidden" name="para" value="{{ $para }}">
-            <input type="hidden" name="asunto" value="{{ $asunto }}">
+            <input type="hidden" name="order" value="{{ $order }}">
+            <input type="hidden" name="date" value="{{ $date }}">
+            <input type="hidden" name="office_number" value="{{ $office_number }}">
+            <input type="hidden" name="from" value="{{ $from }}">
+            <input type="hidden" name="to" value="{{ $to }}">
+            <input type="hidden" name="subject" value="{{ $subject }}">
             @if(count($comunicaciones) > 0)
             <div class="text-right" style="padding: 20px 5px 20px 0">
                 <button class="btn btn-primary" id="submit"><i class="icon-file-pdf position-right"></i> Ver Archivo PDF</button>

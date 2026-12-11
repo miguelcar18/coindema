@@ -25,29 +25,29 @@
                     </tr>
                     <tr>
                         <td style="text-align: center; font-size:18px; padding: 10px 0 0 0;" colspan="2">
-                            @if($orden == "" && $fecha == "" && $numero_oficio == "" && $de == "" && $para == "" && $asunto == "")
+                            @if($order == "" && $date == "" && $office_number == "" && $from == "" && $to == "" && $subject == "")
                                 <b>{{ __('app.pdf.list_total_communications') }}</b><br><br>
                             @else
                             <b>{{ __('app.pdf.list_communications') }} <br>(
-                                @if($orden != "")
-                                    {{ __('app.fields.order') }}: {{ $orden }},
+                                @if($order != "")
+                                    {{ __('app.fields.order') }}: {{ $order }},
                                 @endif 
-                                @if($fecha != "")
-                                    {{--*/ $separar =  explode('-', $fecha) /*--}}
-                                    {{--*/ $fecham=  $separar[2].'/'.$separar[1].'/'.$separar[0] /*--}}
+                                @if($date != "")
+                                     @php $separar =  explode('-', $date); @endphp
+                                     @php $fecham=  $separar[2].'/'.$separar[1].'/'.$separar[0]; @endphp
                                     {{ __('app.fields.date') }}: {{ $fecham }}, 
                                 @endif
-                                @if($numero_oficio != "")
-                                    {{ __('app.fields.office_number') }}: {{ $numero_oficio }}, 
+                                @if($office_number != "")
+                                    {{ __('app.fields.office_number') }}: {{ $office_number }}, 
                                 @endif
-                                @if($de != "")
-                                    {{ __('app.fields.from') }} {{ $de }}
+                                @if($from != "")
+                                    {{ __('app.fields.from') }} {{ $from }}
                                 @endif
-                                @if($para != "")
-                                    {{ __('app.fields.to') }} {{ $para }}
+                                @if($to != "")
+                                    {{ __('app.fields.to') }} {{ $to }}
                                 @endif
-                                @if($asunto != "")
-                                    {{ __('app.fields.subject') }} {{ $asunto }}
+                                @if($subject != "")
+                                    {{ __('app.fields.subject') }} {{ $subject }}
                                 @endif
                             )</b>
                             @endif
@@ -81,24 +81,24 @@
                 @foreach($comunicaciones as $comunicacion)
                 <tr>
                     <td style="width: 16%">
-                        {{ ucwords(strtolower($comunicacion->orden)) }}
+                        {{ ucwords(strtolower($comunicacion->order)) }}
                     </td>
                     <td style="width: 16%">
-                        {{--*/ $separar =  explode('-', $comunicacion->fecha) /*--}}
-                        {{--*/ $fecha=  $separar[2].'/'.$separar[1].'/'.$separar[0] /*--}}
-                        {{ $fecha }}
+                         @php $separar =  explode('-', $comunicacion->date); @endphp
+                         @php $date=  $separar[2].'/'.$separar[1].'/'.$separar[0]; @endphp
+                        {{ $date }}
                     </td>
                     <td style="width: 16%">
-                        {{ $comunicacion->numero_oficio }}
+                        {{ $comunicacion->office_number }}
                     </td>
                     <td style="width: 16%">
-                        {{ $comunicacion->de }}
+                        {{ $comunicacion->from }}
                     </td>
                     <td style="width: 16%">
-                        {{ $comunicacion->para }}
+                        {{ $comunicacion->to }}
                     </td>
                     <td style="width: 20%">
-                        {{ $comunicacion->asunto }}
+                        {{ $comunicacion->subject }}
                     </td>
                 </tr>
                 @endforeach

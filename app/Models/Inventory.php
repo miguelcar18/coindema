@@ -13,13 +13,13 @@ class Inventory extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'producto',
-        'modelo',
-        'marca',
-        'cantidad',
+        'product',
+        'model',
+        'brand',
+        'quantity',
         'serial',
-        'observaciones',
-        'departamento',
+        'observations',
+        'department_id',
     ];
 
     /**

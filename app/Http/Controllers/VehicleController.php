@@ -47,7 +47,7 @@ class VehicleController extends Controller implements HasMiddleware
      */
     public function create()
     {
-        $departamentos = array('' => __('app.common.select')) + \DB::table('departamentos')->orderBy('nombre', 'asc')->lists('nombre','id');
+        $departamentos = array('' => __('app.common.select')) + Department::orderBy('name', 'asc')->pluck('name', 'id')->toArray();
         return view('vehiculos.new', compact('departamentos'));
     }
 
@@ -62,16 +62,16 @@ class VehicleController extends Controller implements HasMiddleware
         if($request->ajax())
         {
             $campos = [
-                'unidad'        => $request['unidad'], 
-                'marca'         => $request['marca'], 
-                'modelo'        => $request['modelo'], 
-                'placa'         => $request['placa'], 
+                'unit'        => $request['unit'], 
+                'brand'         => $request['brand'], 
+                'model'        => $request['model'], 
+                'plate'         => $request['plate'], 
                 'serial'        => $request['serial'], 
-                'carroceria'    => $request['carroceria'], 
-                'serial_motor'  => $request['serial_motor'], 
+                'body'    => $request['body'], 
+                'engine_serial'  => $request['engine_serial'], 
                 'color'         => $request['color'], 
-                'departamento'  => $request['departamento'], 
-                'estado'        => $request['estado']
+                'department_id'  => $request['department_id'], 
+                'status'        => $request['status']
             ];
             Vehicle::create($campos);
             return response()->json([
@@ -101,7 +101,7 @@ class VehicleController extends Controller implements HasMiddleware
     public function edit($id)
     {
         $this->findModel($id);
-        $departamentos = array('' => __('app.common.select')) + \DB::table('departamentos')->orderBy('nombre', 'asc')->lists('nombre','id');
+        $departamentos = array('' => __('app.common.select')) + Department::orderBy('name', 'asc')->pluck('name', 'id')->toArray();
         return view('vehiculos.edit', ['vehiculo' => $this->vehiculo, 'departamentos' => $departamentos]);
     }
 
@@ -118,16 +118,16 @@ class VehicleController extends Controller implements HasMiddleware
         if($request->ajax())
         {
             $campos = [
-                'unidad'        => $request['unidad'], 
-                'marca'         => $request['marca'], 
-                'modelo'        => $request['modelo'], 
-                'placa'         => $request['placa'], 
+                'unit'        => $request['unit'], 
+                'brand'         => $request['brand'], 
+                'model'        => $request['model'], 
+                'plate'         => $request['plate'], 
                 'serial'        => $request['serial'], 
-                'carroceria'    => $request['carroceria'], 
-                'serial_motor'  => $request['serial_motor'], 
+                'body'    => $request['body'], 
+                'engine_serial'  => $request['engine_serial'], 
                 'color'         => $request['color'], 
-                'departamento'  => $request['departamento'], 
-                'estado'        => $request['estado']
+                'department_id'  => $request['department_id'], 
+                'status'        => $request['status']
             ];
             $this->vehiculo->fill($campos);
             $this->vehiculo->save();
@@ -155,13 +155,13 @@ class VehicleController extends Controller implements HasMiddleware
         {
             return Response::json(array (
                 'success' => true,
-                'msg'     => __('app.modules.vehicles.deleted', ['plate' => $this->vehiculo->placa]),
+                'msg'     => __('app.modules.vehicles.deleted', ['plate' => $this->vehiculo->plate]),
                 'id'      => $this->vehiculo->id
             ));
     }
         else
         {
-            $mensaje = __('app.modules.vehicles.deleted', ['plate' => $this->vehiculo->placa]);
+            $mensaje = __('app.modules.vehicles.deleted', ['plate' => $this->vehiculo->plate]);
             Session::flash('message-alert', $mensaje);
             return Redirect::route('vehiculos.index');
         }
@@ -169,24 +169,24 @@ class VehicleController extends Controller implements HasMiddleware
 
     public function consulta()
     {
-        $departamentos = array('' => __('app.common.select')) + \DB::table('departamentos')->orderBy('nombre', 'asc')->lists('nombre','id');
+        $departamentos = array('' => __('app.common.select')) + Department::orderBy('name', 'asc')->pluck('name', 'id')->toArray();
         return view('vehiculos.consulta', compact('departamentos'));
     }
 
     public function resultados(Request $request)
     {
-        $unidad         = $request['unidad']; 
-        $marca          = $request['marca']; 
-        $modelo         = $request['modelo']; 
-        $placa          = $request['placa']; 
+        $unit         = $request['unit']; 
+        $brand          = $request['brand']; 
+        $model         = $request['model']; 
+        $plate          = $request['plate']; 
         $serial         = $request['serial']; 
-        $carroceria     = $request['carroceria']; 
-        $serial_motor   = $request['serial_motor']; 
+        $body     = $request['body']; 
+        $engine_serial   = $request['engine_serial']; 
         $color          = $request['color']; 
-        $departamento   = $request['departamento']; 
-        $estado         = $request['estado'];
+        $department_id   = $request['department_id']; 
+        $status         = $request['status'];
 
-        if($unidad == "" && $marca == "" && $modelo == "" && $placa == "" && $serial == "" && $carroceria == "" && $serial_motor == "" && $color == "" && $departamento == "" && $estado == "")
+        if($unit == "" && $brand == "" && $model == "" && $plate == "" && $serial == "" && $body == "" && $engine_serial == "" && $color == "" && $department_id == "" && $status == "")
         {
             $vehiculos = Vehicle::All();
         }
@@ -195,67 +195,67 @@ class VehicleController extends Controller implements HasMiddleware
             $vehiculos = Vehicle::with(array('department'));
             $nombreDep = "";
 
-            if($unidad != "")
+            if($unit != "")
             {
-                $vehiculos = $vehiculos->where('unidad', 'like', '%'. $unidad.'%');
+                $vehiculos = $vehiculos->where('unit', 'like', '%'. $unit.'%');
             }
-            if($marca != "")
+            if($brand != "")
             {
-                $vehiculos = $vehiculos->where('marca', 'like', '%'. $marca.'%');
+                $vehiculos = $vehiculos->where('brand', 'like', '%'. $brand.'%');
             }
-            if($modelo != "")
+            if($model != "")
             {
-                $vehiculos = $vehiculos->where('modelo', 'like', '%'. $modelo.'%');
+                $vehiculos = $vehiculos->where('model', 'like', '%'. $model.'%');
             }
-            if($placa != "")
+            if($plate != "")
             {
-                $vehiculos = $vehiculos->where('placa', 'like', '%'. $placa.'%');
+                $vehiculos = $vehiculos->where('plate', 'like', '%'. $plate.'%');
             }
             if($serial != "")
             {
                 $vehiculos = $vehiculos->where('serial', 'like', '%'. $serial.'%');
             }
-            if($carroceria != "")
+            if($body != "")
             {
-                $vehiculos = $vehiculos->where('carroceria', 'like', '%'. $carroceria.'%');
+                $vehiculos = $vehiculos->where('body', 'like', '%'. $body.'%');
             }
-            if($serial_motor != "")
+            if($engine_serial != "")
             {
-                $vehiculos = $vehiculos->where('serial_motor', 'like', '%'. $serial_motor.'%');
+                $vehiculos = $vehiculos->where('engine_serial', 'like', '%'. $engine_serial.'%');
             }
             if($color != "")
             {
                 $vehiculos = $vehiculos->where('color', 'like', '%'. $color.'%');
             }
-            if($departamento != "")
+            if($department_id != "")
             {
-                $vehiculos = $vehiculos->where('departamento', $departamento);
-                $buscarNombreDep = Department::find($departamento);
-                $nombreDep = $buscarNombreDep->nombre;
+                $vehiculos = $vehiculos->where('department_id', $department_id);
+                $buscarNombreDep = Department::find($department_id);
+                $nombreDep = $buscarNombreDep->name;
             }
-            if($estado != "")
+            if($status != "")
             {
-                $vehiculos = $vehiculos->where('estado', 'like', '%'. $estado.'%');
+                $vehiculos = $vehiculos->where('status', 'like', '%'. $status.'%');
             }
             $vehiculos = $vehiculos->get();
         }
-        return view('vehiculos.resultados', compact('vehiculos', 'unidad', 'marca', 'modelo', 'placa', 'serial', 'carroceria', 'serial_motor', 'color', 'departamento', 'estado', 'nombreDep'));
+        return view('vehiculos.resultados', compact('vehiculos', 'unit', 'brand', 'model', 'plate', 'serial', 'body', 'engine_serial', 'color', 'department_id', 'status', 'nombreDep'));
     }
 
     public function pdfResultados(Request $request)
     {
-        $unidad         = $request['unidad']; 
-        $marca          = $request['marca']; 
-        $modelo         = $request['modelo']; 
-        $placa          = $request['placa']; 
+        $unit         = $request['unit']; 
+        $brand          = $request['brand']; 
+        $model         = $request['model']; 
+        $plate          = $request['plate']; 
         $serial         = $request['serial']; 
-        $carroceria     = $request['carroceria']; 
-        $serial_motor   = $request['serial_motor']; 
+        $body     = $request['body']; 
+        $engine_serial   = $request['engine_serial']; 
         $color          = $request['color']; 
-        $departamento   = $request['departamento']; 
-        $estado         = $request['estado'];
+        $department_id   = $request['department_id']; 
+        $status         = $request['status'];
 
-        if($unidad == "" && $marca == "" && $modelo == "" && $placa == "" && $serial == "" && $carroceria == "" && $serial_motor == "" && $color == "" && $departamento == "" && $estado == "")
+        if($unit == "" && $brand == "" && $model == "" && $plate == "" && $serial == "" && $body == "" && $engine_serial == "" && $color == "" && $department_id == "" && $status == "")
         {
             $vehiculos = Vehicle::All();
         }
@@ -264,51 +264,51 @@ class VehicleController extends Controller implements HasMiddleware
             $vehiculos = Vehicle::with(array("department"));
             $nombreDep = "";
 
-            if($unidad != "")
+            if($unit != "")
             {
-                $vehiculos = $vehiculos->where('unidad', 'like', '%'. $unidad.'%');
+                $vehiculos = $vehiculos->where('unit', 'like', '%'. $unit.'%');
             }
-            if($marca != "")
+            if($brand != "")
             {
-                $vehiculos = $vehiculos->where('marca', 'like', '%'. $marca.'%');
+                $vehiculos = $vehiculos->where('brand', 'like', '%'. $brand.'%');
             }
-            if($modelo != "")
+            if($model != "")
             {
-                $vehiculos = $vehiculos->where('modelo', 'like', '%'. $modelo.'%');
+                $vehiculos = $vehiculos->where('model', 'like', '%'. $model.'%');
             }
-            if($placa != "")
+            if($plate != "")
             {
-                $vehiculos = $vehiculos->where('placa', 'like', '%'. $placa.'%');
+                $vehiculos = $vehiculos->where('plate', 'like', '%'. $plate.'%');
             }
             if($serial != "")
             {
                 $vehiculos = $vehiculos->where('serial', 'like', '%'. $serial.'%');
             }
-            if($carroceria != "")
+            if($body != "")
             {
-                $vehiculos = $vehiculos->where('carroceria', 'like', '%'. $carroceria.'%');
+                $vehiculos = $vehiculos->where('body', 'like', '%'. $body.'%');
             }
-            if($serial_motor != "")
+            if($engine_serial != "")
             {
-                $vehiculos = $vehiculos->where('serial_motor', 'like', '%'. $serial_motor.'%');
+                $vehiculos = $vehiculos->where('engine_serial', 'like', '%'. $engine_serial.'%');
             }
             if($color != "")
             {
                 $vehiculos = $vehiculos->where('color', 'like', '%'. $color.'%');
             }
-            if($departamento != "")
+            if($department_id != "")
             {
-                $vehiculos = $vehiculos->where('departamento', $departamento);
-                $buscarNombreDep = Department::find($departamento);
-                $nombreDep = $buscarNombreDep->nombre;
+                $vehiculos = $vehiculos->where('department_id', $department_id);
+                $buscarNombreDep = Department::find($department_id);
+                $nombreDep = $buscarNombreDep->name;
             }
-            if($estado != "")
+            if($status != "")
             {
-                $vehiculos = $vehiculos->where('estado', 'like', '%'. $estado.'%');
+                $vehiculos = $vehiculos->where('status', 'like', '%'. $status.'%');
             }
             $vehiculos = $vehiculos->get();
         }
-        $view =  view('pdf.resultadoVehiculo', compact('vehiculos', 'unidad', 'marca', 'modelo', 'placa', 'serial', 'carroceria', 'serial_motor', 'color', 'departamento', 'estado', 'nombreDep'))->render();
+        $view =  view('pdf.resultadoVehiculo', compact('vehiculos', 'unit', 'brand', 'model', 'plate', 'serial', 'body', 'engine_serial', 'color', 'department_id', 'status', 'nombreDep'))->render();
         $pdf = app('dompdf.wrapper');
         $pdf->loadHTML($view);
         return $pdf->stream();

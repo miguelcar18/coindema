@@ -60,12 +60,12 @@ class CommunicationController extends Controller implements HasMiddleware
         if($request->ajax())
         {
             $campos = [
-                'orden'         => $request['orden'], 
-                'fecha'         => $request['fecha_submit'], 
-                'numero_oficio' => $request['numero_oficio'],
-                'de'            => $request['de'],
-                'para'          => $request['para'],
-                'asunto'        => $request['asunto']
+                'order'         => $request['order'], 
+                'date'         => $request['date_submit'], 
+                'office_number' => $request['office_number'],
+                'from'            => $request['from'],
+                'to'          => $request['to'],
+                'subject'        => $request['subject']
             ];
             Communication::create($campos);
             return response()->json([
@@ -111,12 +111,12 @@ class CommunicationController extends Controller implements HasMiddleware
         if($request->ajax())
         {
             $campos = [
-                'orden'         => $request['orden'], 
-                'fecha'         => $request['fecha_submit'], 
-                'numero_oficio' => $request['numero_oficio'],
-                'de'            => $request['de'],
-                'para'          => $request['para'],
-                'asunto'        => $request['asunto']
+                'order'         => $request['order'], 
+                'date'         => $request['date_submit'], 
+                'office_number' => $request['office_number'],
+                'from'            => $request['from'],
+                'to'          => $request['to'],
+                'subject'        => $request['subject']
             ];
             $this->comunicacion->fill($campos);
             $this->comunicacion->save();
@@ -144,13 +144,13 @@ class CommunicationController extends Controller implements HasMiddleware
         {
             return Response::json(array (
                 'success' => true,
-                'msg'     => __('app.modules.communications.deleted', ['number' => $this->comunicacion->numero_oficio]),
+                'msg'     => __('app.modules.communications.deleted', ['number' => $this->comunicacion->office_number]),
                 'id'      => $this->comunicacion->id
             ));
     }
         else
         {
-            $mensaje = __('app.modules.communications.deleted', ['number' => $this->comunicacion->numero_oficio]);
+            $mensaje = __('app.modules.communications.deleted', ['number' => $this->comunicacion->office_number]);
             Session::flash('message-alert', $mensaje);
             return Redirect::route('comunicaciones.index');
         }
@@ -163,14 +163,14 @@ class CommunicationController extends Controller implements HasMiddleware
 
     public function resultados(Request $request)
     {
-        $orden          = $request['orden']; 
-        $fecha          = $request['fecha_submit']; 
-        $numero_oficio  = $request['numero_oficio'];
-        $de             = $request['de'];
-        $para           = $request['para'];
-        $asunto         = $request['asunto'];
+        $order          = $request['order']; 
+        $date          = $request['date_submit'] ?? $request['date']; 
+        $office_number  = $request['office_number'];
+        $from             = $request['from'];
+        $to           = $request['to'];
+        $subject         = $request['subject'];
 
-        if($orden == "" && $fecha == "" && $numero_oficio == "" && $de == "" && $para == "" && $asunto == "")
+        if($order == "" && $date == "" && $office_number == "" && $from == "" && $to == "" && $subject == "")
         {
             $comunicaciones = Communication::All();
         }
@@ -178,45 +178,45 @@ class CommunicationController extends Controller implements HasMiddleware
         {
             $comunicaciones = Communication::with(array());
 
-            if($orden != "")
+            if($order != "")
             {
-                $comunicaciones = $comunicaciones->where('orden', $orden);
+                $comunicaciones = $comunicaciones->where('order', $order);
             }
-            if($fecha != "")
+            if($date != "")
             {
-                $comunicaciones = $comunicaciones->where('fecha', 'like', '%'. $fecha.'%');
+                $comunicaciones = $comunicaciones->where('date', 'like', '%'. $date.'%');
             }
-            if($numero_oficio != "")
+            if($office_number != "")
             {
-                $comunicaciones = $comunicaciones->where('numero_oficio', 'like', '%'. $numero_oficio.'%');
+                $comunicaciones = $comunicaciones->where('office_number', 'like', '%'. $office_number.'%');
             }
-            if($de != "")
+            if($from != "")
             {
-                $comunicaciones = $comunicaciones->where('de', 'like', '%'. $de.'%');
+                $comunicaciones = $comunicaciones->where('from', 'like', '%'. $from.'%');
             }
-            if($para != "")
+            if($to != "")
             {
-                $comunicaciones = $comunicaciones->where('para', 'like', '%'. $para.'%');
+                $comunicaciones = $comunicaciones->where('to', 'like', '%'. $to.'%');
             }
-            if($asunto != "")
+            if($subject != "")
             {
-                $comunicaciones = $comunicaciones->where('asunto', 'like', '%'. $asunto.'%');
+                $comunicaciones = $comunicaciones->where('subject', 'like', '%'. $subject.'%');
             }
             $comunicaciones = $comunicaciones->get();
         }
-        return view('comunicaciones.resultados', compact('comunicaciones', 'orden', 'fecha', 'numero_oficio', 'de', 'para', 'asunto'));
+        return view('comunicaciones.resultados', compact('comunicaciones', 'order', 'date', 'office_number', 'from', 'to', 'subject'));
     }
 
     public function pdfResultados(Request $request)
     {
-        $orden          = $request['orden']; 
-        $fecha          = $request['fecha_submit']; 
-        $numero_oficio  = $request['numero_oficio'];
-        $de             = $request['de'];
-        $para           = $request['para'];
-        $asunto         = $request['asunto'];
+        $order          = $request['order']; 
+        $date          = $request['date_submit'] ?? $request['date']; 
+        $office_number  = $request['office_number'];
+        $from             = $request['from'];
+        $to           = $request['to'];
+        $subject         = $request['subject'];
 
-        if($orden == "" && $fecha == "" && $numero_oficio == "" && $de == "" && $para == "" && $asunto == "")
+        if($order == "" && $date == "" && $office_number == "" && $from == "" && $to == "" && $subject == "")
         {
             $comunicaciones = Communication::All();
         }
@@ -224,33 +224,33 @@ class CommunicationController extends Controller implements HasMiddleware
         {
             $comunicaciones = Communication::with(array());
 
-            if($orden != "")
+            if($order != "")
             {
-                $comunicaciones = $comunicaciones->where('orden', $orden);
+                $comunicaciones = $comunicaciones->where('order', $order);
             }
-            if($fecha != "")
+            if($date != "")
             {
-                $comunicaciones = $comunicaciones->where('fecha', 'like', '%'. $fecha.'%');
+                $comunicaciones = $comunicaciones->where('date', 'like', '%'. $date.'%');
             }
-            if($numero_oficio != "")
+            if($office_number != "")
             {
-                $comunicaciones = $comunicaciones->where('numero_oficio', 'like', '%'. $numero_oficio.'%');
+                $comunicaciones = $comunicaciones->where('office_number', 'like', '%'. $office_number.'%');
             }
-            if($de != "")
+            if($from != "")
             {
-                $comunicaciones = $comunicaciones->where('de', 'like', '%'. $de.'%');
+                $comunicaciones = $comunicaciones->where('from', 'like', '%'. $from.'%');
             }
-            if($para != "")
+            if($to != "")
             {
-                $comunicaciones = $comunicaciones->where('para', 'like', '%'. $para.'%');
+                $comunicaciones = $comunicaciones->where('to', 'like', '%'. $to.'%');
             }
-            if($asunto != "")
+            if($subject != "")
             {
-                $comunicaciones = $comunicaciones->where('asunto', 'like', '%'. $asunto.'%');
+                $comunicaciones = $comunicaciones->where('subject', 'like', '%'. $subject.'%');
             }
             $comunicaciones = $comunicaciones->get();
         }
-        $view =  view('pdf.resultadoComunicacion', compact('comunicaciones', 'orden', 'fecha', 'numero_oficio', 'de', 'para', 'asunto'))->render();
+        $view =  view('pdf.resultadoComunicacion', compact('comunicaciones', 'order', 'date', 'office_number', 'from', 'to', 'subject'))->render();
         $pdf = app('dompdf.wrapper');
         $pdf->loadHTML($view);
         return $pdf->stream();

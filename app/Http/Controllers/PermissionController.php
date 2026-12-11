@@ -2,26 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App;
 use App\Http\Controllers\Controller;
 use App\Models\Permission;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
-use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Session;
 
 class PermissionController extends Controller implements HasMiddleware
 {
-    protected $permiso;
+    protected $permission;
+
     public static function middleware(): array
     {
         return ['auth'];
     }
+
     private function findModel($id): void
     {
-        $this->permiso = Permission::findOrFail($id);
+        $this->permission = Permission::findOrFail($id);
     }
 
     /**
@@ -31,8 +31,8 @@ class PermissionController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        $permisos = Permission::All();
-        return view('permisos.index', compact('permisos'));
+        $permissions = Permission::all();
+        return view('permissions.index', compact('permissions'));
     }
 
     /**
@@ -42,7 +42,7 @@ class PermissionController extends Controller implements HasMiddleware
      */
     public function create()
     {
-        return view('permisos.new');
+        return view('permissions.new');
     }
 
     /**
@@ -54,22 +54,22 @@ class PermissionController extends Controller implements HasMiddleware
     public function store(Request $request)
     {
         if ($request->ajax()) {
-            $suplente = $request->boolean('suplente') ? 1 : 0;
-            $aprobacion = $request->boolean('aprobacion') ? 1 : 0;
-            $campos = [
-                'cedula' => $request['cedula'],
-                'nombre' => $request['nombre'],
-                'cargo' => $request['cargo'],
-                'tipo_personal' => $request['tipo_personal'],
-                'adscrito' => $request['adscrito'],
-                'tipo_permiso' => $request['tipo_permiso'],
-                'duracion' => $request['duracion'],
-                'desde' => $request['desde_submit'],
-                'hasta' => $request['hasta_submit'],
-                'suplente' => $suplente,
-                'aprobacion' => $aprobacion,
+            $substitute = $request->boolean('substitute') ? 1 : 0;
+            $approval = $request->boolean('approval') ? 1 : 0;
+            $fields = [
+                'id_card' => $request['id_card'],
+                'name' => $request['name'],
+                'position' => $request['position'],
+                'staff_type' => $request['staff_type'],
+                'assigned_to' => $request['assigned_to'],
+                'permission_type' => $request['permission_type'],
+                'duration' => $request['duration'],
+                'since' => $request['since_submit'],
+                'until' => $request['until_submit'],
+                'substitute' => $substitute,
+                'approval' => $approval,
             ];
-            Permission::create($campos);
+            Permission::create($fields);
             return response()->json([
                 'nuevoContenido' => $request->all(),
             ]);
@@ -85,7 +85,7 @@ class PermissionController extends Controller implements HasMiddleware
     public function show($id)
     {
         $this->findModel($id);
-        return view('permisos.show', ['permiso' => $this->permiso]);
+        return view('permissions.show', ['permission' => $this->permission]);
     }
 
     /**
@@ -97,7 +97,7 @@ class PermissionController extends Controller implements HasMiddleware
     public function edit($id)
     {
         $this->findModel($id);
-        return view('permisos.edit', ['permiso' => $this->permiso]);
+        return view('permissions.edit', ['permission' => $this->permission]);
     }
 
     /**
@@ -111,25 +111,25 @@ class PermissionController extends Controller implements HasMiddleware
     {
         $this->findModel($id);
         if ($request->ajax()) {
-            $suplente = $request->boolean('suplente') ? 1 : 0;
-            $aprobacion = $request->boolean('aprobacion') ? 1 : 0;
-            $campos = [
-                'cedula' => $request['cedula'],
-                'nombre' => $request['nombre'],
-                'cargo' => $request['cargo'],
-                'tipo_personal' => $request['tipo_personal'],
-                'adscrito' => $request['adscrito'],
-                'tipo_permiso' => $request['tipo_permiso'],
-                'duracion' => $request['duracion'],
-                'desde' => $request['desde_submit'],
-                'hasta' => $request['hasta_submit'],
-                'suplente' => $suplente,
-                'aprobacion' => $aprobacion,
+            $substitute = $request->boolean('substitute') ? 1 : 0;
+            $approval = $request->boolean('approval') ? 1 : 0;
+            $fields = [
+                'id_card' => $request['id_card'],
+                'name' => $request['name'],
+                'position' => $request['position'],
+                'staff_type' => $request['staff_type'],
+                'assigned_to' => $request['assigned_to'],
+                'permission_type' => $request['permission_type'],
+                'duration' => $request['duration'],
+                'since' => $request['since_submit'],
+                'until' => $request['until_submit'],
+                'substitute' => $substitute,
+                'approval' => $approval,
             ];
-            $this->permiso->fill($campos);
-            $this->permiso->save();
+            $this->permission->fill($fields);
+            $this->permission->save();
             return response()->json([
-                'nuevoContenido' => $campos,
+                'nuevoContenido' => $fields,
             ]);
         }
     }
@@ -143,106 +143,105 @@ class PermissionController extends Controller implements HasMiddleware
     public function destroy($id)
     {
         $this->findModel($id);
-        if (is_null($this->permiso)) {
+        if (is_null($this->permission)) {
             abort(404);
         }
 
-        $this->permiso->delete();
+        $this->permission->delete();
 
         if (request()->ajax()) {
             return Response::json([
                 'success' => true,
-                'msg' => __('app.modules.permits.deleted', ['name' => $this->permiso->nombre]),
-                'id' => $this->permiso->id,
+                'msg' => __('app.modules.permissions.deleted', ['name' => $this->permission->name]),
+                'id' => $this->permission->id,
             ]);
         } else {
-            $mensaje = __('app.modules.permits.deleted', ['name' => $this->permiso->nombre]);
-            Session::flash('message-alert', $mensaje);
-            return Redirect::route('permisos.index');
+            $message = __('app.modules.permissions.deleted', ['name' => $this->permission->name]);
+            Session::flash('message-alert', $message);
+            return Redirect::route('permissions.index');
         }
     }
 
-    public function reportePermiso($id)
+    public function permissionReport($id)
     {
-        $permiso = Permission::findOrFail($id);
-        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.permiso', compact('permiso'));
+        $permission = Permission::findOrFail($id);
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.permission', compact('permission'));
         return $pdf->stream();
     }
 
-    public function consulta()
+    public function query()
     {
-        return view('permisos.consulta');
+        return view('permissions.query');
     }
 
-    public function resultados(Request $request)
+    public function results(Request $request)
     {
-        $tipo_permiso = $request['tipo_permiso'];
-        $desde = $request['desde'];
-        $desdeSql = $request['desde_submit'];
-        $hasta = $request['hasta'];
-        $hastaSql = $request['hasta_submit'];
-        $suplente = $request['suplente'];
-        $aprobacion = $request['aprobacion'];
+        $permission_type = $request['permission_type'];
+        $since = $request['since'];
+        $sinceSql = $request['since_submit'] ?? $request['since'];
+        $until = $request['until'];
+        $untilSql = $request['until_submit'] ?? $request['until'];
+        $substitute = $request['substitute'];
+        $approval = $request['approval'];
 
-        if ($tipo_permiso == "" && $desde == "" && $hasta == "" && $suplente == "" && $aprobacion == "") {
-            $permisos = Permission::All();
+        if ($permission_type == "" && $since == "" && $until == "" && $substitute == "" && $approval == "") {
+            $permissions = Permission::all();
         } else {
-            $permisos = Permission::with([]);
+            $permissions = Permission::query();
 
-            if ($tipo_permiso != "") {
-                $permisos = $permisos->where('tipo_permiso', $tipo_permiso);
+            if ($permission_type != "") {
+                $permissions = $permissions->where('permission_type', $permission_type);
             }
-            if ($suplente != "") {
-                $permisos = $permisos->where('suplente', $suplente);
+            if ($substitute != "") {
+                $permissions = $permissions->where('substitute', $substitute);
             }
-            if ($aprobacion != "") {
-                $permisos = $permisos->where('aprobacion', $aprobacion);
+            if ($approval != "") {
+                $permissions = $permissions->where('approval', $approval);
             }
-            if ($request['desde'] != "") {
-                $permisos = $permisos->where('desde', '>=', $request['desde_submit']);
+            if ($since != "") {
+                $permissions = $permissions->where('since', '>=', $sinceSql);
             }
-            if ($request['hasta'] != "") {
-                $permisos = $permisos->where('hasta', '<=', $request['hasta_submit']);
+            if ($until != "") {
+                $permissions = $permissions->where('until', '<=', $untilSql);
             }
-            $permisos = $permisos->get();
+            $permissions = $permissions->get();
         }
-        return view('permisos.resultados', compact('permisos', 'tipo_permiso', 'desdeSql', 'hastaSql', 'suplente', 'aprobacion'));
+        return view('permissions.results', compact('permissions', 'permission_type', 'sinceSql', 'untilSql', 'substitute', 'approval'));
     }
 
-    public function pdfResultados(Request $request)
+    public function pdfResults(Request $request)
     {
-        $tipo_permiso = $request['tipo_permiso'];
-        $desde = $request['desde'];
-        $hasta = $request['hasta'];
-        $suplente = $request['suplente'];
-        $aprobacion = $request['aprobacion'];
+        $permission_type = $request['permission_type'];
+        $since = $request['since'];
+        $until = $request['until'];
+        $substitute = $request['substitute'];
+        $approval = $request['approval'];
 
-        if ($tipo_permiso == "" && $desde == "" && $hasta == "" && $suplente == "" && $aprobacion == "") {
-            $permisos = Permission::All();
+        if ($permission_type == "" && $since == "" && $until == "" && $substitute == "" && $approval == "") {
+            $permissions = Permission::all();
         } else {
-            $permisos = Permission::with([]);
+            $permissions = Permission::query();
 
-            if ($tipo_permiso != "") {
-                $permisos = $permisos->where('tipo_permiso', $tipo_permiso);
+            if ($permission_type != "") {
+                $permissions = $permissions->where('permission_type', $permission_type);
             }
-            if ($suplente != "") {
-                $permisos = $permisos->where('suplente', $suplente);
+            if ($substitute != "") {
+                $permissions = $permissions->where('substitute', $substitute);
             }
-            if ($aprobacion != "") {
-                $permisos = $permisos->where('aprobacion', $aprobacion);
+            if ($approval != "") {
+                $permissions = $permissions->where('approval', $approval);
             }
-            if ($request['desde'] != "") {
-                $permisos = $permisos->where('desde', '>=', $request['desde']);
+            if ($since != "") {
+                $permissions = $permissions->where('since', '>=', $since);
             }
-            if ($request['hasta'] != "") {
-                $permisos = $permisos->where('hasta', '<=', $request['hasta']);
+            if ($until != "") {
+                $permissions = $permissions->where('until', '<=', $until);
             }
-            $permisos = $permisos->get();
+            $permissions = $permissions->get();
         }
-        $view = view('pdf.resultadoPermiso', compact('permisos', 'tipo_permiso', 'desde', 'hasta', 'suplente', 'aprobacion'))->render();
+        $view = view('pdf.permissionResult', compact('permissions', 'permission_type', 'since', 'until', 'substitute', 'approval'))->render();
         $pdf = app('dompdf.wrapper');
         $pdf->loadHTML($view);
         return $pdf->stream();
     }
-
 }

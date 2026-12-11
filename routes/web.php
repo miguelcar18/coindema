@@ -45,11 +45,11 @@ Route::get('comunicaciones/consultar/formulario', [CommunicationController::clas
 Route::post('comunicaciones/consultar/resultados', [CommunicationController::class, 'resultados'])->name('comunicaciones.resultados');
 Route::post('comunicaciones/pdf/resultados', [CommunicationController::class, 'pdfResultados'])->name('comunicaciones.pdfResultados');
 
-/*********************Permisos*****************************/
-Route::resource('permisos', PermissionController::class);
-Route::get('permisos/consultar/formulario', [PermissionController::class, 'consulta'])->name('permisos.consulta');
-Route::post('permisos/consultar/resultados', [PermissionController::class, 'resultados'])->name('permisos.resultados');
-Route::post('permisos/pdf/resultados', [PermissionController::class, 'pdfResultados'])->name('permisos.pdfResultados');
+/*********************Permissions**************************/
+Route::resource('permissions', PermissionController::class);
+Route::get('permissions/query/form', [PermissionController::class, 'query'])->name('permissions.query');
+Route::post('permissions/query/results', [PermissionController::class, 'results'])->name('permissions.results');
+Route::post('permissions/pdf/results', [PermissionController::class, 'pdfResults'])->name('permissions.pdfResults');
 
-/*********************Reportes*****************************/
-Route::get('reporte/permiso/{id}', [PermissionController::class, 'reportePermiso'])->name('reportePermiso');
+/*********************Reports******************************/
+Route::get('permissions/report/{id}', [PermissionController::class, 'permissionReport'])->name('permissions.report');

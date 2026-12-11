@@ -24,22 +24,22 @@
 		<div class="panel-heading">
 			<h5 class="panel-title">
                 {{ __('app.modules.vehicles.results') }} (
-                    @if($unidad != "")
-                        {{ __('app.fields.unit') }}: {{ $unidad }},
+                    @if($unit != "")
+                        {{ __('app.fields.unit') }}: {{ $unit }},
                     @endif 
-                    @if($marca != "")
-                        {{ __('app.fields.brand') }}: {{ $marca }}, 
+                    @if($brand != "")
+                        {{ __('app.fields.brand') }}: {{ $brand }}, 
                     @endif
-                    @if($modelo != "")
-                        {{ __('app.fields.model') }}: {{ $modelo }}, 
+                    @if($model != "")
+                        {{ __('app.fields.model') }}: {{ $model }}, 
                     @endif
-                    @if($placa != "")
-                        {{ __('app.fields.plate') }}: {{ $placa }}, 
+                    @if($plate != "")
+                        {{ __('app.fields.plate') }}: {{ $plate }}, 
                     @endif
                     @if($color != "")
                         {{ __('app.fields.color') }}: {{ $color }}, 
                     @endif
-                    @if($departamento != "")
+                    @if($department_id != "")
                         {{ __('app.fields.department') }}: {{ $nombreDep }}
                     @endif
                 )<br>
@@ -60,28 +60,28 @@
 			<tbody>
 				@foreach($vehiculos as $vehiculo)
 				<tr>
-					<td>{{ $vehiculo->unidad }}</td>
-					<td>{{ $vehiculo->marca }}</td>
-                    <td>{{ $vehiculo->modelo }}</td>
-                    <td>{{ $vehiculo->placa }}</td>
+					<td>{{ $vehiculo->unit }}</td>
+					<td>{{ $vehiculo->brand }}</td>
+                    <td>{{ $vehiculo->model }}</td>
+                    <td>{{ $vehiculo->plate }}</td>
                     <td>{{ $vehiculo->color }}</td>
-                    <td>{{ $vehiculo->department->nombre }}</td>
+                    <td>{{ $vehiculo->department->name }}</td>
 				</tr>
 				@endforeach
 			</tbody>
 		</table>
         <form action="{{ route('vehiculos.pdfResultados') }}" method="post" class="form-validate-general" target="_blank">
 						@csrf
-            <input type="hidden" name="unidad" value="{{ $unidad }}">
-            <input type="hidden" name="marca" value="{{ $marca }}">
-            <input type="hidden" name="modelo" value="{{ $modelo }}">
-            <input type="hidden" name="placa" value="{{ $placa }}">
+            <input type="hidden" name="unit" value="{{ $unit }}">
+            <input type="hidden" name="brand" value="{{ $brand }}">
+            <input type="hidden" name="model" value="{{ $model }}">
+            <input type="hidden" name="plate" value="{{ $plate }}">
             <input type="hidden" name="serial" value="{{ $serial }}">
-            <input type="hidden" name="carroceria" value="{{ $carroceria }}">
-            <input type="hidden" name="serial_motor" value="{{ $serial_motor }}">
+            <input type="hidden" name="body" value="{{ $body }}">
+            <input type="hidden" name="engine_serial" value="{{ $engine_serial }}">
             <input type="hidden" name="color" value="{{ $color }}">
-            <input type="hidden" name="departamento" value="{{ $departamento }}">
-            <input type="hidden" name="estado" value="{{ $estado }}">
+            <input type="hidden" name="department_id" value="{{ $department_id }}">
+            <input type="hidden" name="status" value="{{ $status }}">
             @if(count($vehiculos) > 0)
             <div class="text-right" style="padding: 20px 5px 20px 0">
                 <button class="btn btn-primary" id="submit"><i class="icon-file-pdf position-right"></i> Ver Archivo PDF</button>
